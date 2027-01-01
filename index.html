@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Pakan Bebek" />
-  <title>Kalkulator Pakan Bebek</title>
+  <title>Ternak Bebek</title>
   <link id="pwaManifest" rel="manifest" />
   <link id="appleTouchIcon" rel="apple-touch-icon" />
   <link id="appFavicon" rel="icon" type="image/png" />
@@ -128,7 +128,7 @@
           const startUrl = window.location.origin + basePath;
           const manifest = {
             id: startUrl,
-            name: 'Kalkulator Pakan Bebek',
+            name: 'Ternak Bebek',
             short_name: 'Pakan Bebek',
             description: 'Formulasi Pakan SNI 3908, Timbangan, Stok & HPP Bebek Pedaging',
             start_url: startUrl,
@@ -349,7 +349,7 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <h1 class="text-[15px] font-bold tracking-tight leading-tight truncate">Kalkulator Pakan Bebek</h1>
+            <h1 class="text-[15px] font-bold tracking-tight leading-tight truncate">Ternak Bebek</h1>
             <p class="text-[11px] text-emerald-100/80 mt-0.5 truncate" id="headerSubInfo">SNI 3908 • PostgreSQL Offline Queue</p>
           </div>
         </div>
@@ -3150,7 +3150,7 @@ END $$;`;
         const url = buildInviteUrl();
         if (!url) return;
         const farm = (document.getElementById('cfgFarmCode').value || config.farmCode || 'KANDANG-01').trim().toUpperCase();
-        const msg = `Undangan gabung Kalkulator Pakan & Stok Kandang (${farm}). Klik link ini untuk otomatis terhubung:\n${url}`;
+        const msg = `Undangan gabung Ternak Bebek (${farm}). Klik link ini untuk otomatis terhubung:\n${url}`;
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       });
 
