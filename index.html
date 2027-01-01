@@ -3,7 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1E4D3B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Pakan Bebek" />
   <title>Kalkulator Pakan Bebek</title>
+  <link id="pwaManifest" rel="manifest" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" />
+  <link id="appFavicon" rel="icon" type="image/png" />
+
+  <!-- PWA Dynamic PNG Icon & Manifest Generator (runs immediately on HTTPS/GitHub Pages) -->
+  <script>
+    (function setupPwaManifest() {
+      try {
+        function makePngIcon(size) {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return '';
+
+          // Forest green rounded background
+          ctx.fillStyle = '#1E4D3B';
+          ctx.fillRect(0, 0, size, size);
+
+          // Soft sage inner circle
+          ctx.fillStyle = '#E6F2EC';
+          ctx.beginPath();
+          ctx.arc(size * 0.5, size * 0.5, size * 0.34, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Stylized duck / feed bowl emblem
+          ctx.fillStyle = '#1E4D3B';
+          ctx.beginPath();
+          ctx.arc(size * 0.5, size * 0.56, size * 0.19, 0, Math.PI, false);
+          ctx.fill();
+
+          ctx.fillStyle = '#2E6B53';
+          ctx.beginPath();
+          ctx.arc(size * 0.44, size * 0.42, size * 0.085, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Golden grain accent dots
+          ctx.fillStyle = '#D97706';
+          ctx.beginPath();
+          ctx.arc(size * 0.58, size * 0.45, size * 0.045, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(size * 0.65, size * 0.51, size * 0.032, 0, Math.PI * 2);
+          ctx.fill();
+
+          return canvas.toDataURL('image/png');
+        }
+
+        const icon192 = makePngIcon(192);
+        const icon512 = makePngIcon(512);
+
+        if (icon192) {
+          const appleLink = document.getElementById('appleTouchIcon');
+          const favLink = document.getElementById('appFavicon');
+          if (appleLink) appleLink.href = icon192;
+          if (favLink) favLink.href = icon192;
+        }
+
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+          const path = window.location.pathname || '/';
+          const basePath = path.endsWith('/') ? path : path.replace(/[^/]*$/, '');
+          const startUrl = window.location.origin + basePath;
+          const manifest = {
+            id: startUrl,
+            name: 'Kalkulator Pakan Bebek',
+            short_name: 'Pakan Bebek',
+            description: 'Formulasi Pakan SNI 3908, Timbangan, Stok & HPP Bebek Pedaging',
+            start_url: startUrl,
+            scope: startUrl,
+            display: 'standalone',
+            orientation: 'portrait',
+            background_color: '#F4F6F5',
+            theme_color: '#1E4D3B',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manifestEl = document.getElementById('pwaManifest');
+          if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Supabase JS v2 SDK (Graceful Fallback to Mode Lokal if offline/unconfigured) -->
@@ -178,7 +269,7 @@
 <body>
   <div class="app-shell">
     <!-- =========================================================
-         COMPACT HEADER + SYNC STATUS PILL
+         COMPACT HEADER + INSTALL & SYNC STATUS PILLS
     ========================================================== -->
     <header class="bg-forest text-white px-4 pt-3.5 pb-3.5 rounded-b-[20px] shadow-sm sticky top-0 z-30">
       <div class="flex items-center justify-between gap-2">
@@ -186,14 +277,25 @@
           <h1 class="text-[15px] font-bold tracking-tight leading-tight truncate">Kalkulator Pakan Bebek</h1>
           <p class="text-[11px] text-emerald-100/80 mt-0.5 truncate" id="headerSubInfo">SNI 3908 • PostgreSQL Offline Queue</p>
         </div>
-        <button
-          id="btnSyncPill"
-          type="button"
-          class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:scale-95 transition px-2.5 py-1.5 rounded-full text-[11px] font-semibold text-white shrink-0"
-        >
-          <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-300"></span>
-          <span id="syncLabel">Mode Lokal</span>
-        </button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btnInstallPill"
+            type="button"
+            title="Pasang di Layar Utama HP"
+            class="flex items-center gap-1 bg-emerald-500/30 hover:bg-emerald-500/45 active:scale-95 transition px-2.5 py-1.5 rounded-full text-[11px] font-semibold text-white border border-emerald-300/30"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14"/></svg>
+            <span>Pasang</span>
+          </button>
+          <button
+            id="btnSyncPill"
+            type="button"
+            class="flex items-center gap-1.5 bg-white/15 hover:bg-white/25 active:scale-95 transition px-2.5 py-1.5 rounded-full text-[11px] font-semibold text-white"
+          >
+            <span id="syncDot" class="w-2 h-2 rounded-full bg-emerald-300"></span>
+            <span id="syncLabel">Mode Lokal</span>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -519,6 +621,60 @@
   ========================================================== -->
   <div id="sheetBackdrop" class="sheet-backdrop"></div>
 
+  <!-- SHEET 0: PASANG APLIKASI DI HP (PWA INSTALL GUIDE & SW.JS) -->
+  <div id="sheetInstallPwa" class="bottom-sheet">
+    <div class="flex justify-center pt-2.5 pb-1"><div class="w-10 h-1 rounded-full bg-gray-300"></div></div>
+    <div class="px-5 py-2 border-b border-gray-100 flex items-center justify-between">
+      <div>
+        <h3 class="text-sm font-bold text-gray-900">Pasang Aplikasi di HP (PWA)</h3>
+        <p class="text-[11px] text-gray-500" id="pwaStatusText">Siap dipasang ke layar utama</p>
+      </div>
+      <button type="button" class="close-sheet text-xs font-semibold text-gray-500 px-2 py-1">Tutup</button>
+    </div>
+    <div class="p-5 overflow-y-auto space-y-3.5">
+      <!-- Warning if opened inside WhatsApp / In-App Browser -->
+      <div id="inAppWarnBox" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900 leading-relaxed">
+        <strong>Anda membuka link di browser bawaan WhatsApp / aplikasi lain.</strong><br/>
+        Browser dalam aplikasi tidak mendukung instalasi. Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas lalu pilih <strong>Buka di Chrome / Browser</strong> terlebih dahulu.
+      </div>
+
+      <!-- Native Install Button (visible if Chrome fires beforeinstallprompt) -->
+      <button id="btnNativeInstallNow" type="button" class="hidden w-full py-3 rounded-xl bg-forest text-white font-bold text-xs shadow-sm active:scale-[0.99] transition">
+        Instal Aplikasi Sekarang (1 Ketuk)
+      </button>
+
+      <!-- Manual Steps Android & iPhone -->
+      <div class="bg-canvas rounded-xl p-3.5 space-y-2 text-[11.5px] text-gray-700 leading-relaxed">
+        <p class="font-bold text-gray-900">Cara Pasang di HP Android (Google Chrome):</p>
+        <ol class="list-decimal pl-4 space-y-1">
+          <li>Pastikan link dibuka di <strong>Google Chrome</strong> (bukan di dalam WhatsApp).</li>
+          <li>Ketuk ikon <strong>titik tiga (⋮)</strong> di pojok kanan atas Chrome.</li>
+          <li>Pilih <strong>Tambahkan ke layar utama</strong> → lalu pilih <strong>Instal</strong> (atau <strong>Tambahkan</strong>).</li>
+        </ol>
+        <p class="font-bold text-gray-900 pt-2">Cara Pasang di iPhone (Safari):</p>
+        <ol class="list-decimal pl-4 space-y-1">
+          <li>Buka link di <strong>Safari</strong>, ketuk ikon <strong>Bagikan / Share</strong> (kotak panah ke atas).</li>
+          <li>Pilih <strong>Tambahkan ke Layar Utama (Add to Home Screen)</strong> → ketuk <strong>Tambah</strong>.</li>
+        </ol>
+      </div>
+
+      <!-- Optional sw.js snippet for GitHub Pages full offline boot -->
+      <div class="bg-sage/60 border border-sage-mid rounded-xl p-3.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-[11.5px] font-bold text-forest">Opsional: Buka Aplikasi Tanpa Sinyal (sw.js)</p>
+          <span id="swActiveBadge" class="text-[9.5px] font-bold bg-white text-gray-500 px-2 py-0.5 rounded-full shrink-0">Belum Aktif</span>
+        </div>
+        <p class="text-[10.5px] text-gray-600 leading-relaxed">
+          Agar tombol <strong>"Instal aplikasi"</strong> native Android muncul dan aplikasi tetap bisa dibuka meski HP di kandang tanpa internet sama sekali, buat 1 file baru bernama <code>sw.js</code> di GitHub (sejajar <code>index.html</code>) lalu tempel kode di bawah:
+        </p>
+        <pre id="swScriptBox" class="sql-code bg-gray-900 text-emerald-200 p-2.5 rounded-xl overflow-x-auto max-h-[24vh] select-all"></pre>
+        <button id="btnCopySwCode" type="button" class="w-full py-2.5 rounded-xl bg-forest text-white font-semibold text-xs active:scale-95 transition">
+          Salin Kode sw.js
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- SHEET 1: PENGATURAN POSTGRESQL (SUPABASE), ANTREAN OFFLINE & SKRIP SQL -->
   <div id="sheetSyncSettings" class="bottom-sheet">
     <div class="flex justify-center pt-2.5 pb-1"><div class="w-10 h-1 rounded-full bg-gray-300"></div></div>
@@ -572,7 +728,7 @@
           </div>
           <div id="inviteBaseUrlWrap" class="hidden">
             <label for="cfgInviteBaseUrl" class="block text-[10.5px] font-semibold text-forest mb-1">Alamat Web Hosting Anda (opsional / lokal)</label>
-            <input id="cfgInviteBaseUrl" type="url" placeholder="https://nama-web.netlify.app" class="w-full bg-white border border-sage-mid rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-forest" />
+            <input id="cfgInviteBaseUrl" type="url" placeholder="https://nama-web.github.io/Ternak-Bebek/" class="w-full bg-white border border-sage-mid rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-forest" />
           </div>
           <div class="grid grid-cols-2 gap-2">
             <button id="btnCopyInviteLink" type="button" class="py-2.5 rounded-xl bg-forest text-white font-semibold text-xs active:scale-95 transition">
@@ -951,6 +1107,102 @@
       'use strict';
 
       // =========================================================
+      // 0. PWA INSTALL PROMPT & SERVICE WORKER SUPPORT
+      // =========================================================
+      let deferredInstallPrompt = null;
+      const SW_SCRIPT = `const CACHE_NAME = 'pakan-bebek-v1';
+const ASSETS = ['./', './index.html'];
+
+self.addEventListener('install', (e) => {
+  e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(ASSETS)).catch(() => {}));
+  self.skipWaiting();
+});
+
+self.addEventListener('activate', (e) => {
+  e.waitUntil(self.clients.claim());
+});
+
+self.addEventListener('fetch', (e) => {
+  if (e.request.method !== 'GET') return;
+  const url = e.request.url;
+  if (url.includes('supabase.co')) return;
+  e.respondWith(
+    fetch(e.request)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request).then((r) => r || caches.match('./index.html')))
+  );
+});`;
+
+      function isRunningStandalone() {
+        return (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.navigator.standalone === true
+        );
+      }
+
+      function isInAppBrowser() {
+        const ua = navigator.userAgent || '';
+        return /FBAN|FBAV|Instagram|Line\/|MicroMessenger|WhatsApp|WebView|; wv\)/i.test(ua);
+      }
+
+      function updateInstallUi() {
+        const pill = document.getElementById('btnInstallPill');
+        const nativeBtn = document.getElementById('btnNativeInstallNow');
+        const statusTxt = document.getElementById('pwaStatusText');
+        const warnBox = document.getElementById('inAppWarnBox');
+
+        if (isRunningStandalone()) {
+          if (pill) pill.classList.add('hidden');
+          return;
+        }
+        if (pill) pill.classList.remove('hidden');
+        if (warnBox) warnBox.classList.toggle('hidden', !isInAppBrowser());
+
+        if (deferredInstallPrompt) {
+          if (nativeBtn) nativeBtn.classList.remove('hidden');
+          if (statusTxt) statusTxt.textContent = 'Siap diinstal langsung (1 ketuk)';
+        } else {
+          if (nativeBtn) nativeBtn.classList.add('hidden');
+          if (statusTxt) statusTxt.textContent = isInAppBrowser() ? 'Buka di Chrome / Safari dulu' : 'Pasang lewat menu browser';
+        }
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallUi();
+      });
+
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        updateInstallUi();
+        closeSheets();
+        showToast('Aplikasi berhasil terpasang di HP');
+      });
+
+      // Silently register ./sw.js if hosted on HTTPS and file exists in repo
+      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker
+            .register('./sw.js')
+            .then(() => {
+              const badge = document.getElementById('swActiveBadge');
+              if (badge) {
+                badge.textContent = 'Aktif (Offline Ready)';
+                badge.className = 'text-[9.5px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full shrink-0';
+              }
+            })
+            .catch(() => {});
+        });
+      }
+
+      // =========================================================
       // 1. CONSTANTS, UUID & SQL SCHEMA
       // =========================================================
       const STATE_KEY = 'bebek_pg_state_v1';
@@ -1222,7 +1474,7 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.ingredients, public.active_
         } else {
           if (!customBase) {
             document.getElementById('inviteBaseUrlWrap').classList.remove('hidden');
-            showToast('Isi Alamat Web Hosting (mis. https://web-anda.netlify.app)');
+            showToast('Isi Alamat Web Hosting (mis. https://bars-on.github.io/Ternak-Bebek/)');
             return null;
           }
           base = customBase;
@@ -1634,29 +1886,29 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.ingredients, public.active_
 
         if (!isCloudConfigured()) {
           dot.className = 'w-2 h-2 rounded-full bg-gray-300';
-          lbl.textContent = qCount > 0 ? `Mode Lokal • ${qCount}` : 'Mode Lokal';
+          lbl.textContent = qCount > 0 ? `Lokal • ${qCount}` : 'Mode Lokal';
           sub.textContent = `Mode Lokal • ${cfg.farmCode} (${cfg.userName})`;
           return;
         }
         if (isSyncing) {
           dot.className = 'w-2 h-2 rounded-full bg-amber-300 animate-pulse';
-          lbl.textContent = 'Menyinkronkan...';
+          lbl.textContent = 'Sync...';
           sub.textContent = `Mengirim antrean ke PostgreSQL (${cfg.farmCode})`;
           return;
         }
         if (!isEffectivelyOnline()) {
           dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-          lbl.textContent = `Offline • ${qCount} Antrean`;
+          lbl.textContent = `Offline • ${qCount}`;
           sub.textContent = cfg.simOffline ? 'Simulasi Offline Aktif' : 'Perangkat sedang offline';
           return;
         }
         if (qCount > 0) {
           dot.className = 'w-2 h-2 rounded-full bg-amber-300';
-          lbl.textContent = `Online • ${qCount} Antrean`;
+          lbl.textContent = `Antre • ${qCount}`;
           sub.textContent = `Terhubung (${cfg.farmCode}) • Ada antrean tertunda`;
         } else {
           dot.className = 'w-2 h-2 rounded-full bg-emerald-300';
-          lbl.textContent = 'Online • Tersinkron';
+          lbl.textContent = 'Terhubung';
           sub.textContent = `Realtime aktif • ${cfg.farmCode} (${cfg.userName})`;
         }
       }
@@ -1684,7 +1936,6 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.ingredients, public.active_
         return p;
       }
 
-      // Deterministic Stock Balance & Moving Average Cost from append-only stock_ledger
       function computeStockMetrics() {
         const map = {};
         state.ingredients.forEach((ing) => {
@@ -1948,6 +2199,7 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.ingredients, public.active_
 
         document.getElementById('headerSubInfo').textContent = `${cfg.farmCode} • ${cfg.userName}`;
         updateSyncPill();
+        updateInstallUi();
         renderNav();
         renderRacik(calc, keepFocus);
         renderTimbang(calc);
@@ -1996,7 +2248,6 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.ingredients, public.active_
           })
           .join('');
 
-        // Ingredient cards
         if (!keepFocus) {
           const list = document.getElementById('formulaList');
           if (calc.rows.length === 0) {
@@ -2032,7 +2283,6 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.ingredients, public.active_
           }
         }
 
-        // SNI Evaluation Card
         const allOk = propLvl === 'ok' && pkLvl === 'ok' && emLvl === 'ok' && skLvl === 'ok' && airLvl !== 'bad';
         const ovPill = document.getElementById('evalOverallPill');
         ovPill.textContent = allOk ? 'LOLOS SNI' : 'PERLU SESUAIKAN';
@@ -2148,7 +2398,6 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.ingredients, public.active_
             .join('');
         }
 
-        // Stock ledger history
         const logs = state.stock_ledger.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 20);
         document.getElementById('stockLedgerCount').textContent = `${state.stock_ledger.length} mutasi`;
         document.getElementById('stockLedgerList').innerHTML = logs.length === 0
@@ -2221,7 +2470,6 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.ingredients, public.active_
           `)
           .join('');
 
-        // Period Events
         document.getElementById('hppEventCount').textContent = `${hpp.events.length} entri`;
         document.getElementById('hppEventsList').innerHTML = hpp.events.length === 0
           ? `<p class="text-xs text-gray-400 py-2">Belum ada catatan kejadian.</p>`
@@ -2257,7 +2505,6 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.ingredients, public.active_
               })
               .join('');
 
-        // Archived Periods
         const archived = state.farm_periods.filter((x) => x.status === 'archived');
         const archBox = document.getElementById('hppArchiveBox');
         if (archived.length === 0) {
@@ -2325,6 +2572,33 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.ingredients, public.active_
         enqueueOperation('active_formulas', 'upsert', state.activeFormula);
       }
 
+      // PWA Install Sheet handlers
+      document.getElementById('swScriptBox').textContent = SW_SCRIPT;
+      document.getElementById('btnInstallPill').addEventListener('click', async () => {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          const res = await deferredInstallPrompt.userChoice;
+          if (res && res.outcome === 'accepted') {
+            deferredInstallPrompt = null;
+            updateInstallUi();
+            return;
+          }
+        }
+        updateInstallUi();
+        openSheet('sheetInstallPwa');
+      });
+      document.getElementById('btnNativeInstallNow').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        const res = await deferredInstallPrompt.userChoice;
+        if (res && res.outcome === 'accepted') {
+          deferredInstallPrompt = null;
+          updateInstallUi();
+          closeSheets();
+        }
+      });
+      document.getElementById('btnCopySwCode').addEventListener('click', () => copyText(SW_SCRIPT, 'Kode sw.js berhasil disalin'));
+
       // Navigation
       document.querySelectorAll('.nav-btn').forEach((b) => {
         b.addEventListener('click', () => {
@@ -2362,7 +2636,6 @@ ALTER PUBLICATION supabase_realtime ADD TABLE public.ingredients, public.active_
           if (target === 'antrean') renderQueueSheet();
         });
       });
-      // Default active sync sub-tab styling
       document.querySelector('.sync-sub-btn[data-sync-sub="koneksi"]').click();
 
       document.getElementById('btnSaveConnect').addEventListener('click', () => {
