@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#1E4D3B" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -138,8 +138,10 @@
             background_color: '#F4F6F5',
             theme_color: '#1E4D3B',
             icons: [
-              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'maskable' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
             ]
           };
           const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
@@ -150,44 +152,266 @@
     })();
   </script>
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
   <!-- Supabase JS v2 SDK (Graceful Fallback to Mode Lokal if offline/unconfigured) -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <!-- Google Fonts: Plus Jakarta Sans & Inter (Fallback to system sans when offline) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-          colors: {
-            forest: {
-              DEFAULT: '#1E4D3B',
-              mid: '#2E6B53',
-              dark: '#15382B',
-            },
-            sage: {
-              DEFAULT: '#E6F2EC',
-              mid: '#CBE4D7',
-            },
-            canvas: '#F4F6F5',
-          },
-          borderRadius: {
-            widget: '16px',
-          },
-        },
-      },
-    };
-  </script>
+  <!-- Self-Contained Offline-Ready Tailwind CSS Bundle -->
+  <style id="tw-offline-css">
+    /* Self-contained Tailwind v3 Preflight + Compiled Utilities (100% Offline PWA Safe) */
+    *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e5e7eb; }
+    h1, h2, h3, h4, p, pre, ol, ul, figure { margin: 0; }
+    ol, ul { list-style: none; padding: 0; }
+    button, input, select, textarea { font-family: inherit; font-size: 100%; font-weight: inherit; line-height: inherit; color: inherit; margin: 0; padding: 0; }
+    button, select { text-transform: none; }
+    button, [type="button"], [type="submit"] { -webkit-appearance: button; background-color: transparent; background-image: none; cursor: pointer; }
+    svg { display: block; vertical-align: middle; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    strong { font-weight: 700; }
+    @keyframes tw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+    .border { border-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .p-1 { padding: 0.25rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .my-1 { margin-top: 0.25rem; margin-bottom: 0.25rem; }
+    .px-0\.5 { padding-left: 0.125rem; padding-right: 0.125rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pb-3\.5 { padding-bottom: 0.875rem; }
+    .pl-4 { padding-left: 1rem; }
+    .pr-2 { padding-right: 0.5rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-2\.5 { padding-top: 0.625rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-3\.5 { padding-top: 0.875rem; }
+    .animate-pulse { animation: tw-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    .bg-\[\#2A644D\] { background-color: #2A644D; }
+    .bg-amber-100 { background-color: rgb(254 243 199); }
+    .bg-amber-400 { background-color: rgb(251 191 36); }
+    .bg-amber-50 { background-color: rgb(255 251 235); }
+    .bg-amber-500 { background-color: rgb(245 158 11); }
+    .bg-canvas { background-color: rgb(244 246 245); }
+    .bg-emerald-100 { background-color: rgb(209 250 229); }
+    .bg-emerald-300 { background-color: rgb(110 231 183); }
+    .bg-emerald-400 { background-color: rgb(52 211 153); }
+    .bg-emerald-500\/30 { background-color: rgb(16 185 129 / 0.3); }
+    .bg-forest { background-color: rgb(30 77 59); }
+    .bg-gray-100 { background-color: rgb(243 244 246); }
+    .bg-gray-300 { background-color: rgb(209 213 219); }
+    .bg-gray-900 { background-color: rgb(17 24 39); }
+    .bg-red-100 { background-color: rgb(254 226 226); }
+    .bg-red-400 { background-color: rgb(248 113 113); }
+    .bg-red-50 { background-color: rgb(254 242 242); }
+    .bg-red-500 { background-color: rgb(239 68 68); }
+    .bg-sage { background-color: rgb(230 242 236); }
+    .bg-sage\/60 { background-color: rgb(230 242 236 / 0.6); }
+    .bg-sage\/70 { background-color: rgb(230 242 236 / 0.7); }
+    .bg-sage\/75 { background-color: rgb(230 242 236 / 0.75); }
+    .bg-sky-300 { background-color: rgb(125 211 252); }
+    .bg-sky-600 { background-color: rgb(2 132 199); }
+    .bg-transparent { background-color: transparent; }
+    .bg-white { background-color: rgb(255 255 255); }
+    .bg-white\/15 { background-color: rgb(255 255 255 / 0.15); }
+    .block { display: block; }
+    .border-amber-200 { border-color: rgb(253 230 138); }
+    .border-dashed { border-style: dashed; }
+    .border-emerald-100\/25 { border-color: rgb(209 250 229 / 0.25); }
+    .border-emerald-300\/30 { border-color: rgb(110 231 183 / 0.3); }
+    .border-forest\/30 { border-color: rgb(30 77 59 / 0.3); }
+    .border-forest\/40 { border-color: rgb(30 77 59 / 0.4); }
+    .border-gray-100 { border-color: rgb(243 244 246); }
+    .border-gray-200 { border-color: rgb(229 231 235); }
+    .border-gray-200\/80 { border-color: rgb(229 231 235 / 0.8); }
+    .border-red-200 { border-color: rgb(254 202 202); }
+    .border-sage-mid { border-color: rgb(203 228 215); }
+    .break-words { overflow-wrap: break-word; }
+    .cursor-pointer { cursor: pointer; }
+    .divide-gray-100 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(243 244 246); }
+    .divide-gray-200\/60 > :not([hidden]) ~ :not([hidden]) { border-color: rgb(229 231 235 / 0.6); }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; border-top-style: solid; }
+    .fixed { position: fixed; }
+    .flex { display: flex; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex-col { flex-direction: column; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-medium { font-weight: 500; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .font-normal { font-weight: 400; }
+    .font-semibold { font-weight: 600; }
+    .gap-0\.5 { gap: 0.125rem; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .grid { display: grid; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .h-1 { height: 0.25rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-9 { height: 2.25rem; }
+    .h-\[62px\] { height: 62px; }
+    .h-full { height: 100%; }
+    .inline-block { display: inline-block; }
+    .inline-flex { display: inline-flex; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .leading-relaxed { line-height: 1.625; }
+    .leading-tight { line-height: 1.25; }
+    .list-decimal { list-style-type: decimal; }
+    .max-h-\[24vh\] { max-height: 24vh; }
+    .max-h-\[34vh\] { max-height: 34vh; }
+    .max-h-\[38vh\] { max-height: 38vh; }
+    .max-h-\[52vh\] { max-height: 52vh; }
+    .min-w-0 { min-width: 0px; }
+    .opacity-80 { opacity: 0.8; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .relative { position: relative; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-\[10px\] { border-radius: 10px; }
+    .rounded-\[14px\] { border-radius: 14px; }
+    .rounded-\[16px\] { border-radius: 16px; }
+    .rounded-b-\[20px\] { border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .select-all { user-select: all; }
+    .shadow-inner { box-shadow: inset 0 2px 4px 0 rgb(0 0 0 / 0.05); }
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05); }
+    .shrink-0 { flex-shrink: 0; }
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+    .sticky { position: sticky; }
+    .text-\[10\.5px\] { font-size: 10.5px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[11\.5px\] { font-size: 11.5px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-\[15px\] { font-size: 15px; }
+    .text-\[9\.5px\] { font-size: 9.5px; }
+    .text-\[9px\] { font-size: 9px; }
+    .text-amber-600 { color: rgb(217 119 6); }
+    .text-amber-700 { color: rgb(180 83 9); }
+    .text-amber-800 { color: rgb(146 64 14); }
+    .text-amber-900 { color: rgb(120 53 15); }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-center { text-align: center; }
+    .text-emerald-100\/80 { color: rgb(209 250 229 / 0.8); }
+    .text-emerald-200 { color: rgb(167 243 208); }
+    .text-emerald-600 { color: rgb(5 150 105); }
+    .text-emerald-700 { color: rgb(4 120 87); }
+    .text-emerald-800 { color: rgb(6 95 70); }
+    .text-forest { color: rgb(30 77 59); }
+    .text-forest\/75 { color: rgb(30 77 59 / 0.75); }
+    .text-gray-400 { color: rgb(156 163 175); }
+    .text-gray-500 { color: rgb(107 114 128); }
+    .text-gray-600 { color: rgb(75 85 99); }
+    .text-gray-700 { color: rgb(55 65 81); }
+    .text-gray-800 { color: rgb(31 41 55); }
+    .text-gray-900 { color: rgb(17 24 39); }
+    .text-left { text-align: left; }
+    .text-red-500 { color: rgb(239 68 68); }
+    .text-red-600 { color: rgb(220 38 38); }
+    .text-red-600\/90 { color: rgb(220 38 38 / 0.9); }
+    .text-red-700 { color: rgb(185 28 28); }
+    .text-red-800 { color: rgb(153 27 27); }
+    .text-red-900 { color: rgb(127 29 29); }
+    .text-right { text-align: right; }
+    .text-sky-700 { color: rgb(3 105 161); }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-white { color: rgb(255 255 255); }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .top-0 { top: 0px; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .transition { transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .uppercase { text-transform: uppercase; }
+    .w-10 { width: 2.5rem; }
+    .w-16 { width: 4rem; }
+    .w-2 { width: 0.5rem; }
+    .w-20 { width: 5rem; }
+    .w-3\.5 { width: 0.875rem; }
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-9 { width: 2.25rem; }
+    .w-full { width: 100%; }
+    .z-30 { z-index: 30; }
+    .hidden { display: none !important; }
+    .active\:scale-95:active { transform: scale(0.95); }
+    .active\:scale-\[0\.99\]:active { transform: scale(0.99); }
+    .after\:absolute::after { position: absolute; }
+    .after\:bg-white::after { background-color: rgb(255 255 255); }
+    .after\:content-\[\'\'\]::after { content: ''; }
+    .after\:h-4::after { height: 1rem; }
+    .after\:left-0\.5::after { left: 0.125rem; }
+    .after\:rounded-full::after { border-radius: 9999px; }
+    .after\:top-0\.5::after { top: 0.125rem; }
+    .after\:transition-all::after { transition-property: all; transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); transition-duration: 150ms; }
+    .after\:w-4::after { width: 1rem; }
+    .focus\:border-forest:focus { border-color: rgb(30 77 59); }
+    .focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+    .hover\:bg-emerald-500\/45:hover { background-color: rgb(16 185 129 / 0.45); }
+    .hover\:bg-forest-dark:hover { background-color: rgb(21 56 43); }
+    .hover\:bg-sage\/60:hover { background-color: rgb(230 242 236 / 0.6); }
+    .hover\:bg-white\/25:hover { background-color: rgb(255 255 255 / 0.25); }
+    .hover\:text-gray-800:hover { color: rgb(31 41 55); }
+    .hover\:text-red-600:hover { color: rgb(220 38 38); }
+    .peer:checked ~ .peer-checked\:after\:translate-x-5::after { transform: translateX(1.25rem); }
+    .peer:checked ~ .peer-checked\:bg-amber-500 { background-color: rgb(245 158 11); }
+  </style>
   <style>
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
+    }
+    button, input, select {
+      touch-action: manipulation;
     }
     html, body {
       margin: 0;
@@ -271,6 +495,7 @@
       transition: transform 0.24s cubic-bezier(0.32, 0.72, 0, 1);
       display: flex;
       flex-direction: column;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
       box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.14);
     }
     .bottom-sheet.open {
@@ -657,7 +882,7 @@
 
       <div class="flex items-center justify-between px-0.5">
         <span class="text-xs font-semibold text-gray-500">Database Bahan (<span id="dbCount">18</span>)</span>
-        <span class="text-[11px] text-gray-400">Ketuk untuk edit gizi &amp; min stok</span>
+        <span class="text-[11px] text-gray-400">Ketuk bahan untuk edit / hapus</span>
       </div>
 
       <div id="dbCardsList" class="space-y-2"></div>
@@ -891,19 +1116,19 @@
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label for="giziPk" class="block text-[11px] font-semibold text-gray-700 mb-1">Protein / PK (%)</label>
-          <input id="giziPk" type="number" inputmode="decimal" step="0.1" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-forest" />
+          <input id="giziPk" type="number" inputmode="decimal" step="0.1" min="0" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
           <label for="giziEm" class="block text-[11px] font-semibold text-gray-700 mb-1">Energi / EM (kkal)</label>
-          <input id="giziEm" type="number" inputmode="numeric" step="10" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-forest" />
+          <input id="giziEm" type="number" inputmode="numeric" step="10" min="0" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
           <label for="giziSk" class="block text-[11px] font-semibold text-gray-700 mb-1">Serat / SK (%)</label>
-          <input id="giziSk" type="number" inputmode="decimal" step="0.1" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-forest" />
+          <input id="giziSk" type="number" inputmode="decimal" step="0.1" min="0" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
           <label for="giziMoisture" class="block text-[11px] font-semibold text-gray-700 mb-1">Kadar Air (%)</label>
-          <input id="giziMoisture" type="number" inputmode="decimal" step="0.5" max="95" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-forest" />
+          <input id="giziMoisture" type="number" inputmode="decimal" step="0.5" min="0" max="95" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-forest" />
         </div>
       </div>
       <div class="space-y-2">
@@ -1045,27 +1270,27 @@
         </div>
         <div>
           <label for="pInitialDod" class="block text-[11px] font-semibold text-gray-700 mb-1">Populasi Awal (DOD)</label>
-          <input id="pInitialDod" type="number" inputmode="numeric" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
+          <input id="pInitialDod" type="number" inputmode="numeric" min="1" step="1" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
           <label for="pDodPrice" class="block text-[11px] font-semibold text-gray-700 mb-1">Harga DOD / ekor</label>
-          <input id="pDodPrice" type="number" inputmode="numeric" step="500" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
+          <input id="pDodPrice" type="number" inputmode="numeric" min="0" step="500" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
           <label for="pTargetLiveKg" class="block text-[11px] font-semibold text-gray-700 mb-1">Bobot Hidup (kg/ekor)</label>
-          <input id="pTargetLiveKg" type="number" inputmode="decimal" step="0.05" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
+          <input id="pTargetLiveKg" type="number" inputmode="decimal" min="0.1" step="0.05" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
           <label for="pSlaughterCost" class="block text-[11px] font-semibold text-gray-700 mb-1">Biaya Potong / ekor</label>
-          <input id="pSlaughterCost" type="number" inputmode="numeric" step="500" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
+          <input id="pSlaughterCost" type="number" inputmode="numeric" min="0" step="500" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
           <label for="pPriceLive" class="block text-[11px] font-semibold text-gray-700 mb-1">Harga Jual Hidup</label>
-          <input id="pPriceLive" type="number" inputmode="numeric" step="1000" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
+          <input id="pPriceLive" type="number" inputmode="numeric" min="0" step="1000" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
           <label for="pPriceCarcass" class="block text-[11px] font-semibold text-gray-700 mb-1">Harga Jual Karkas</label>
-          <input id="pPriceCarcass" type="number" inputmode="numeric" step="1000" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
+          <input id="pPriceCarcass" type="number" inputmode="numeric" min="0" step="1000" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
       </div>
       <button id="btnSavePeriod" type="button" class="w-full py-3 rounded-xl bg-forest text-white font-semibold text-xs">Simpan Periode</button>
@@ -1082,11 +1307,11 @@
     <div class="p-5 space-y-3">
       <div id="evQtyWrap">
         <label id="evQtyLabel" for="evQty" class="block text-[11px] font-semibold text-gray-700 mb-1">Jumlah</label>
-        <input id="evQty" type="number" inputmode="decimal" step="any" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-forest" />
+        <input id="evQty" type="number" inputmode="decimal" min="0" step="any" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-forest" />
       </div>
       <div id="evAmountWrap" class="hidden">
         <label for="evAmount" class="block text-[11px] font-semibold text-gray-700 mb-1">Nominal Biaya (Rp)</label>
-        <input id="evAmount" type="number" inputmode="numeric" step="1000" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-forest" />
+        <input id="evAmount" type="number" inputmode="numeric" min="0" step="1000" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:border-forest" />
       </div>
       <div>
         <label for="evNote" class="block text-[11px] font-semibold text-gray-700 mb-1">Keterangan</label>
@@ -1134,30 +1359,34 @@
         </div>
         <div>
           <label for="ingPrice" class="block text-[11px] font-semibold text-gray-700 mb-1">Harga Default (Rp/kg)</label>
-          <input id="ingPrice" type="number" inputmode="numeric" step="100" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
+          <input id="ingPrice" type="number" inputmode="numeric" min="0" step="100" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
           <label for="ingPk" class="block text-[11px] font-semibold text-gray-700 mb-1">PK (%)</label>
-          <input id="ingPk" type="number" inputmode="decimal" step="0.1" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
+          <input id="ingPk" type="number" inputmode="decimal" min="0" step="0.1" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
           <label for="ingEm" class="block text-[11px] font-semibold text-gray-700 mb-1">EM (kkal/kg)</label>
-          <input id="ingEm" type="number" inputmode="numeric" step="10" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
+          <input id="ingEm" type="number" inputmode="numeric" min="0" step="10" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
           <label for="ingSk" class="block text-[11px] font-semibold text-gray-700 mb-1">SK (%)</label>
-          <input id="ingSk" type="number" inputmode="decimal" step="0.1" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
+          <input id="ingSk" type="number" inputmode="decimal" min="0" step="0.1" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
           <label for="ingMoisture" class="block text-[11px] font-semibold text-gray-700 mb-1">Kadar Air (%)</label>
-          <input id="ingMoisture" type="number" inputmode="decimal" step="0.5" max="95" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
+          <input id="ingMoisture" type="number" inputmode="decimal" min="0" step="0.5" max="95" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
       </div>
       <div>
         <label for="ingMinStock" class="block text-[11px] font-semibold text-gray-700 mb-1">Stok Minimum (kg)</label>
         <input id="ingMinStock" type="number" inputmode="decimal" step="1" min="0" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
       </div>
-      <button id="btnSaveIng" type="button" class="w-full py-3 rounded-xl bg-forest text-white font-semibold text-xs">Simpan Bahan</button>
+      <div id="ingInFormulaNote" class="hidden bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 text-[11px] text-amber-800 leading-relaxed">
+        Bahan ini sedang dipakai di racikan aktif. Jika dihapus, bahan juga akan dikeluarkan dari racikan.
+      </div>
+      <button id="btnSaveIng" type="button" class="w-full py-3 rounded-xl bg-forest text-white font-semibold text-xs active:scale-[0.99] transition">Simpan Bahan</button>
+      <button id="btnDeleteIng" type="button" class="hidden w-full py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-600 font-semibold text-xs active:scale-[0.99] transition">Hapus Bahan</button>
     </div>
   </div>
 
@@ -1193,7 +1422,7 @@
       // 0. PWA INSTALL PROMPT & SERVICE WORKER SUPPORT
       // =========================================================
       let deferredInstallPrompt = null;
-      const SW_SCRIPT = `const CACHE_NAME = 'pakan-bebek-v2';
+      const SW_SCRIPT = `const CACHE_NAME = 'pakan-bebek-v3';
 const ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {
@@ -1212,17 +1441,24 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+  if (!e.request.url.startsWith('http://') && !e.request.url.startsWith('https://')) return;
   if (e.request.url.includes('supabase.co')) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {
-        if (res && res.status === 200) {
+        if (res && res.status === 200 && (res.type === 'basic' || res.type === 'cors')) {
           const clone = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
+          caches.open(CACHE_NAME).then((c) => c.put(e.request, clone)).catch(() => {});
         }
         return res;
       })
-      .catch(() => caches.match(e.request).then((m) => m || caches.match('./index.html')))
+      .catch(() =>
+        caches.match(e.request).then((m) => {
+          if (m) return m;
+          if (e.request.mode === 'navigate') return caches.match('./index.html');
+          return Response.error();
+        })
+      )
   );
 });`;
 
@@ -1519,14 +1755,35 @@ END $$;`;
         return `${y}-${m}-${day}`;
       }
 
+      function numOr(val, fallback) {
+        if (val === null || val === undefined || val === '') return fallback;
+        const n = Number(val);
+        return Number.isFinite(n) ? n : fallback;
+      }
+
+      function roundQty(val, dec = 4) {
+        const n = Number(val);
+        if (!Number.isFinite(n) || Math.abs(n) < 1e-6) return 0;
+        return Number(n.toFixed(dec));
+      }
+
+      function safeDateISO(raw, fallback) {
+        const s = String(raw || '').trim().slice(0, 10);
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+          const d = new Date(s + 'T00:00:00');
+          if (!Number.isNaN(d.getTime())) return s;
+        }
+        return fallback || todayISO();
+      }
+
       function fmtRp(n) {
-        const v = Math.round(Number(n) || 0);
+        const v = Math.round(numOr(n, 0));
         const sign = v < 0 ? '-' : '';
         return sign + 'Rp ' + Math.abs(v).toLocaleString('id-ID');
       }
 
       function fmtNum(n, dec = 2) {
-        const v = Number(n) || 0;
+        const v = numOr(n, 0);
         return v.toLocaleString('id-ID', { minimumFractionDigits: dec, maximumFractionDigits: dec });
       }
 
@@ -1534,6 +1791,7 @@ END $$;`;
         if (!iso) return '';
         try {
           const d = new Date(iso);
+          if (Number.isNaN(d.getTime())) return '';
           return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ' ' +
             d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         } catch (e) {
@@ -1558,7 +1816,7 @@ END $$;`;
         return u;
       }
 
-      function copyToClipboard(text, successMsg) {
+      function fallbackCopyText(text, successMsg) {
         const ta = document.createElement('textarea');
         ta.value = text;
         ta.setAttribute('readonly', '');
@@ -1573,12 +1831,16 @@ END $$;`;
           ok = document.execCommand('copy');
         } catch (e) {}
         document.body.removeChild(ta);
-        if (ok) {
-          showToast(successMsg || 'Berhasil disalin');
-        } else if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(successMsg || 'Berhasil disalin')).catch(() => showToast('Gagal menyalin otomatis'));
+        showToast(ok ? (successMsg || 'Berhasil disalin') : 'Gagal menyalin otomatis');
+      }
+
+      function copyToClipboard(text, successMsg) {
+        if (window.isSecureContext && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg || 'Berhasil disalin'))
+            .catch(() => fallbackCopyText(text, successMsg));
         } else {
-          showToast('Gagal menyalin otomatis');
+          fallbackCopyText(text, successMsg);
         }
       }
 
@@ -1675,6 +1937,37 @@ END $$;`;
         }
       }
 
+      function sanitizeState(raw) {
+        const def = buildDefaultState();
+        if (!raw || typeof raw !== 'object') return def;
+        const ingredients = Array.isArray(raw.ingredients)
+          ? raw.ingredients.filter((i) => i && typeof i === 'object' && i.id && i.name)
+          : def.ingredients;
+        const rawForm = raw.formula && typeof raw.formula === 'object' ? raw.formula : {};
+        const formula = {
+          phase: STANDARDS[rawForm.phase] ? rawForm.phase : def.formula.phase,
+          batchDry: Math.max(0.5, numOr(rawForm.batchDry, def.formula.batchDry)),
+          premixPct: Math.max(0, numOr(rawForm.premixPct, def.formula.premixPct)),
+          premixPrice: Math.max(0, numOr(rawForm.premixPrice, def.formula.premixPrice)),
+          items: Array.isArray(rawForm.items) ? rawForm.items.filter((it) => it && it.ingId) : def.formula.items
+        };
+        const stockLedger = Array.isArray(raw.stockLedger)
+          ? raw.stockLedger.filter((r) => r && r.id && r.ingId)
+          : def.stockLedger;
+        const periods = Array.isArray(raw.periods) && raw.periods.length > 0
+          ? raw.periods.filter((p) => p && p.id && p.name)
+          : def.periods;
+        const periodEvents = Array.isArray(raw.periodEvents)
+          ? raw.periodEvents.filter((e) => e && e.id && e.periodId)
+          : def.periodEvents;
+        return { ingredients, formula, stockLedger, periods, periodEvents };
+      }
+
+      function sanitizeQueue(raw) {
+        if (!Array.isArray(raw)) return [];
+        return raw.filter((op) => op && typeof op === 'object' && op.table && op.row && typeof op.row === 'object');
+      }
+
       let config = Object.assign(
         {
           url: '',
@@ -1684,11 +1977,11 @@ END $$;`;
           simulateOffline: false,
           inviteBaseUrl: ''
         },
-        loadJSON(STORAGE_KEYS.CONFIG, {})
+        loadJSON(STORAGE_KEYS.CONFIG, {}) || {}
       );
 
-      let state = loadJSON(STORAGE_KEYS.STATE, null) || buildDefaultState();
-      let offlineQueue = loadJSON(STORAGE_KEYS.QUEUE, []);
+      let state = sanitizeState(loadJSON(STORAGE_KEYS.STATE, null));
+      let offlineQueue = sanitizeQueue(loadJSON(STORAGE_KEYS.QUEUE, []));
 
       // UI local state
       let activeTab = 'racik';
@@ -1698,21 +1991,39 @@ END $$;`;
       let editingIngId = null;
       let activePeriodEventType = 'mortality';
       let pendingInvitePayload = null;
+      let clearQueueConfirmTimer = null;
+      let clearQueueArmed = false;
+      let deleteIngConfirmTimer = null;
+      let deleteIngArmed = false;
+      let lastActionTs = 0;
 
       // Cloud Sync state
       let supaClient = null;
       let realtimeChannel = null;
       let isSyncing = false;
+      let needReflush = false;
+      let isPulling = false;
+      let queuedPull = false;
+      let realtimePullTimer = null;
       let lastSyncError = null;
       let lastSyncErrorHint = '';
       let formulaSyncTimer = null;
 
       const APPEND_ONLY_TABLES = new Set(['stock_ledger', 'period_events']);
 
+      function isDuplicateTap() {
+        const now = Date.now();
+        if (now - lastActionTs < 450) return true;
+        lastActionTs = now;
+        return false;
+      }
+
       function saveLocalState() {
         try {
           localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(state));
-        } catch (e) {}
+        } catch (e) {
+          showToast('Penyimpanan lokal HP penuh — sebagian data gagal disimpan');
+        }
       }
 
       function saveQueue() {
@@ -1739,9 +2050,14 @@ END $$;`;
         return navigator.onLine && !config.simulateOffline;
       }
 
-      function getPendingIdSet() {
+      function getCurrentFarmCode() {
+        return (config.farmCode || 'KANDANG-01').trim().toUpperCase();
+      }
+
+      function getPendingIdSet(farmCodeFilter) {
         const s = new Set();
         offlineQueue.forEach((op) => {
+          if (farmCodeFilter && op.row && op.row.farm_code !== farmCodeFilter) return;
           if (op.row && op.row.id) s.add(String(op.row.id));
         });
         return s;
@@ -1785,13 +2101,14 @@ END $$;`;
         };
       }
 
-      function enqueueOperation(table, row, label) {
+      function enqueueOperation(table, row, label, deferFlush, action) {
         if (!isCloudConfigured()) {
           updateSyncUi();
           return;
         }
-        const farmCode = (config.farmCode || 'KANDANG-01').trim().toUpperCase();
+        const farmCode = getCurrentFarmCode();
         const payloadRow = { ...row, farm_code: farmCode };
+        const opAction = action === 'delete' ? 'delete' : 'upsert';
 
         // Deduplicate non-append-only state updates in queue
         if (!APPEND_ONLY_TABLES.has(table)) {
@@ -1800,6 +2117,7 @@ END $$;`;
           const item = {
             qid: genUUID(),
             table,
+            action: opAction,
             dedupeKey: matchKey,
             row: payloadRow,
             label: label || table,
@@ -1814,6 +2132,7 @@ END $$;`;
           offlineQueue.push({
             qid: genUUID(),
             table,
+            action: opAction,
             dedupeKey: null,
             row: payloadRow,
             label: label || table,
@@ -1823,13 +2142,20 @@ END $$;`;
 
         saveQueue();
         updateSyncUi();
-        if (isEffectivelyOnline()) {
-          flushQueue(false);
+        if (!deferFlush && isEffectivelyOnline()) {
+          if (isSyncing) {
+            needReflush = true;
+          } else {
+            flushQueue(false);
+          }
         }
       }
 
       async function flushQueue(manualTrigger) {
-        if (isSyncing) return;
+        if (isSyncing) {
+          needReflush = true;
+          return;
+        }
         if (!isCloudConfigured()) {
           if (manualTrigger) showToast('Isi koneksi Supabase dulu');
           return;
@@ -1855,6 +2181,7 @@ END $$;`;
         }
 
         isSyncing = true;
+        needReflush = false;
         lastSyncError = null;
         lastSyncErrorHint = '';
         updateSyncUi();
@@ -1864,7 +2191,13 @@ END $$;`;
           while (offlineQueue.length > 0 && isEffectivelyOnline()) {
             const op = offlineQueue[0];
             let res;
-            if (APPEND_ONLY_TABLES.has(op.table)) {
+            if (op.action === 'delete') {
+              res = await supaClient
+                .from(op.table)
+                .delete()
+                .eq('farm_code', op.row.farm_code)
+                .eq('id', op.row.id);
+            } else if (APPEND_ONLY_TABLES.has(op.table)) {
               res = await supaClient
                 .from(op.table)
                 .upsert(op.row, { onConflict: 'id', ignoreDuplicates: true });
@@ -1881,7 +2214,12 @@ END $$;`;
             if (res && res.error) {
               throw res.error;
             }
-            offlineQueue.shift();
+            if (offlineQueue[0] && offlineQueue[0].qid === op.qid) {
+              offlineQueue.shift();
+            } else {
+              const idx = offlineQueue.findIndex((x) => x.qid === op.qid);
+              if (idx >= 0) offlineQueue.splice(idx, 1);
+            }
             sentCount++;
             saveQueue();
           }
@@ -1900,15 +2238,38 @@ END $$;`;
           updateSyncUi();
           renderStockTab();
           renderHppTab();
+          if (needReflush && offlineQueue.length > 0 && isEffectivelyOnline() && !lastSyncError) {
+            needReflush = false;
+            flushQueue(false);
+          }
         }
       }
 
-      function initSupabase(pullAfterConnect) {
+      function disconnectSupabase() {
+        clearTimeout(realtimePullTimer);
+        realtimePullTimer = null;
         if (realtimeChannel && supaClient) {
           try { supaClient.removeChannel(realtimeChannel); } catch (e) {}
-          realtimeChannel = null;
         }
+        realtimeChannel = null;
         supaClient = null;
+      }
+
+      function scheduleRealtimePull() {
+        if (!isEffectivelyOnline()) return;
+        clearTimeout(realtimePullTimer);
+        realtimePullTimer = setTimeout(() => {
+          if (!isEffectivelyOnline()) return;
+          if (isSyncing) {
+            scheduleRealtimePull();
+            return;
+          }
+          pullFromCloud(false);
+        }, 650);
+      }
+
+      function initSupabase(pullAfterConnect) {
+        disconnectSupabase();
 
         if (!isCloudConfigured()) {
           updateSyncUi();
@@ -1937,9 +2298,10 @@ END $$;`;
 
       function setupRealtimeSubscription() {
         if (!supaClient || !isCloudConfigured()) return;
-        const farmCode = (config.farmCode || 'KANDANG-01').trim().toUpperCase();
+        const farmCode = getCurrentFarmCode();
         if (realtimeChannel) {
           try { supaClient.removeChannel(realtimeChannel); } catch (e) {}
+          realtimeChannel = null;
         }
 
         const tables = ['ingredients', 'active_formulas', 'stock_ledger', 'farm_periods', 'period_events'];
@@ -1949,9 +2311,7 @@ END $$;`;
             'postgres_changes',
             { event: '*', schema: 'public', table: tbl, filter: `farm_code=eq.${farmCode}` },
             () => {
-              if (isEffectivelyOnline()) {
-                pullFromCloud(false);
-              }
+              scheduleRealtimePull();
             }
           );
         });
@@ -1967,8 +2327,13 @@ END $$;`;
           if (manualTrigger) showToast('Sedang offline — tidak bisa menarik data');
           return;
         }
+        if (isPulling) {
+          queuedPull = true;
+          return;
+        }
 
-        const farmCode = (config.farmCode || 'KANDANG-01').trim().toUpperCase();
+        isPulling = true;
+        const farmCode = getCurrentFarmCode();
         try {
           const [resIng, resForm, resStock, resPer, resEv] = await Promise.all([
             supaClient.from('ingredients').select('*').eq('farm_code', farmCode),
@@ -1982,41 +2347,92 @@ END $$;`;
           if (firstErr && firstErr.error) throw firstErr.error;
 
           lastSyncError = null;
+          lastSyncErrorHint = '';
 
-          // Merge ingredients (keep cloud + overlay any local pending)
+          const farmPendingOps = offlineQueue.filter((op) => op.row && op.row.farm_code === farmCode);
+          const pendingIds = getPendingIdSet(farmCode);
+          const hasCloudData = Boolean(
+            (resIng.data && resIng.data.length > 0) ||
+            resForm.data ||
+            (resStock.data && resStock.data.length > 0) ||
+            (resPer.data && resPer.data.length > 0) ||
+            (resEv.data && resEv.data.length > 0)
+          );
+
+          // Merge ingredients (authoritative cloud list + replay pending local upsert/delete ops)
+          const pendingIngOps = farmPendingOps.filter((op) => op.table === 'ingredients');
           if (resIng.data && resIng.data.length > 0) {
-            const map = new Map(state.ingredients.map((i) => [i.id, i]));
+            const map = new Map();
             resIng.data.forEach((r) => {
               map.set(r.id, {
                 id: r.id,
                 name: r.name,
                 cat: r.cat || 'Bahan Lokal',
-                pk: Number(r.pk) || 0,
-                em: Number(r.em) || 0,
-                sk: Number(r.sk) || 0,
-                moisture: Number(r.moisture) || 0,
-                price: Number(r.price) || 0,
-                minStock: Number(r.min_stock) || 0
+                pk: Math.max(0, numOr(r.pk, 0)),
+                em: Math.max(0, numOr(r.em, 0)),
+                sk: Math.max(0, numOr(r.sk, 0)),
+                moisture: Math.min(95, Math.max(0, numOr(r.moisture, 12))),
+                price: Math.max(0, numOr(r.price, 0)),
+                minStock: Math.max(0, numOr(r.min_stock, 0))
               });
+            });
+            pendingIngOps.forEach((op) => {
+              const r = op.row;
+              if (op.action === 'delete') {
+                map.delete(r.id);
+              } else {
+                map.set(r.id, {
+                  id: r.id,
+                  name: r.name,
+                  cat: r.cat || 'Bahan Lokal',
+                  pk: Math.max(0, numOr(r.pk, 0)),
+                  em: Math.max(0, numOr(r.em, 0)),
+                  sk: Math.max(0, numOr(r.sk, 0)),
+                  moisture: Math.min(95, Math.max(0, numOr(r.moisture, 12))),
+                  price: Math.max(0, numOr(r.price, 0)),
+                  minStock: Math.max(0, numOr(r.min_stock, 0))
+                });
+              }
+            });
+            state.ingredients = Array.from(map.values());
+          } else if (pendingIngOps.length > 0) {
+            const map = new Map(state.ingredients.map((i) => [i.id, i]));
+            pendingIngOps.forEach((op) => {
+              const r = op.row;
+              if (op.action === 'delete') {
+                map.delete(r.id);
+              } else {
+                map.set(r.id, {
+                  id: r.id,
+                  name: r.name,
+                  cat: r.cat || 'Bahan Lokal',
+                  pk: Math.max(0, numOr(r.pk, 0)),
+                  em: Math.max(0, numOr(r.em, 0)),
+                  sk: Math.max(0, numOr(r.sk, 0)),
+                  moisture: Math.min(95, Math.max(0, numOr(r.moisture, 12))),
+                  price: Math.max(0, numOr(r.price, 0)),
+                  minStock: Math.max(0, numOr(r.min_stock, 0))
+                });
+              }
             });
             state.ingredients = Array.from(map.values());
           }
 
-          // Merge active formula
-          if (resForm.data) {
+          // Merge active formula (keep pending local formula if queued)
+          const hasPendingFormula = farmPendingOps.some((op) => op.table === 'active_formulas');
+          if (resForm.data && !hasPendingFormula) {
             const f = resForm.data;
             state.formula = {
-              phase: f.phase || 'grower',
-              batchDry: Number(f.batch_dry) || 10,
-              premixPct: Number(f.premix_pct) >= 0 ? Number(f.premix_pct) : 0.5,
-              premixPrice: Number(f.premix_price) >= 0 ? Number(f.premix_price) : 30000,
+              phase: STANDARDS[f.phase] ? f.phase : 'grower',
+              batchDry: Math.max(0.5, numOr(f.batch_dry, 10)),
+              premixPct: Math.max(0, numOr(f.premix_pct, 0.5)),
+              premixPrice: Math.max(0, numOr(f.premix_price, 30000)),
               items: Array.isArray(f.items) ? f.items : state.formula.items
             };
           }
 
           // Merge append-only stock_ledger by UUID (preserving local pending rows)
           if (resStock.data) {
-            const pendingIds = getPendingIdSet();
             const map = new Map();
             resStock.data.forEach((r) => {
               map.set(r.id, {
@@ -2024,8 +2440,8 @@ END $$;`;
                 ingId: r.ing_id,
                 ingName: r.ing_name,
                 type: r.type,
-                deltaKg: Number(r.delta_kg) || 0,
-                unitPrice: Number(r.unit_price) || 0,
+                deltaKg: numOr(r.delta_kg, 0),
+                unitPrice: Math.max(0, numOr(r.unit_price, 0)),
                 note: r.note || '',
                 createdBy: r.created_by || '',
                 createdAt: r.created_at
@@ -2036,39 +2452,57 @@ END $$;`;
                 map.set(localRow.id, localRow);
               }
             });
-            if (resStock.data.length > 0 || pendingIds.size > 0) {
-              state.stockLedger = Array.from(map.values()).sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+            if (hasCloudData || resStock.data.length > 0 || pendingIds.size > 0) {
+              state.stockLedger = Array.from(map.values()).sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
             }
           }
 
-          // Merge periods
+          // Merge periods (preserve zero values & overlay pending local periods)
           if (resPer.data && resPer.data.length > 0) {
-            state.periods = resPer.data.map((r) => ({
-              id: r.id,
-              name: r.name,
-              startDate: r.start_date || todayISO(),
-              initialDod: Number(r.initial_dod) || 100,
-              dodPrice: Number(r.dod_price) || 11000,
-              targetLiveKg: Number(r.target_live_kg) || 1.45,
-              slaughterCost: Number(r.slaughter_cost) || 3500,
-              sellPriceLive: Number(r.sell_price_live) || 44000,
-              sellPriceCarcass: Number(r.sell_price_carcass) || 53000,
-              status: r.status || 'active'
-            }));
+            const pMap = new Map();
+            resPer.data.forEach((r) => {
+              pMap.set(r.id, {
+                id: r.id,
+                name: r.name,
+                startDate: safeDateISO(r.start_date, todayISO()),
+                initialDod: Math.max(1, Math.round(numOr(r.initial_dod, 100))),
+                dodPrice: Math.max(0, numOr(r.dod_price, 11000)),
+                targetLiveKg: Math.max(0.1, numOr(r.target_live_kg, 1.45)),
+                slaughterCost: Math.max(0, numOr(r.slaughter_cost, 3500)),
+                sellPriceLive: Math.max(0, numOr(r.sell_price_live, 44000)),
+                sellPriceCarcass: Math.max(0, numOr(r.sell_price_carcass, 53000)),
+                status: r.status || 'active'
+              });
+            });
+            farmPendingOps.filter((op) => op.table === 'farm_periods').forEach((op) => {
+              const r = op.row;
+              pMap.set(r.id, {
+                id: r.id,
+                name: r.name,
+                startDate: safeDateISO(r.start_date, todayISO()),
+                initialDod: Math.max(1, Math.round(numOr(r.initial_dod, 100))),
+                dodPrice: Math.max(0, numOr(r.dod_price, 11000)),
+                targetLiveKg: Math.max(0.1, numOr(r.target_live_kg, 1.45)),
+                slaughterCost: Math.max(0, numOr(r.slaughter_cost, 3500)),
+                sellPriceLive: Math.max(0, numOr(r.sell_price_live, 44000)),
+                sellPriceCarcass: Math.max(0, numOr(r.sell_price_carcass, 53000)),
+                status: r.status || 'active'
+              });
+            });
+            state.periods = Array.from(pMap.values());
           }
 
           // Merge append-only period_events by UUID
           if (resEv.data) {
-            const pendingIds = getPendingIdSet();
             const map = new Map();
             resEv.data.forEach((r) => {
               map.set(r.id, {
                 id: r.id,
                 periodId: r.period_id,
                 type: r.type,
-                qty: Number(r.qty) || 0,
-                dryKg: Number(r.dry_kg) || 0,
-                amount: Number(r.amount) || 0,
+                qty: numOr(r.qty, 0),
+                dryKg: numOr(r.dry_kg, 0),
+                amount: numOr(r.amount, 0),
                 note: r.note || '',
                 createdBy: r.created_by || '',
                 createdAt: r.created_at
@@ -2079,8 +2513,8 @@ END $$;`;
                 map.set(localRow.id, localRow);
               }
             });
-            if (resEv.data.length > 0 || pendingIds.size > 0) {
-              state.periodEvents = Array.from(map.values()).sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+            if (hasCloudData || resEv.data.length > 0 || pendingIds.size > 0) {
+              state.periodEvents = Array.from(map.values()).sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
             }
           }
 
@@ -2089,8 +2523,15 @@ END $$;`;
           if (manualTrigger) showToast('Data terbaru berhasil ditarik');
         } catch (err) {
           lastSyncError = diagnoseSupabaseError(err);
+          lastSyncErrorHint = lastSyncError.hint;
           updateSyncUi();
           if (manualTrigger) showToast(lastSyncError.title);
+        } finally {
+          isPulling = false;
+          if (queuedPull) {
+            queuedPull = false;
+            if (isEffectivelyOnline()) pullFromCloud(false);
+          }
         }
       }
 
@@ -2115,7 +2556,7 @@ END $$;`;
             min_stock: ing.minStock,
             updated_by: user,
             updated_at: now
-          }, `Bahan: ${ing.name}`);
+          }, `Bahan: ${ing.name}`, true);
         });
 
         enqueueOperation('active_formulas', {
@@ -2126,7 +2567,7 @@ END $$;`;
           items: state.formula.items,
           updated_by: user,
           updated_at: now
-        }, 'Racikan Aktif');
+        }, 'Racikan Aktif', true);
 
         state.stockLedger.forEach((row) => {
           enqueueOperation('stock_ledger', {
@@ -2139,24 +2580,24 @@ END $$;`;
             note: row.note,
             created_by: row.createdBy || user,
             created_at: row.createdAt || now
-          }, `Stok: ${row.ingName}`);
+          }, `Stok: ${row.ingName}`, true);
         });
 
         state.periods.forEach((p) => {
           enqueueOperation('farm_periods', {
             id: p.id,
             name: p.name,
-            start_date: p.startDate,
-            initial_dod: p.initialDod,
-            dod_price: p.dodPrice,
-            target_live_kg: p.targetLiveKg,
-            slaughter_cost: p.slaughterCost,
-            sell_price_live: p.sellPriceLive,
-            sell_price_carcass: p.sellPriceCarcass,
+            start_date: safeDateISO(p.startDate, todayISO()),
+            initial_dod: Math.max(1, Math.round(numOr(p.initialDod, 100))),
+            dod_price: Math.max(0, numOr(p.dodPrice, 0)),
+            target_live_kg: Math.max(0.1, numOr(p.targetLiveKg, 1.45)),
+            slaughter_cost: Math.max(0, numOr(p.slaughterCost, 0)),
+            sell_price_live: Math.max(0, numOr(p.sellPriceLive, 0)),
+            sell_price_carcass: Math.max(0, numOr(p.sellPriceCarcass, 0)),
             status: p.status,
             updated_by: user,
             updated_at: now
-          }, `Periode: ${p.name}`);
+          }, `Periode: ${p.name}`, true);
         });
 
         state.periodEvents.forEach((ev) => {
@@ -2170,7 +2611,7 @@ END $$;`;
             note: ev.note,
             created_by: ev.createdBy || user,
             created_at: ev.createdAt || now
-          }, `HPP: ${ev.note || ev.type}`);
+          }, `HPP: ${ev.note || ev.type}`, true);
         });
 
         showToast('Seluruh data lokal dimasukkan ke antrean unggah');
@@ -2200,7 +2641,8 @@ END $$;`;
       }
 
       function getEffectiveItem(item) {
-        const base = getIngById(item.ingId) || {
+        const base = getIngById(item.ingId) ||
+          DEFAULT_INGREDIENTS.find((d) => d.id === item.ingId) || {
           id: item.ingId,
           name: item.ingId,
           cat: 'Bahan Lokal',
@@ -2212,12 +2654,12 @@ END $$;`;
           minStock: 10
         };
         const ov = item.override || {};
-        const moisture = ov.moisture != null ? Number(ov.moisture) : Number(base.moisture);
-        const pk = ov.pk != null ? Number(ov.pk) : Number(base.pk);
-        const em = ov.em != null ? Number(ov.em) : Number(base.em);
-        const sk = ov.sk != null ? Number(ov.sk) : Number(base.sk);
-        const price = item.price != null ? Number(item.price) : Number(base.price);
-        const pct = Number(item.pct) || 0;
+        const moisture = Math.min(95, Math.max(0, ov.moisture != null ? numOr(ov.moisture, base.moisture) : numOr(base.moisture, 12)));
+        const pk = Math.max(0, ov.pk != null ? numOr(ov.pk, base.pk) : numOr(base.pk, 0));
+        const em = Math.max(0, ov.em != null ? numOr(ov.em, base.em) : numOr(base.em, 0));
+        const sk = Math.max(0, ov.sk != null ? numOr(ov.sk, base.sk) : numOr(base.sk, 0));
+        const price = Math.max(0, item.price != null ? numOr(item.price, base.price) : numOr(base.price, 0));
+        const pct = Math.max(0, numOr(item.pct, 0));
         const factor = moisture > 20 && moisture < 98 ? 0.88 / (1 - moisture / 100) : 1;
         return {
           ...base,
@@ -2234,9 +2676,9 @@ END $$;`;
 
       function computeFormulaMetrics() {
         const f = state.formula;
-        const batchDry = Math.max(0.5, Number(f.batchDry) || 10);
-        const premixPct = Math.max(0, Number(f.premixPct) || 0);
-        const premixPrice = Math.max(0, Number(f.premixPrice) || 0);
+        const batchDry = Math.max(0.5, numOr(f.batchDry, 10));
+        const premixPct = Math.max(0, numOr(f.premixPct, 0));
+        const premixPrice = Math.max(0, numOr(f.premixPrice, 0));
 
         let totalPct = 0;
         let totalPk = 0;
@@ -2245,8 +2687,9 @@ END $$;`;
         let costPerKgDryBase = 0;
         let totalPhysicalBase = 0;
         let totalWaterKg = 0;
+        let sumRowsBatchCost = 0;
 
-        const rows = f.items.map((raw, index) => {
+        const rows = (Array.isArray(f.items) ? f.items : []).map((raw, index) => {
           const eff = getEffectiveItem(raw);
           const ratio = eff.pct / 100;
           const physKg = ratio * batchDry * eff.factor;
@@ -2260,6 +2703,7 @@ END $$;`;
           costPerKgDryBase += costDryKg;
           totalPhysicalBase += physKg;
           totalWaterKg += physKg * (eff.moisture / 100);
+          sumRowsBatchCost += batchCost;
 
           return {
             index,
@@ -2270,15 +2714,17 @@ END $$;`;
           };
         });
 
-        const premixKg = batchDry * (premixPct / 100);
-        const premixCostPerKgDry = (premixPct / 100) * premixPrice;
+        const effectiveDryKg = batchDry * (totalPct / 100);
+        const hasFeed = totalPct > 0 && totalPhysicalBase > 0;
+        const premixKg = hasFeed ? effectiveDryKg * (premixPct / 100) : 0;
+        const premixCostPerKgDry = hasFeed ? (premixPct / 100) * premixPrice : 0;
         const premixBatchCost = premixKg * premixPrice;
 
         const totalPhysical = totalPhysicalBase + premixKg;
-        const costPerKgDry = costPerKgDryBase + premixCostPerKgDry;
-        const totalBatchCost = costPerKgDry * batchDry;
+        const costPerKgDry = hasFeed ? costPerKgDryBase + premixCostPerKgDry : 0;
+        const totalBatchCost = sumRowsBatchCost + premixBatchCost;
         const finalMoisture = totalPhysicalBase > 0 ? (totalWaterKg / totalPhysicalBase) * 100 : 12;
-        const multiplier = batchDry > 0 ? totalPhysicalBase / batchDry : 1;
+        const multiplier = effectiveDryKg > 0 ? totalPhysicalBase / effectiveDryKg : 1;
         const emPkRatio = totalPk > 0 ? totalEm / totalPk : 0;
 
         const std = STANDARDS[f.phase] || STANDARDS.grower;
@@ -2293,6 +2739,7 @@ END $$;`;
           phase: f.phase,
           std,
           batchDry,
+          effectiveDryKg,
           premixPct,
           premixPrice,
           premixKg,
@@ -2321,35 +2768,36 @@ END $$;`;
           balances.set(ing.id, {
             ing,
             qtyKg: 0,
-            avgCost: Number(ing.price) || 0,
+            avgCost: Math.max(0, numOr(ing.price, 0)),
             value: 0,
             hasTx: false
           });
         });
 
-        const sorted = [...state.stockLedger].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+        const sorted = [...state.stockLedger].sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
         sorted.forEach((tx) => {
           let entry = balances.get(tx.ingId);
           if (!entry) {
+            const fallbackPrice = Math.max(0, numOr(tx.unitPrice, 0));
             entry = {
-              ing: { id: tx.ingId, name: tx.ingName || tx.ingId, cat: 'Lainnya', price: tx.unitPrice || 0, minStock: 10 },
+              ing: { id: tx.ingId, name: tx.ingName || tx.ingId, cat: 'Lainnya', price: fallbackPrice, minStock: 10 },
               qtyKg: 0,
-              avgCost: Number(tx.unitPrice) || 0,
+              avgCost: fallbackPrice,
               value: 0,
               hasTx: false
             };
             balances.set(tx.ingId, entry);
           }
           entry.hasTx = true;
-          const delta = Number(tx.deltaKg) || 0;
+          const delta = numOr(tx.deltaKg, 0);
           if (tx.type === 'purchase' && delta > 0) {
-            const buyPrice = Number(tx.unitPrice) || entry.avgCost;
+            const buyPrice = Math.max(0, numOr(tx.unitPrice, entry.avgCost));
             const prevQty = Math.max(0, entry.qtyKg);
             const newQty = prevQty + delta;
             entry.avgCost = newQty > 0 ? ((prevQty * entry.avgCost) + (delta * buyPrice)) / newQty : buyPrice;
-            entry.qtyKg += delta;
+            entry.qtyKg = roundQty(entry.qtyKg + delta);
           } else {
-            entry.qtyKg += delta;
+            entry.qtyKg = roundQty(entry.qtyKg + delta);
           }
         });
 
@@ -2357,8 +2805,9 @@ END $$;`;
         let lowCount = 0;
         const list = [];
         balances.forEach((b) => {
+          b.qtyKg = roundQty(b.qtyKg);
           b.value = Math.max(0, b.qtyKg) * b.avgCost;
-          b.isLow = b.hasTx && b.qtyKg < (Number(b.ing.minStock) || 0);
+          b.isLow = b.hasTx && b.qtyKg < Math.max(0, numOr(b.ing.minStock, 0));
           if (b.isLow) lowCount++;
           totalAssetValue += b.value;
           list.push(b);
@@ -2368,7 +2817,13 @@ END $$;`;
       }
 
       function getActivePeriod() {
-        let p = state.periods.find((x) => x.status === 'active');
+        let p = null;
+        for (let i = state.periods.length - 1; i >= 0; i--) {
+          if (state.periods[i] && state.periods[i].status === 'active') {
+            p = state.periods[i];
+            break;
+          }
+        }
         if (!p && state.periods.length > 0) p = state.periods[state.periods.length - 1];
         if (!p) {
           p = {
@@ -2389,39 +2844,48 @@ END $$;`;
       }
 
       function computePeriodMetrics(period) {
-        const events = state.periodEvents.filter((e) => e.periodId === period.id);
+        const events = state.periodEvents
+          .filter((e) => e.periodId === period.id)
+          .sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
         let deadCount = 0;
         let feedCost = 0;
         let feedDryKg = 0;
         let otherCost = 0;
-        let latestLiveKg = Number(period.targetLiveKg) || 1.45;
+        let hasWeightSample = false;
+        let latestLiveKg = Math.max(0.1, numOr(period.targetLiveKg, 1.45));
 
         events.forEach((ev) => {
           if (ev.type === 'mortality') {
-            deadCount += Number(ev.qty) || 0;
+            deadCount += Math.max(0, numOr(ev.qty, 0));
           } else if (ev.type === 'feed_mix') {
-            feedCost += Number(ev.amount) || 0;
-            feedDryKg += Number(ev.dryKg) || 0;
+            feedCost += Math.max(0, numOr(ev.amount, 0));
+            feedDryKg += Math.max(0, numOr(ev.dryKg, 0));
           } else if (ev.type === 'expense') {
-            otherCost += Number(ev.amount) || 0;
-          } else if (ev.type === 'weight_sample' && Number(ev.qty) > 0) {
-            latestLiveKg = Number(ev.qty);
+            otherCost += Math.max(0, numOr(ev.amount, 0));
+          } else if (ev.type === 'weight_sample' && numOr(ev.qty, 0) > 0) {
+            latestLiveKg = numOr(ev.qty, latestLiveKg);
+            hasWeightSample = true;
           }
         });
 
-        const initialDod = Math.max(1, Number(period.initialDod) || 100);
-        const aliveCount = Math.max(1, initialDod - deadCount);
-        const dodCost = initialDod * (Number(period.dodPrice) || 0);
+        const initialDod = Math.max(1, Math.round(numOr(period.initialDod, 100)));
+        const aliveCount = Math.max(0, initialDod - deadCount);
+        const dodCost = initialDod * Math.max(0, numOr(period.dodPrice, 0));
         const totalLiveCost = dodCost + feedCost + otherCost;
 
-        const hppLivePerHead = totalLiveCost / aliveCount;
+        const hppLivePerHead = aliveCount > 0 ? totalLiveCost / aliveCount : 0;
         const totalBiomassKg = aliveCount * latestLiveKg;
         const hppLivePerKg = totalBiomassKg > 0 ? totalLiveCost / totalBiomassKg : 0;
         const fcr = totalBiomassKg > 0 ? feedDryKg / totalBiomassKg : 0;
 
-        const slaughterPerHead = Number(period.slaughterCost) || 0;
-        const hppCarcassPerHead = hppLivePerHead + slaughterPerHead;
-        const sellCarcass = Number(period.sellPriceCarcass) || 0;
+        const sellLive = Math.max(0, numOr(period.sellPriceLive, 0));
+        const revLive = aliveCount * sellLive;
+        const profitLive = revLive - totalLiveCost;
+        const marginLive = revLive > 0 ? (profitLive / revLive) * 100 : 0;
+
+        const slaughterPerHead = Math.max(0, numOr(period.slaughterCost, 0));
+        const hppCarcassPerHead = aliveCount > 0 ? hppLivePerHead + slaughterPerHead : 0;
+        const sellCarcass = Math.max(0, numOr(period.sellPriceCarcass, 0));
         const revCarcass = aliveCount * sellCarcass;
         const totalCarcassCost = totalLiveCost + (aliveCount * slaughterPerHead);
         const profitCarcass = revCarcass - totalCarcassCost;
@@ -2429,13 +2893,19 @@ END $$;`;
 
         let ageDays = 1;
         if (period.startDate) {
-          const start = new Date(period.startDate + 'T00:00:00');
-          const diff = Math.floor((Date.now() - start.getTime()) / 86400000) + 1;
-          ageDays = Math.max(1, diff);
+          const cleanStart = safeDateISO(period.startDate, '');
+          if (cleanStart) {
+            const start = new Date(cleanStart + 'T00:00:00');
+            if (!Number.isNaN(start.getTime())) {
+              const diff = Math.floor((Date.now() - start.getTime()) / 86400000) + 1;
+              ageDays = Math.max(1, diff);
+            }
+          }
         }
 
         return {
           events,
+          hasWeightSample,
           ageDays,
           initialDod,
           deadCount,
@@ -2449,6 +2919,9 @@ END $$;`;
           hppLivePerHead,
           hppLivePerKg,
           fcr,
+          revLive,
+          profitLive,
+          marginLive,
           slaughterPerHead,
           hppCarcassPerHead,
           revCarcass,
@@ -2490,10 +2963,15 @@ END $$;`;
           sub.textContent = config.simulateOffline ? 'Simulasi Offline Aktif' : 'Tanpa sinyal — input tersimpan di antrean lokal';
           hdrSub.textContent = `${config.farmCode} • Mode Offline`;
         } else if (pending > 0) {
-          dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+          dot.className = lastSyncError ? 'w-2 h-2 rounded-full bg-red-400' : 'w-2 h-2 rounded-full bg-amber-400';
           lbl.textContent = `Antre • ${pending}`;
           sub.textContent = lastSyncError ? 'Sinkronisasi tertahan — cek tab Antrean' : `${pending} item menunggu kirim`;
           hdrSub.textContent = `${config.farmCode} • ${pending} antre`;
+        } else if (lastSyncError) {
+          dot.className = 'w-2 h-2 rounded-full bg-red-400';
+          lbl.textContent = 'Gagal Sync';
+          sub.textContent = lastSyncError.title || 'Koneksi bermasalah — cek tab Antrean';
+          hdrSub.textContent = `${config.farmCode} • Perlu cek koneksi`;
         } else {
           dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
           lbl.textContent = 'Terhubung';
@@ -2531,16 +3009,8 @@ END $$;`;
         }
       }
 
-      function renderRacikTab() {
-        const m = computeFormulaMetrics();
-
-        // Phase buttons
-        document.querySelectorAll('.phase-btn').forEach((btn) => {
-          const active = btn.dataset.phase === m.phase;
-          btn.className = active
-            ? 'phase-btn py-1.5 rounded-[10px] text-[11px] font-bold bg-forest text-white shadow-sm transition'
-            : 'phase-btn py-1.5 rounded-[10px] text-[11px] font-semibold text-gray-500 hover:text-gray-800 transition';
-        });
+      function renderRacikMetricsOnly(metrics) {
+        const m = metrics || computeFormulaMetrics();
 
         document.getElementById('racikPhaseDesc').textContent = m.std.label;
         document.getElementById('racikBiayaKg').textContent = `${fmtRp(m.costPerKgDry)}/kg gizi`;
@@ -2558,6 +3028,72 @@ END $$;`;
           pillHtml('PK', `${fmtNum(m.totalPk, 2)}%`, m.checks.pkOk) +
           pillHtml('EM', `${Math.round(m.totalEm).toLocaleString('id-ID')}`, m.checks.emOk) +
           pillHtml('SK', `${fmtNum(m.totalSk, 2)}%`, m.checks.skOk);
+
+        // Evaluation card
+        const overallPill = document.getElementById('evalOverallPill');
+        if (m.checks.allOk) {
+          overallPill.textContent = 'LOLOS STANDAR';
+          overallPill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        } else {
+          overallPill.textContent = 'PERLU PENYESUAIAN';
+          overallPill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        }
+
+        const evalRow = (label, valText, targetText, statusText, tone, barPct) => {
+          const badgeCls = tone === 'ok'
+            ? 'bg-emerald-100 text-emerald-800'
+            : tone === 'warn'
+              ? 'bg-amber-100 text-amber-800'
+              : 'bg-red-100 text-red-700';
+          const barCls = tone === 'ok' ? 'bg-forest' : tone === 'warn' ? 'bg-amber-500' : 'bg-red-500';
+          const w = Math.max(4, Math.min(100, barPct));
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-semibold text-gray-700">${label}</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="font-bold text-gray-900">${valText}</span>
+                  <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${badgeCls}">${statusText}</span>
+                </div>
+              </div>
+              <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                <div class="h-full rounded-full ${barCls}" style="width:${w}%"></div>
+              </div>
+              <p class="text-[10px] text-gray-400">Target: ${targetText}</p>
+            </div>
+          `;
+        };
+
+        const pkTone = m.totalPk < m.std.pkMin ? 'err' : m.totalPk > m.std.pkMax ? 'warn' : 'ok';
+        const pkStat = m.totalPk < m.std.pkMin ? 'KURANG' : m.totalPk > m.std.pkMax ? 'BERLEBIH' : 'IDEAL';
+        const emTone = m.totalEm < m.std.emMin ? 'err' : m.totalEm > m.std.emMax ? 'warn' : 'ok';
+        const emStat = m.totalEm < m.std.emMin ? 'KURANG' : m.totalEm > m.std.emMax ? 'TINGGI' : 'IDEAL';
+        const skTone = m.totalSk > m.std.skMax ? 'err' : 'ok';
+        const skStat = m.totalSk > m.std.skMax ? 'TERLALU TINGGI' : 'AMAN';
+        const airTone = m.finalMoisture > 41 ? 'err' : m.finalMoisture > 36 ? 'warn' : 'ok';
+        const airStat = m.finalMoisture > 41 ? 'BECEK' : m.finalMoisture > 36 ? 'AGAK LEMBAP' : (m.finalMoisture < 15 ? 'KERING' : 'MAMEL IDEAL');
+        const ratioOk = m.emPkRatio >= 145 && m.emPkRatio <= 190;
+
+        document.getElementById('evalBarsContainer').innerHTML =
+          evalRow('Protein Kasar (PK)', `${fmtNum(m.totalPk, 2)}%`, `${fmtNum(m.std.pkMin, 1)}% – ${fmtNum(m.std.pkMax, 1)}%`, pkStat, pkTone, (m.totalPk / 25) * 100) +
+          evalRow('Energi Metabolis (EM)', `${Math.round(m.totalEm).toLocaleString('id-ID')} kkal`, `${m.std.emMin.toLocaleString('id-ID')} – ${m.std.emMax.toLocaleString('id-ID')} kkal`, emStat, emTone, (m.totalEm / 3400) * 100) +
+          evalRow('Serat Kasar (SK)', `${fmtNum(m.totalSk, 2)}%`, `Maks ${fmtNum(m.std.skMax, 1)}%`, skStat, skTone, (m.totalSk / 12) * 100) +
+          evalRow('Kadar Air Campuran', `${fmtNum(m.finalMoisture, 1)}%`, '10% – 36% (Mamel Ideal)', airStat, airTone, (m.finalMoisture / 50) * 100) +
+          evalRow('Rasio EM : PK', `${fmtNum(m.emPkRatio, 1)}`, '145 – 190 (Seimbang)', ratioOk ? 'SEIMBANG' : 'CEK RASIO', ratioOk ? 'ok' : 'warn', (m.emPkRatio / 220) * 100);
+      }
+
+      function renderRacikTab() {
+        const m = computeFormulaMetrics();
+
+        // Phase buttons
+        document.querySelectorAll('.phase-btn').forEach((btn) => {
+          const active = btn.dataset.phase === m.phase;
+          btn.className = active
+            ? 'phase-btn py-1.5 rounded-[10px] text-[11px] font-bold bg-forest text-white shadow-sm transition'
+            : 'phase-btn py-1.5 rounded-[10px] text-[11px] font-semibold text-gray-500 hover:text-gray-800 transition';
+        });
+
+        renderRacikMetricsOnly(m);
 
         // Formula ingredient cards
         const listEl = document.getElementById('formulaList');
@@ -2613,58 +3149,6 @@ END $$;`;
             </div>
           `).join('');
         }
-
-        // Evaluation card
-        const overallPill = document.getElementById('evalOverallPill');
-        if (m.checks.allOk) {
-          overallPill.textContent = 'LOLOS STANDAR';
-          overallPill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
-        } else {
-          overallPill.textContent = 'PERLU PENYESUAIAN';
-          overallPill.className = 'text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
-        }
-
-        const evalRow = (label, valText, targetText, statusText, tone, barPct) => {
-          const badgeCls = tone === 'ok'
-            ? 'bg-emerald-100 text-emerald-800'
-            : tone === 'warn'
-              ? 'bg-amber-100 text-amber-800'
-              : 'bg-red-100 text-red-700';
-          const barCls = tone === 'ok' ? 'bg-forest' : tone === 'warn' ? 'bg-amber-500' : 'bg-red-500';
-          const w = Math.max(4, Math.min(100, barPct));
-          return `
-            <div class="space-y-1">
-              <div class="flex items-center justify-between text-[11px]">
-                <span class="font-semibold text-gray-700">${label}</span>
-                <div class="flex items-center gap-1.5">
-                  <span class="font-bold text-gray-900">${valText}</span>
-                  <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${badgeCls}">${statusText}</span>
-                </div>
-              </div>
-              <div class="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
-                <div class="h-full rounded-full ${barCls}" style="width:${w}%"></div>
-              </div>
-              <p class="text-[10px] text-gray-400">Target: ${targetText}</p>
-            </div>
-          `;
-        };
-
-        const pkTone = m.totalPk < m.std.pkMin ? 'err' : m.totalPk > m.std.pkMax ? 'warn' : 'ok';
-        const pkStat = m.totalPk < m.std.pkMin ? 'KURANG' : m.totalPk > m.std.pkMax ? 'BERLEBIH' : 'IDEAL';
-        const emTone = m.totalEm < m.std.emMin ? 'err' : m.totalEm > m.std.emMax ? 'warn' : 'ok';
-        const emStat = m.totalEm < m.std.emMin ? 'KURANG' : m.totalEm > m.std.emMax ? 'TINGGI' : 'IDEAL';
-        const skTone = m.totalSk > m.std.skMax ? 'err' : 'ok';
-        const skStat = m.totalSk > m.std.skMax ? 'TERLALU TINGGI' : 'AMAN';
-        const airTone = m.finalMoisture > 41 ? 'err' : m.finalMoisture > 36 ? 'warn' : 'ok';
-        const airStat = m.finalMoisture > 41 ? 'BECEK' : m.finalMoisture > 36 ? 'AGAK LEMBAP' : (m.finalMoisture < 15 ? 'KERING' : 'MAMEL IDEAL');
-        const ratioOk = m.emPkRatio >= 145 && m.emPkRatio <= 190;
-
-        document.getElementById('evalBarsContainer').innerHTML =
-          evalRow('Protein Kasar (PK)', `${fmtNum(m.totalPk, 2)}%`, `${fmtNum(m.std.pkMin, 1)}% – ${fmtNum(m.std.pkMax, 1)}%`, pkStat, pkTone, (m.totalPk / 25) * 100) +
-          evalRow('Energi Metabolis (EM)', `${Math.round(m.totalEm).toLocaleString('id-ID')} kkal`, `${m.std.emMin.toLocaleString('id-ID')} – ${m.std.emMax.toLocaleString('id-ID')} kkal`, emStat, emTone, (m.totalEm / 3400) * 100) +
-          evalRow('Serat Kasar (SK)', `${fmtNum(m.totalSk, 2)}%`, `Maks ${fmtNum(m.std.skMax, 1)}%`, skStat, skTone, (m.totalSk / 12) * 100) +
-          evalRow('Kadar Air Campuran', `${fmtNum(m.finalMoisture, 1)}%`, '10% – 36% (Mamel Ideal)', airStat, airTone, (m.finalMoisture / 50) * 100) +
-          evalRow('Rasio EM : PK', `${fmtNum(m.emPkRatio, 1)}`, '145 – 190 (Seimbang)', ratioOk ? 'SEIMBANG' : 'CEK RASIO', ratioOk ? 'ok' : 'warn', (m.emPkRatio / 220) * 100);
       }
 
       function renderTimbangTab() {
@@ -2704,7 +3188,7 @@ END $$;`;
           </div>
         ` : '';
 
-        document.getElementById('scaleRowsContainer').innerHTML = rowsHtml + premixHtml;
+        document.getElementById('scaleRowsContainer').innerHTML = rowsHtml + premixHtml || '<p class="text-xs text-gray-400 text-center py-4">Racikan masih kosong. Tambahkan bahan di tab Racik.</p>';
 
         document.getElementById('rationGuideDesc').textContent =
           `Kalikan jatah kering bebek dengan ${fmtNum(m.multiplier, 2)}× agar asupan gizi tidak kurang karena kadar air ${fmtNum(m.finalMoisture, 1)}%.`;
@@ -2725,7 +3209,7 @@ END $$;`;
 
       function renderStockTab() {
         const s = computeStockSummary();
-        const pendingIds = getPendingIdSet();
+        const pendingIds = getPendingIdSet(getCurrentFarmCode());
 
         document.getElementById('stokTotalValue').textContent = fmtRp(s.totalAssetValue);
         document.getElementById('stokLowCount').textContent = `${s.lowCount} bahan`;
@@ -2764,8 +3248,8 @@ END $$;`;
           }).join('');
         }
 
-        // Recent ledger
-        const ledger = [...state.stockLedger].reverse();
+        // Recent ledger (chronologically newest first)
+        const ledger = [...state.stockLedger].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
         document.getElementById('stockLedgerCount').textContent = `${ledger.length} mutasi`;
         const ledgerEl = document.getElementById('stockLedgerList');
         if (ledger.length === 0) {
@@ -2796,7 +3280,7 @@ END $$;`;
       function renderHppTab() {
         const p = getActivePeriod();
         const m = computePeriodMetrics(p);
-        const pendingIds = getPendingIdSet();
+        const pendingIds = getPendingIdSet(getCurrentFarmCode());
 
         document.getElementById('hppPeriodName').textContent = p.name;
         document.getElementById('hppPeriodAge').textContent = `Hari ${m.ageDays}`;
@@ -2839,7 +3323,7 @@ END $$;`;
           `;
         }).join('');
 
-        // Period Events
+        // Period Events (newest first, m.events already sorted ascending)
         const evs = [...m.events].reverse();
         document.getElementById('hppEventCount').textContent = `${evs.length} entri`;
         const evEl = document.getElementById('hppEventsList');
@@ -2918,7 +3402,9 @@ END $$;`;
 
         const listEl = document.getElementById('dbCardsList');
         if (filtered.length === 0) {
-          listEl.innerHTML = '<div class="w-card p-5 text-center text-xs text-gray-400">Bahan tidak ditemukan.</div>';
+          listEl.innerHTML = state.ingredients.length === 0
+            ? '<div class="w-card p-5 text-center text-xs text-gray-400">Database bahan kosong. Ketuk "+ Bahan Baru" untuk menambah.</div>'
+            : '<div class="w-card p-5 text-center text-xs text-gray-400">Bahan tidak ditemukan.</div>';
           return;
         }
 
@@ -2951,23 +3437,46 @@ END $$;`;
       // 6. BOTTOM SHEET CONTROLLER & NAVIGATION
       // =========================================================
       const backdrop = document.getElementById('sheetBackdrop');
+      function resetClearQueueArm() {
+        clearTimeout(clearQueueConfirmTimer);
+        clearQueueArmed = false;
+        const btn = document.getElementById('btnClearQueue');
+        if (btn) btn.textContent = 'Kosongkan Antrean';
+      }
+
+      function resetDeleteIngArm() {
+        clearTimeout(deleteIngConfirmTimer);
+        deleteIngArmed = false;
+        const btn = document.getElementById('btnDeleteIng');
+        if (btn) btn.textContent = 'Hapus Bahan';
+      }
+
       function openSheet(id) {
         closeAllSheets();
         const el = document.getElementById(id);
         if (!el) return;
         backdrop.classList.add('open');
         el.classList.add('open');
+        document.body.style.overflow = 'hidden';
       }
 
       function closeAllSheets() {
         backdrop.classList.remove('open');
         document.querySelectorAll('.bottom-sheet.open').forEach((s) => s.classList.remove('open'));
+        document.body.style.overflow = '';
+        resetClearQueueArm();
+        resetDeleteIngArm();
       }
 
       backdrop.addEventListener('click', closeAllSheets);
       document.querySelectorAll('.close-sheet').forEach((btn) => btn.addEventListener('click', closeAllSheets));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+          closeAllSheets();
+        }
+      });
 
-      function switchTab(tabName) {
+      function switchTab(tabName, skipScroll) {
         activeTab = tabName;
         document.querySelectorAll('.tab-panel').forEach((p) => {
           p.classList.toggle('hidden', p.id !== `tab-${tabName}`);
@@ -2978,7 +3487,9 @@ END $$;`;
             ? 'nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-forest transition'
             : 'nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-gray-400 transition';
         });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!skipScroll) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
       }
 
       document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -2990,17 +3501,31 @@ END $$;`;
       // =========================================================
       function encodeInviteToken(payload) {
         const json = JSON.stringify(payload);
-        return btoa(unescape(encodeURIComponent(json)))
-          .replace(/\+/g, '-')
-          .replace(/\//g, '_')
-          .replace(/=+$/, '');
+        let b64;
+        if (typeof TextEncoder !== 'undefined') {
+          const bytes = new TextEncoder().encode(json);
+          let bin = '';
+          bytes.forEach((b) => { bin += String.fromCharCode(b); });
+          b64 = btoa(bin);
+        } else {
+          b64 = btoa(unescape(encodeURIComponent(json)));
+        }
+        return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       }
 
       function decodeInviteToken(token) {
         try {
           let b64 = token.replace(/-/g, '+').replace(/_/g, '/');
           while (b64.length % 4) b64 += '=';
-          const json = decodeURIComponent(escape(atob(b64)));
+          const bin = atob(b64);
+          let json;
+          if (typeof TextDecoder !== 'undefined') {
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            json = new TextDecoder().decode(bytes);
+          } else {
+            json = decodeURIComponent(escape(bin));
+          }
           const obj = JSON.parse(json);
           if (obj && obj.u && obj.k && obj.f) return obj;
         } catch (e) {}
@@ -3020,10 +3545,15 @@ END $$;`;
         if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
           base = window.location.origin + window.location.pathname;
         } else {
-          base = (document.getElementById('cfgInviteBaseUrl').value || config.inviteBaseUrl || '').trim();
+          const rawBase = (document.getElementById('cfgInviteBaseUrl').value || config.inviteBaseUrl || '').trim();
+          base = rawBase.split('#')[0];
           if (!base) {
             showToast('Masukkan alamat GitHub Pages Anda dulu');
             return '';
+          }
+          if (base !== config.inviteBaseUrl) {
+            config.inviteBaseUrl = base;
+            saveConfig();
           }
         }
         const token = encodeInviteToken({ u: cleanUrl, k: key, f: farm });
@@ -3104,17 +3634,23 @@ END $$;`;
           document.getElementById('cfgInviteBaseUrl').value = config.inviteBaseUrl || '';
         }
 
-        switchSyncSub(offlineQueue.length > 0 && lastSyncError ? 'antrean' : 'koneksi');
+        switchSyncSub(lastSyncError ? 'antrean' : 'koneksi');
         updateSyncUi();
         openSheet('sheetSyncSettings');
       });
 
       document.getElementById('btnSaveConnect').addEventListener('click', async () => {
+        const prevUrl = normalizeSupabaseUrl(config.url);
         const cleanUrl = normalizeSupabaseUrl(document.getElementById('cfgUrl').value);
         const key = (document.getElementById('cfgKey').value || '').trim();
         const farmCode = (document.getElementById('cfgFarmCode').value || 'KANDANG-01').trim().toUpperCase();
         const userName = (document.getElementById('cfgUserName').value || 'Peternak').trim();
-        const inviteBase = (document.getElementById('cfgInviteBaseUrl').value || '').trim();
+        const inviteBase = (document.getElementById('cfgInviteBaseUrl').value || '').trim().split('#')[0];
+
+        if (prevUrl && cleanUrl && prevUrl !== cleanUrl && offlineQueue.length > 0) {
+          offlineQueue = [];
+          saveQueue();
+        }
 
         config.url = cleanUrl;
         config.anonKey = key;
@@ -3124,13 +3660,16 @@ END $$;`;
         saveConfig();
 
         if (!cleanUrl || !key) {
-          supaClient = null;
+          disconnectSupabase();
           lastSyncError = null;
+          lastSyncErrorHint = '';
           updateSyncUi();
           showToast('Disimpan dalam Mode Lokal');
           return;
         }
 
+        lastSyncError = null;
+        lastSyncErrorHint = '';
         const ok = initSupabase(false);
         if (!ok) {
           showToast('Gagal inisialisasi Supabase');
@@ -3156,14 +3695,22 @@ END $$;`;
 
       document.getElementById('btnAcceptInvite').addEventListener('click', async () => {
         if (!pendingInvitePayload) return;
+        const prevUrl = normalizeSupabaseUrl(config.url);
+        const newUrl = normalizeSupabaseUrl(pendingInvitePayload.u);
+        if (prevUrl && prevUrl !== newUrl && offlineQueue.length > 0) {
+          offlineQueue = [];
+          saveQueue();
+        }
         const nm = (document.getElementById('inviteUserName').value || '').trim() || 'Rekan Kandang';
-        config.url = normalizeSupabaseUrl(pendingInvitePayload.u);
+        config.url = newUrl;
         config.anonKey = String(pendingInvitePayload.k).trim();
         config.farmCode = String(pendingInvitePayload.f).trim().toUpperCase();
         config.userName = nm;
         config.simulateOffline = false;
         saveConfig();
         pendingInvitePayload = null;
+        lastSyncError = null;
+        lastSyncErrorHint = '';
         closeAllSheets();
 
         initSupabase(false);
@@ -3186,6 +3733,22 @@ END $$;`;
       document.getElementById('btnFlushQueueNow').addEventListener('click', () => flushQueue(true));
 
       document.getElementById('btnClearQueue').addEventListener('click', () => {
+        if (offlineQueue.length === 0) {
+          lastSyncError = null;
+          lastSyncErrorHint = '';
+          updateSyncUi();
+          showToast('Antrean sudah kosong');
+          return;
+        }
+        if (!clearQueueArmed) {
+          clearQueueArmed = true;
+          const btn = document.getElementById('btnClearQueue');
+          if (btn) btn.textContent = 'Ketuk Lagi (Yakin?)';
+          clearTimeout(clearQueueConfirmTimer);
+          clearQueueConfirmTimer = setTimeout(resetClearQueueArm, 4000);
+          return;
+        }
+        resetClearQueueArm();
         offlineQueue = [];
         lastSyncError = null;
         lastSyncErrorHint = '';
@@ -3229,7 +3792,7 @@ END $$;`;
         if (!pr) return;
         state.formula.phase = pr.phase;
         state.formula.items = pr.items.map((it) => {
-          const ing = getIngById(it.ingId);
+          const ing = getIngById(it.ingId) || DEFAULT_INGREDIENTS.find((d) => d.id === it.ingId);
           return { ingId: it.ingId, pct: it.pct, price: ing ? ing.price : 0 };
         });
         saveLocalState();
@@ -3248,41 +3811,45 @@ END $$;`;
         if (priceIdx != null) {
           const idx = Number(priceIdx);
           if (state.formula.items[idx]) {
-            state.formula.items[idx].price = Math.max(0, Number(e.target.value) || 0);
+            state.formula.items[idx].price = Math.max(0, numOr(e.target.value, 0));
             saveLocalState();
+            renderRacikMetricsOnly();
             renderTimbangTab();
-            // Update header KPIs without losing input focus
-            const m = computeFormulaMetrics();
-            document.getElementById('racikBiayaKg').textContent = `${fmtRp(m.costPerKgDry)}/kg gizi`;
             scheduleFormulaCloudSync();
           }
         } else if (pctIdx != null) {
           const idx = Number(pctIdx);
           if (state.formula.items[idx]) {
-            state.formula.items[idx].pct = Math.max(0, Number(e.target.value) || 0);
+            state.formula.items[idx].pct = Math.max(0, numOr(e.target.value, 0));
             saveLocalState();
+            renderRacikMetricsOnly();
             renderTimbangTab();
-            const m = computeFormulaMetrics();
-            document.getElementById('racikBiayaKg').textContent = `${fmtRp(m.costPerKgDry)}/kg gizi`;
-            const pillHtml = (title, val, ok) => `
-              <div class="rounded-xl px-2 py-2 text-center ${ok ? 'bg-sage/75 text-forest' : 'bg-red-50 text-red-700'}">
-                <p class="text-[9.5px] font-semibold opacity-80">${title}</p>
-                <p class="text-xs font-extrabold mt-0.5">${val}</p>
-              </div>
-            `;
-            document.getElementById('racikKpiPills').innerHTML =
-              pillHtml('Total', `${fmtNum(m.totalPct, 1)}%`, m.checks.pctOk) +
-              pillHtml('PK', `${fmtNum(m.totalPk, 2)}%`, m.checks.pkOk) +
-              pillHtml('EM', `${Math.round(m.totalEm).toLocaleString('id-ID')}`, m.checks.emOk) +
-              pillHtml('SK', `${fmtNum(m.totalSk, 2)}%`, m.checks.skOk);
             scheduleFormulaCloudSync();
           }
         }
       });
 
       formulaListEl.addEventListener('change', (e) => {
-        if (e.target.dataset.formulaPrice != null || e.target.dataset.formulaPct != null) {
-          renderRacikTab();
+        const priceIdx = e.target.dataset.formulaPrice;
+        const pctIdx = e.target.dataset.formulaPct;
+        if (priceIdx != null) {
+          const idx = Number(priceIdx);
+          if (state.formula.items[idx]) {
+            const clean = Math.max(0, numOr(e.target.value, 0));
+            state.formula.items[idx].price = clean;
+            e.target.value = clean;
+            renderRacikMetricsOnly();
+            renderTimbangTab();
+          }
+        } else if (pctIdx != null) {
+          const idx = Number(pctIdx);
+          if (state.formula.items[idx]) {
+            const clean = Math.max(0, numOr(e.target.value, 0));
+            state.formula.items[idx].pct = clean;
+            e.target.value = clean;
+            renderRacikMetricsOnly();
+            renderTimbangTab();
+          }
         }
       });
 
@@ -3304,6 +3871,7 @@ END $$;`;
         const remBtn = e.target.closest('[data-remove-formula]');
         if (remBtn) {
           const idx = Number(remBtn.dataset.removeFormula);
+          if (idx < 0 || idx >= state.formula.items.length) return;
           state.formula.items.splice(idx, 1);
           saveLocalState();
           renderRacikTab();
@@ -3318,10 +3886,10 @@ END $$;`;
         const item = state.formula.items[editingFormulaIdx];
         if (!item) return;
         item.override = {
-          pk: Number(document.getElementById('giziPk').value) || 0,
-          em: Number(document.getElementById('giziEm').value) || 0,
-          sk: Number(document.getElementById('giziSk').value) || 0,
-          moisture: Math.min(95, Math.max(0, Number(document.getElementById('giziMoisture').value) || 0))
+          pk: Math.max(0, numOr(document.getElementById('giziPk').value, 0)),
+          em: Math.max(0, numOr(document.getElementById('giziEm').value, 0)),
+          sk: Math.max(0, numOr(document.getElementById('giziSk').value, 0)),
+          moisture: Math.min(95, Math.max(0, numOr(document.getElementById('giziMoisture').value, 0)))
         };
         saveLocalState();
         renderRacikTab();
@@ -3335,11 +3903,14 @@ END $$;`;
         const item = state.formula.items[editingFormulaIdx];
         if (!item) return;
         const ing = getIngById(item.ingId);
-        if (!ing) return;
-        ing.pk = Number(document.getElementById('giziPk').value) || 0;
-        ing.em = Number(document.getElementById('giziEm').value) || 0;
-        ing.sk = Number(document.getElementById('giziSk').value) || 0;
-        ing.moisture = Math.min(95, Math.max(0, Number(document.getElementById('giziMoisture').value) || 0));
+        if (!ing) {
+          showToast('Bahan tidak ditemukan di database');
+          return;
+        }
+        ing.pk = Math.max(0, numOr(document.getElementById('giziPk').value, 0));
+        ing.em = Math.max(0, numOr(document.getElementById('giziEm').value, 0));
+        ing.sk = Math.max(0, numOr(document.getElementById('giziSk').value, 0));
+        ing.moisture = Math.min(95, Math.max(0, numOr(document.getElementById('giziMoisture').value, 0)));
         delete item.override;
 
         saveLocalState();
@@ -3396,7 +3967,7 @@ END $$;`;
         if (!btn) return;
         const ing = getIngById(btn.dataset.pickIng);
         if (!ing) return;
-        const currentTotal = state.formula.items.reduce((s, it) => s + (Number(it.pct) || 0), 0);
+        const currentTotal = state.formula.items.reduce((s, it) => s + numOr(it.pct, 0), 0);
         const suggestedPct = Math.max(0, Math.min(20, Number((100 - currentTotal).toFixed(1))));
         state.formula.items.push({ ingId: ing.id, pct: suggestedPct > 0 ? suggestedPct : 5, price: ing.price });
         saveLocalState();
@@ -3415,8 +3986,8 @@ END $$;`;
       });
 
       document.getElementById('btnSavePremix').addEventListener('click', () => {
-        state.formula.premixPct = Math.max(0, Number(document.getElementById('inPremixPct').value) || 0);
-        state.formula.premixPrice = Math.max(0, Number(document.getElementById('inPremixPrice').value) || 0);
+        state.formula.premixPct = Math.min(20, Math.max(0, numOr(document.getElementById('inPremixPct').value, 0)));
+        state.formula.premixPrice = Math.max(0, numOr(document.getElementById('inPremixPrice').value, 0));
         saveLocalState();
         renderRacikTab();
         renderTimbangTab();
@@ -3427,32 +3998,42 @@ END $$;`;
 
       // Timbang Controls
       function setBatchDry(val) {
-        state.formula.batchDry = Math.max(1, Number(val) || 1);
+        state.formula.batchDry = Math.max(1, numOr(val, 1));
         saveLocalState();
         renderTimbangTab();
         scheduleFormulaCloudSync();
       }
-      document.getElementById('btnBatchMinus').addEventListener('click', () => setBatchDry((Number(state.formula.batchDry) || 10) - 1));
-      document.getElementById('btnBatchPlus').addEventListener('click', () => setBatchDry((Number(state.formula.batchDry) || 10) + 1));
+      document.getElementById('btnBatchMinus').addEventListener('click', () => setBatchDry(numOr(state.formula.batchDry, 10) - 1));
+      document.getElementById('btnBatchPlus').addEventListener('click', () => setBatchDry(numOr(state.formula.batchDry, 10) + 1));
       document.getElementById('inputBatchDry').addEventListener('input', (e) => {
         const v = Number(e.target.value);
-        if (v >= 0.5) {
+        if (Number.isFinite(v) && v >= 0.5) {
           state.formula.batchDry = v;
           saveLocalState();
           renderTimbangTab();
           scheduleFormulaCloudSync();
         }
       });
+      document.getElementById('inputBatchDry').addEventListener('change', (e) => {
+        const v = Number(e.target.value);
+        if (!Number.isFinite(v) || v < 0.5) {
+          e.target.value = state.formula.batchDry;
+        }
+      });
 
       // Catat Aduk Batch Confirmation
       document.getElementById('btnOpenMixConfirm').addEventListener('click', () => {
         const m = computeFormulaMetrics();
+        if (m.rows.length === 0 || m.totalPhysicalBase <= 0) {
+          showToast('Racikan kosong — tambahkan bahan dulu di tab Racik');
+          return;
+        }
         const stock = computeStockSummary();
         const p = getActivePeriod();
-        document.getElementById('mixConfirmSub').textContent = `${p.name} • Batch ${fmtNum(m.batchDry, 1)} kg kering (${fmtNum(m.totalPhysical, 2)} kg fisik)`;
+        document.getElementById('mixConfirmSub').textContent = `${p.name} • Batch ${fmtNum(m.effectiveDryKg, 1)} kg kering (${fmtNum(m.totalPhysical, 2)} kg fisik)`;
 
         const warnings = [];
-        document.getElementById('mixItemsPreview').innerHTML = m.rows.map((r) => {
+        const itemsHtml = m.rows.map((r) => {
           const bal = stock.map.get(r.id);
           const avail = bal ? bal.qtyKg : 0;
           if (avail < r.physKg) {
@@ -3466,10 +4047,26 @@ END $$;`;
           `;
         }).join('');
 
+        const premixPreviewHtml = m.premixKg > 0 ? `
+          <div class="py-2 flex items-center justify-between gap-2">
+            <span class="text-gray-500 truncate">Premix / Mineral (+${fmtNum(m.premixPct, 1)}%, non-stok)</span>
+            <span class="font-semibold text-gray-600 shrink-0">${Math.round(m.premixKg * 1000).toLocaleString('id-ID')} g</span>
+          </div>
+        ` : '';
+
+        document.getElementById('mixItemsPreview').innerHTML = itemsHtml + premixPreviewHtml;
+
         const warnBox = document.getElementById('mixWarnBox');
+        const warnParts = [];
+        if (!m.checks.pctOk) {
+          warnParts.push(`<strong>Total porsi racikan ${fmtNum(m.totalPct, 1)}%</strong> (belum 100%). Berat kering tercatat ${fmtNum(m.effectiveDryKg, 2)} kg.`);
+        }
         if (warnings.length > 0) {
+          warnParts.push(`<strong>Perhatian stok menipis/minus:</strong> ${warnings.map(escHtml).join(', ')}. Transaksi tetap bisa dicatat.`);
+        }
+        if (warnParts.length > 0) {
           warnBox.classList.remove('hidden');
-          warnBox.innerHTML = `<strong>Perhatian stok menipis/minus:</strong> ${warnings.map(escHtml).join(', ')}. Transaksi tetap bisa dicatat.`;
+          warnBox.innerHTML = warnParts.join('<br/>');
         } else {
           warnBox.classList.add('hidden');
         }
@@ -3479,13 +4076,19 @@ END $$;`;
       });
 
       document.getElementById('btnConfirmMix').addEventListener('click', () => {
+        if (isDuplicateTap()) return;
         const m = computeFormulaMetrics();
+        if (m.rows.length === 0 || m.totalPhysicalBase <= 0) {
+          showToast('Racikan kosong — tidak dapat mencatat aduk');
+          return;
+        }
         const p = getActivePeriod();
         const now = new Date().toISOString();
         const user = config.userName || 'Peternak';
-        const note = `Aduk ${m.std.label} (${fmtNum(m.batchDry, 1)} kg gizi / ${fmtNum(m.totalPhysical, 2)} kg fisik)`;
+        const dryKgActual = Number(m.effectiveDryKg.toFixed(2));
+        const note = `Aduk ${m.std.label} (${fmtNum(dryKgActual, 1)} kg gizi / ${fmtNum(m.totalPhysical, 2)} kg fisik)`;
 
-        // 1. Append stock deductions
+        // 1. Append stock deductions (batch-enqueued)
         m.rows.forEach((r) => {
           if (r.physKg <= 0) return;
           const tx = {
@@ -3510,7 +4113,7 @@ END $$;`;
             note: tx.note,
             created_by: tx.createdBy,
             created_at: tx.createdAt
-          }, `Aduk: -${fmtNum(r.physKg, 2)} kg ${r.name}`);
+          }, `Aduk: -${fmtNum(r.physKg, 2)} kg ${r.name}`, true);
         });
 
         // 2. Append period feed_mix event
@@ -3519,7 +4122,7 @@ END $$;`;
           periodId: p.id,
           type: 'feed_mix',
           qty: Number(m.totalPhysical.toFixed(2)),
-          dryKg: Number(m.batchDry.toFixed(2)),
+          dryKg: dryKgActual,
           amount: Math.round(m.totalBatchCost),
           note,
           createdBy: user,
@@ -3536,30 +4139,37 @@ END $$;`;
           note: ev.note,
           created_by: ev.createdBy,
           created_at: ev.createdAt
-        }, `HPP Pakan: ${fmtRp(ev.amount)}`);
+        }, `HPP Pakan: ${fmtRp(ev.amount)}`, true);
 
         saveLocalState();
         renderStockTab();
         renderHppTab();
         closeAllSheets();
         showToast('Aduk batch dicatat — stok & HPP diperbarui');
+        if (isCloudConfigured() && isEffectivelyOnline()) {
+          flushQueue(false);
+        }
       });
 
       // Copy Recipe WA
       document.getElementById('btnCopyRecipeWA').addEventListener('click', () => {
         const m = computeFormulaMetrics();
+        if (m.rows.length === 0 || m.totalPhysicalBase <= 0) {
+          showToast('Racikan kosong — tambahkan bahan dulu');
+          return;
+        }
         const lines = [
           `*RESEP ADUK PAKAN BEBEK — ${m.std.label}*`,
-          `Batch: ${fmtNum(m.batchDry, 1)} kg gizi → *${fmtNum(m.totalPhysical, 2)} kg fisik mamel* (${fmtNum(m.multiplier, 2)}x)`,
-          `Gizi: PK ${fmtNum(m.totalPk, 2)}% | EM ${Math.round(m.totalEm)} kkal | SK ${fmtNum(m.totalSk, 2)}% | Air ${fmtNum(m.finalMoisture, 1)}%`,
+          `Batch: ${fmtNum(m.effectiveDryKg, 1)} kg gizi → *${fmtNum(m.totalPhysical, 2)} kg fisik mamel* (${fmtNum(m.multiplier, 2)}x)`,
+          `Gizi: PK ${fmtNum(m.totalPk, 2)}% | EM ${Math.round(m.totalEm).toLocaleString('id-ID')} kkal | SK ${fmtNum(m.totalSk, 2)}% | Air ${fmtNum(m.finalMoisture, 1)}%`,
           '',
           '*Timbangan Fisik:*'
         ];
         m.rows.forEach((r) => {
-          lines.push(`• ${r.name}: *${fmtNum(r.physKg, 2)} kg* (${Math.round(r.physKg * 1000)} g)`);
+          lines.push(`• ${r.name}: *${fmtNum(r.physKg, 2)} kg* (${Math.round(r.physKg * 1000).toLocaleString('id-ID')} g)`);
         });
         if (m.premixKg > 0) {
-          lines.push(`• Premix/Mineral: *${Math.round(m.premixKg * 1000)} g*`);
+          lines.push(`• Premix/Mineral: *${Math.round(m.premixKg * 1000).toLocaleString('id-ID')} g*`);
         }
         lines.push('', `Biaya: *${fmtRp(m.costPerKgDry)}/kg gizi* (Total batch ${fmtRp(m.totalBatchCost)})`);
         copyToClipboard(lines.join('\n'), 'Resep pakan disalin untuk WhatsApp');
@@ -3579,6 +4189,10 @@ END $$;`;
       });
 
       document.getElementById('btnOpenBuyStock').addEventListener('click', () => {
+        if (state.ingredients.length === 0) {
+          showToast('Database bahan kosong — tambah bahan dulu di tab Bahan');
+          return;
+        }
         populateStockSelect('buyIngId');
         const first = getIngById(document.getElementById('buyIngId').value);
         document.getElementById('buyPrice').value = first ? first.price : 0;
@@ -3593,10 +4207,15 @@ END $$;`;
       });
 
       document.getElementById('btnSaveBuyStock').addEventListener('click', () => {
+        if (isDuplicateTap()) return;
         const ingId = document.getElementById('buyIngId').value;
-        const qty = Number(document.getElementById('buyQty').value) || 0;
-        const price = Math.max(0, Number(document.getElementById('buyPrice').value) || 0);
+        const qty = numOr(document.getElementById('buyQty').value, 0);
+        const price = Math.max(0, numOr(document.getElementById('buyPrice').value, 0));
         const note = (document.getElementById('buyNote').value || '').trim() || 'Pembelian stok';
+        if (!ingId) {
+          showToast('Pilih bahan pakan dulu');
+          return;
+        }
         if (qty <= 0) {
           showToast('Jumlah beli harus lebih dari 0');
           return;
@@ -3609,7 +4228,7 @@ END $$;`;
           ingId,
           ingName: ing ? ing.name : ingId,
           type: 'purchase',
-          deltaKg: qty,
+          deltaKg: roundQty(qty, 3),
           unitPrice: price,
           note,
           createdBy: user,
@@ -3618,10 +4237,14 @@ END $$;`;
         state.stockLedger.push(tx);
 
         // Update default price if changed
+        let formulaPriceChanged = false;
         if (ing && price > 0) {
           ing.price = price;
           state.formula.items.forEach((fi) => {
-            if (fi.ingId === ingId) fi.price = price;
+            if (fi.ingId === ingId && fi.price !== price) {
+              fi.price = price;
+              formulaPriceChanged = true;
+            }
           });
           enqueueOperation('ingredients', {
             id: ing.id,
@@ -3635,7 +4258,7 @@ END $$;`;
             min_stock: ing.minStock,
             updated_by: user,
             updated_at: now
-          }, `Harga: ${ing.name}`);
+          }, `Harga: ${ing.name}`, true);
         }
 
         enqueueOperation('stock_ledger', {
@@ -3648,15 +4271,26 @@ END $$;`;
           note: tx.note,
           created_by: tx.createdBy,
           created_at: tx.createdAt
-        }, `Beli +${fmtNum(qty, 1)} kg ${tx.ingName}`);
+        }, `Beli +${fmtNum(qty, 1)} kg ${tx.ingName}`, true);
+
+        if (formulaPriceChanged) {
+          scheduleFormulaCloudSync();
+        }
 
         saveLocalState();
         renderAll();
         closeAllSheets();
         showToast('Pembelian stok tercatat');
+        if (isCloudConfigured() && isEffectivelyOnline()) {
+          flushQueue(false);
+        }
       });
 
       document.getElementById('btnOpenAdjustStock').addEventListener('click', () => {
+        if (state.ingredients.length === 0) {
+          showToast('Database bahan kosong — tambah bahan dulu di tab Bahan');
+          return;
+        }
         populateStockSelect('adjIngId');
         document.getElementById('adjDelta').value = '';
         document.getElementById('adjNote').value = '';
@@ -3664,10 +4298,15 @@ END $$;`;
       });
 
       document.getElementById('btnSaveAdjustStock').addEventListener('click', () => {
+        if (isDuplicateTap()) return;
         const ingId = document.getElementById('adjIngId').value;
         const delta = Number(document.getElementById('adjDelta').value);
         const note = (document.getElementById('adjNote').value || '').trim() || 'Koreksi stok';
-        if (!delta) {
+        if (!ingId) {
+          showToast('Pilih bahan pakan dulu');
+          return;
+        }
+        if (!Number.isFinite(delta) || delta === 0) {
           showToast('Masukkan selisih +/- kg');
           return;
         }
@@ -3679,7 +4318,7 @@ END $$;`;
           ingId,
           ingName: ing ? ing.name : ingId,
           type: 'adjust',
-          deltaKg: delta,
+          deltaKg: roundQty(delta, 3),
           unitPrice: ing ? ing.price : 0,
           note,
           createdBy: user,
@@ -3707,11 +4346,12 @@ END $$;`;
       // HPP Tab actions
       document.getElementById('btnOpenPeriodSheet').addEventListener('click', () => {
         const p = getActivePeriod();
+        const m = computePeriodMetrics(p);
         document.getElementById('pName').value = p.name;
-        document.getElementById('pStartDate').value = p.startDate || todayISO();
+        document.getElementById('pStartDate').value = safeDateISO(p.startDate, todayISO());
         document.getElementById('pInitialDod').value = p.initialDod;
         document.getElementById('pDodPrice').value = p.dodPrice;
-        document.getElementById('pTargetLiveKg').value = p.targetLiveKg;
+        document.getElementById('pTargetLiveKg').value = m.latestLiveKg;
         document.getElementById('pSlaughterCost').value = p.slaughterCost;
         document.getElementById('pPriceLive').value = p.sellPriceLive;
         document.getElementById('pPriceCarcass').value = p.sellPriceCarcass;
@@ -3720,16 +4360,20 @@ END $$;`;
 
       document.getElementById('btnSavePeriod').addEventListener('click', () => {
         const p = getActivePeriod();
-        p.name = (document.getElementById('pName').value || '').trim() || p.name;
-        p.startDate = document.getElementById('pStartDate').value || p.startDate;
-        p.initialDod = Math.max(1, Number(document.getElementById('pInitialDod').value) || 100);
-        p.dodPrice = Math.max(0, Number(document.getElementById('pDodPrice').value) || 0);
-        p.targetLiveKg = Math.max(0.1, Number(document.getElementById('pTargetLiveKg').value) || 1.45);
-        p.slaughterCost = Math.max(0, Number(document.getElementById('pSlaughterCost').value) || 0);
-        p.sellPriceLive = Math.max(0, Number(document.getElementById('pPriceLive').value) || 0);
-        p.sellPriceCarcass = Math.max(0, Number(document.getElementById('pPriceCarcass').value) || 0);
+        const mBefore = computePeriodMetrics(p);
+        const now = new Date().toISOString();
+        const user = config.userName || 'Peternak';
+        const newTargetLiveKg = Math.max(0.1, numOr(document.getElementById('pTargetLiveKg').value, 1.45));
 
-        saveLocalState();
+        p.name = (document.getElementById('pName').value || '').trim() || p.name;
+        p.startDate = safeDateISO(document.getElementById('pStartDate').value, safeDateISO(p.startDate, todayISO()));
+        p.initialDod = Math.max(1, Math.round(numOr(document.getElementById('pInitialDod').value, 100)));
+        p.dodPrice = Math.max(0, numOr(document.getElementById('pDodPrice').value, 0));
+        p.targetLiveKg = newTargetLiveKg;
+        p.slaughterCost = Math.max(0, numOr(document.getElementById('pSlaughterCost').value, 0));
+        p.sellPriceLive = Math.max(0, numOr(document.getElementById('pPriceLive').value, 0));
+        p.sellPriceCarcass = Math.max(0, numOr(document.getElementById('pPriceCarcass').value, 0));
+
         enqueueOperation('farm_periods', {
           id: p.id,
           name: p.name,
@@ -3741,13 +4385,44 @@ END $$;`;
           sell_price_live: p.sellPriceLive,
           sell_price_carcass: p.sellPriceCarcass,
           status: p.status,
-          updated_by: config.userName || 'Peternak',
-          updated_at: new Date().toISOString()
-        }, `Edit Periode: ${p.name}`);
+          updated_by: user,
+          updated_at: now
+        }, `Edit Periode: ${p.name}`, true);
 
+        // Keep weight override consistent if previous weight_sample events exist
+        if (mBefore.hasWeightSample && Math.abs(newTargetLiveKg - mBefore.latestLiveKg) > 0.001) {
+          const wEv = {
+            id: genUUID(),
+            periodId: p.id,
+            type: 'weight_sample',
+            qty: newTargetLiveKg,
+            dryKg: 0,
+            amount: 0,
+            note: 'Pembaruan bobot target',
+            createdBy: user,
+            createdAt: now
+          };
+          state.periodEvents.push(wEv);
+          enqueueOperation('period_events', {
+            id: wEv.id,
+            period_id: wEv.periodId,
+            type: wEv.type,
+            qty: wEv.qty,
+            dry_kg: 0,
+            amount: 0,
+            note: wEv.note,
+            created_by: wEv.createdBy,
+            created_at: wEv.createdAt
+          }, `HPP: ${wEv.note}`, true);
+        }
+
+        saveLocalState();
         renderHppTab();
         closeAllSheets();
         showToast('Pengaturan periode disimpan');
+        if (isCloudConfigured() && isEffectivelyOnline()) {
+          flushQueue(false);
+        }
       });
 
       function openPeriodEventSheet(type) {
@@ -3755,8 +4430,9 @@ END $$;`;
         const qtyWrap = document.getElementById('evQtyWrap');
         const amtWrap = document.getElementById('evAmountWrap');
         const qtyLbl = document.getElementById('evQtyLabel');
+        const qtyInp = document.getElementById('evQty');
         const title = document.getElementById('evSheetTitle');
-        document.getElementById('evQty').value = '';
+        qtyInp.value = '';
         document.getElementById('evAmount').value = '';
         document.getElementById('evNote').value = '';
 
@@ -3765,7 +4441,9 @@ END $$;`;
           qtyWrap.classList.remove('hidden');
           amtWrap.classList.add('hidden');
           qtyLbl.textContent = 'Jumlah Mati (ekor)';
-          document.getElementById('evQty').value = 1;
+          qtyInp.setAttribute('inputmode', 'numeric');
+          qtyInp.setAttribute('step', '1');
+          qtyInp.value = 1;
           document.getElementById('evNote').placeholder = 'Kedinginan / terjepit / sakit';
         } else if (type === 'expense') {
           title.textContent = 'Catat Biaya Operasional Lain';
@@ -3773,11 +4451,14 @@ END $$;`;
           amtWrap.classList.remove('hidden');
           document.getElementById('evNote').placeholder = 'Listrik, sekam, vitamin, EM4, dll.';
         } else {
+          const m = computePeriodMetrics(getActivePeriod());
           title.textContent = 'Catat Timbang Sampel Bobot';
           qtyWrap.classList.remove('hidden');
           amtWrap.classList.add('hidden');
           qtyLbl.textContent = 'Rata-rata Bobot Hidup (kg/ekor)';
-          document.getElementById('evQty').value = getActivePeriod().targetLiveKg || 1.45;
+          qtyInp.setAttribute('inputmode', 'decimal');
+          qtyInp.setAttribute('step', '0.05');
+          qtyInp.value = m.latestLiveKg;
           document.getElementById('evNote').placeholder = 'Sampel acak 10 ekor';
         }
         openSheet('sheetPeriodEvent');
@@ -3788,24 +4469,34 @@ END $$;`;
       document.getElementById('btnOpenWeightSample').addEventListener('click', () => openPeriodEventSheet('weight_sample'));
 
       document.getElementById('btnSavePeriodEvent').addEventListener('click', () => {
+        if (isDuplicateTap()) return;
         const p = getActivePeriod();
+        const m = computePeriodMetrics(p);
         const now = new Date().toISOString();
         const user = config.userName || 'Peternak';
         const note = (document.getElementById('evNote').value || '').trim();
         let qty = 0;
         let amount = 0;
+        let defaultNote = 'Kejadian periode';
 
         if (activePeriodEventType === 'mortality') {
-          qty = Math.max(0, Math.round(Number(document.getElementById('evQty').value) || 0));
+          qty = Math.max(0, Math.round(numOr(document.getElementById('evQty').value, 0)));
           if (qty <= 0) { showToast('Masukkan jumlah ekor mati'); return; }
+          if (qty > m.aliveCount) {
+            showToast(`Populasi hidup tersisa hanya ${m.aliveCount} ekor`);
+            return;
+          }
+          defaultNote = 'Kematian bebek';
         } else if (activePeriodEventType === 'expense') {
-          amount = Math.max(0, Math.round(Number(document.getElementById('evAmount').value) || 0));
+          amount = Math.max(0, Math.round(numOr(document.getElementById('evAmount').value, 0)));
           if (amount <= 0) { showToast('Masukkan nominal biaya'); return; }
           qty = 1;
+          defaultNote = 'Biaya operasional';
         } else {
-          qty = Math.max(0, Number(document.getElementById('evQty').value) || 0);
+          qty = Math.max(0, numOr(document.getElementById('evQty').value, 0));
           if (qty <= 0) { showToast('Masukkan bobot rata-rata (kg)'); return; }
           p.targetLiveKg = qty;
+          defaultNote = 'Timbang sampel bobot';
         }
 
         const ev = {
@@ -3815,7 +4506,7 @@ END $$;`;
           qty,
           dryKg: 0,
           amount,
-          note: note || activePeriodEventType,
+          note: note || defaultNote,
           createdBy: user,
           createdAt: now
         };
@@ -3830,12 +4521,32 @@ END $$;`;
           note: ev.note,
           created_by: ev.createdBy,
           created_at: ev.createdAt
-        }, `HPP: ${ev.note}`);
+        }, `HPP: ${ev.note}`, true);
+
+        if (activePeriodEventType === 'weight_sample') {
+          enqueueOperation('farm_periods', {
+            id: p.id,
+            name: p.name,
+            start_date: safeDateISO(p.startDate, todayISO()),
+            initial_dod: Math.max(1, Math.round(numOr(p.initialDod, 100))),
+            dod_price: Math.max(0, numOr(p.dodPrice, 0)),
+            target_live_kg: p.targetLiveKg,
+            slaughter_cost: Math.max(0, numOr(p.slaughterCost, 0)),
+            sell_price_live: Math.max(0, numOr(p.sellPriceLive, 0)),
+            sell_price_carcass: Math.max(0, numOr(p.sellPriceCarcass, 0)),
+            status: p.status,
+            updated_by: user,
+            updated_at: now
+          }, `Update Bobot: ${p.name}`, true);
+        }
 
         saveLocalState();
         renderHppTab();
         closeAllSheets();
         showToast('Kejadian periode dicatat');
+        if (isCloudConfigured() && isEffectivelyOnline()) {
+          flushQueue(false);
+        }
       });
 
       document.getElementById('btnCopyHppWA').addEventListener('click', () => {
@@ -3853,6 +4564,7 @@ END $$;`;
           `• Total Biaya Hidup: *${fmtRp(m.totalLiveCost)}*`,
           '',
           `HPP Hidup: *${fmtRp(m.hppLivePerHead)}/ekor* (${fmtRp(m.hppLivePerKg)}/kg)`,
+          `Est. Laba Hidup (@ ${fmtRp(p.sellPriceLive)}): *${fmtRp(m.profitLive)}* (${fmtNum(m.marginLive, 1)}%)`,
           `HPP Karkas (+potong ${fmtRp(m.slaughterPerHead)}): *${fmtRp(m.hppCarcassPerHead)}/ekor*`,
           `Est. Laba Karkas (@ ${fmtRp(p.sellPriceCarcass)}): *${fmtRp(m.profitCarcass)}* (${fmtNum(m.marginCarcass, 1)}%)`
         ];
@@ -3865,6 +4577,7 @@ END $$;`;
       });
 
       document.getElementById('btnConfirmArchive').addEventListener('click', () => {
+        if (isDuplicateTap()) return;
         const oldP = getActivePeriod();
         const now = new Date().toISOString();
         const user = config.userName || 'Peternak';
@@ -3873,28 +4586,28 @@ END $$;`;
         enqueueOperation('farm_periods', {
           id: oldP.id,
           name: oldP.name,
-          start_date: oldP.startDate,
-          initial_dod: oldP.initialDod,
-          dod_price: oldP.dodPrice,
-          target_live_kg: oldP.targetLiveKg,
-          slaughter_cost: oldP.slaughterCost,
-          sell_price_live: oldP.sellPriceLive,
-          sell_price_carcass: oldP.sellPriceCarcass,
+          start_date: safeDateISO(oldP.startDate, todayISO()),
+          initial_dod: Math.max(1, Math.round(numOr(oldP.initialDod, 100))),
+          dod_price: Math.max(0, numOr(oldP.dodPrice, 0)),
+          target_live_kg: Math.max(0.1, numOr(oldP.targetLiveKg, 1.45)),
+          slaughter_cost: Math.max(0, numOr(oldP.slaughterCost, 0)),
+          sell_price_live: Math.max(0, numOr(oldP.sellPriceLive, 0)),
+          sell_price_carcass: Math.max(0, numOr(oldP.sellPriceCarcass, 0)),
           status: 'archived',
           updated_by: user,
           updated_at: now
-        }, `Arsip: ${oldP.name}`);
+        }, `Arsip: ${oldP.name}`, true);
 
         const newP = {
           id: 'per-' + Date.now(),
           name: (document.getElementById('newPeriodName').value || '').trim() || `Periode ${state.periods.length + 1}`,
           startDate: todayISO(),
-          initialDod: oldP.initialDod,
-          dodPrice: oldP.dodPrice,
+          initialDod: Math.max(1, Math.round(numOr(oldP.initialDod, 100))),
+          dodPrice: Math.max(0, numOr(oldP.dodPrice, 11000)),
           targetLiveKg: 1.45,
-          slaughterCost: oldP.slaughterCost,
-          sellPriceLive: oldP.sellPriceLive,
-          sellPriceCarcass: oldP.sellPriceCarcass,
+          slaughterCost: Math.max(0, numOr(oldP.slaughterCost, 3500)),
+          sellPriceLive: Math.max(0, numOr(oldP.sellPriceLive, 44000)),
+          sellPriceCarcass: Math.max(0, numOr(oldP.sellPriceCarcass, 53000)),
           status: 'active'
         };
         state.periods.push(newP);
@@ -3912,12 +4625,15 @@ END $$;`;
           status: 'active',
           updated_by: user,
           updated_at: now
-        }, `Baru: ${newP.name}`);
+        }, `Baru: ${newP.name}`, true);
 
         saveLocalState();
         renderHppTab();
         closeAllSheets();
         showToast('Periode lama diarsipkan & periode baru dimulai');
+        if (isCloudConfigured() && isEffectivelyOnline()) {
+          flushQueue(false);
+        }
       });
 
       // Bahan Tab (Database CRUD)
@@ -3925,6 +4641,7 @@ END $$;`;
 
       document.getElementById('btnOpenNewIng').addEventListener('click', () => {
         editingIngId = null;
+        resetDeleteIngArm();
         document.getElementById('ingSheetTitle').textContent = 'Tambah Bahan Baru';
         document.getElementById('ingName').value = '';
         document.getElementById('ingCat').value = 'Bahan Lokal';
@@ -3934,6 +4651,8 @@ END $$;`;
         document.getElementById('ingSk').value = 6;
         document.getElementById('ingMoisture').value = 12;
         document.getElementById('ingMinStock').value = 15;
+        document.getElementById('ingInFormulaNote').classList.add('hidden');
+        document.getElementById('btnDeleteIng').classList.add('hidden');
         openSheet('sheetEditIng');
       });
 
@@ -3943,6 +4662,7 @@ END $$;`;
         const ing = getIngById(btn.dataset.editIng);
         if (!ing) return;
         editingIngId = ing.id;
+        resetDeleteIngArm();
         document.getElementById('ingSheetTitle').textContent = 'Edit Bahan Database';
         document.getElementById('ingName').value = ing.name;
         document.getElementById('ingCat').value = ing.cat || '';
@@ -3952,7 +4672,51 @@ END $$;`;
         document.getElementById('ingSk').value = ing.sk;
         document.getElementById('ingMoisture').value = ing.moisture;
         document.getElementById('ingMinStock').value = ing.minStock || 0;
+        const inFormula = state.formula.items.some((fi) => fi.ingId === ing.id);
+        document.getElementById('ingInFormulaNote').classList.toggle('hidden', !inFormula);
+        document.getElementById('btnDeleteIng').classList.remove('hidden');
         openSheet('sheetEditIng');
+      });
+
+      document.getElementById('btnDeleteIng').addEventListener('click', () => {
+        if (!editingIngId) return;
+        const ing = getIngById(editingIngId);
+        if (!ing) return;
+
+        if (!deleteIngArmed) {
+          deleteIngArmed = true;
+          const btn = document.getElementById('btnDeleteIng');
+          if (btn) btn.textContent = 'Ketuk Lagi untuk Hapus Permanen';
+          clearTimeout(deleteIngConfirmTimer);
+          deleteIngConfirmTimer = setTimeout(resetDeleteIngArm, 4000);
+          return;
+        }
+
+        if (isDuplicateTap()) return;
+        const targetId = ing.id;
+        const targetName = ing.name;
+        resetDeleteIngArm();
+
+        state.ingredients = state.ingredients.filter((x) => x.id !== targetId);
+        const beforeLen = state.formula.items.length;
+        state.formula.items = state.formula.items.filter((fi) => fi.ingId !== targetId);
+        const removedFromFormula = state.formula.items.length !== beforeLen;
+
+        editingIngId = null;
+        saveLocalState();
+
+        enqueueOperation('ingredients', { id: targetId }, `Hapus Bahan: ${targetName}`, false, 'delete');
+        if (removedFromFormula) {
+          scheduleFormulaCloudSync();
+        }
+
+        renderAll();
+        closeAllSheets();
+        showToast(
+          removedFromFormula
+            ? `${targetName} dihapus (termasuk dari racikan aktif)`
+            : `${targetName} dihapus dari database`
+        );
       });
 
       document.getElementById('btnSaveIng').addEventListener('click', () => {
@@ -3965,17 +4729,29 @@ END $$;`;
           id: editingIngId || ('custom_' + Date.now()),
           name,
           cat: (document.getElementById('ingCat').value || '').trim() || 'Bahan Lokal',
-          price: Math.max(0, Number(document.getElementById('ingPrice').value) || 0),
-          pk: Math.max(0, Number(document.getElementById('ingPk').value) || 0),
-          em: Math.max(0, Number(document.getElementById('ingEm').value) || 0),
-          sk: Math.max(0, Number(document.getElementById('ingSk').value) || 0),
-          moisture: Math.min(95, Math.max(0, Number(document.getElementById('ingMoisture').value) || 0)),
-          minStock: Math.max(0, Number(document.getElementById('ingMinStock').value) || 0)
+          price: Math.max(0, numOr(document.getElementById('ingPrice').value, 0)),
+          pk: Math.max(0, numOr(document.getElementById('ingPk').value, 0)),
+          em: Math.max(0, numOr(document.getElementById('ingEm').value, 0)),
+          sk: Math.max(0, numOr(document.getElementById('ingSk').value, 0)),
+          moisture: Math.min(95, Math.max(0, numOr(document.getElementById('ingMoisture').value, 0))),
+          minStock: Math.max(0, numOr(document.getElementById('ingMinStock').value, 0))
         };
 
+        let formulaPriceSynced = false;
         if (editingIngId) {
           const idx = state.ingredients.findIndex((x) => x.id === editingIngId);
-          if (idx >= 0) state.ingredients[idx] = payload;
+          if (idx >= 0) {
+            const oldPrice = state.ingredients[idx].price;
+            state.ingredients[idx] = payload;
+            if (oldPrice !== payload.price) {
+              state.formula.items.forEach((fi) => {
+                if (fi.ingId === editingIngId && (fi.price == null || fi.price === oldPrice)) {
+                  fi.price = payload.price;
+                  formulaPriceSynced = true;
+                }
+              });
+            }
+          }
         } else {
           state.ingredients.push(payload);
         }
@@ -3995,12 +4771,16 @@ END $$;`;
           updated_at: new Date().toISOString()
         }, `Bahan: ${payload.name}`);
 
+        if (formulaPriceSynced) {
+          scheduleFormulaCloudSync();
+        }
+
         renderAll();
         closeAllSheets();
         showToast(editingIngId ? 'Bahan diperbarui' : 'Bahan baru ditambahkan');
       });
 
-      // Online / Offline browser listeners
+      // Online / Offline & Invite Hash listeners
       window.addEventListener('online', () => {
         updateSyncUi();
         if (isCloudConfigured() && !config.simulateOffline) {
@@ -4010,13 +4790,14 @@ END $$;`;
       window.addEventListener('offline', () => {
         updateSyncUi();
       });
+      window.addEventListener('hashchange', checkIncomingInviteHash);
 
       // =========================================================
       // 9. BOOTSTRAP APPLICATION
       // =========================================================
       registerServiceWorkerSafe();
       updatePwaInstallUi();
-      switchTab('racik');
+      switchTab('racik', true);
       renderAll();
       if (isCloudConfigured()) {
         initSupabase(true);
