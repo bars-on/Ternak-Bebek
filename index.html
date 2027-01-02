@@ -404,6 +404,9 @@
     .hover\:text-red-600:hover { color: rgb(220 38 38); }
     .peer:checked ~ .peer-checked\:after\:translate-x-5::after { transform: translateX(1.25rem); }
     .peer:checked ~ .peer-checked\:bg-amber-500 { background-color: rgb(245 158 11); }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .bg-red-600 { background-color: rgb(220 38 38); }
+    .text-red-800\/80 { color: rgb(153 27 27 / 0.8); }
   </style>
   <style>
     * {
@@ -544,6 +547,43 @@
       font-size: 11px;
       line-height: 1.45;
     }
+
+    html, body {
+      overscroll-behavior-y: contain;
+    }
+
+    /* Pull-to-Refresh Indicator (Swipe Down) */
+    .ptr-bar {
+      height: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #1E4D3B;
+      background: #E8F1EC;
+      transition: height 0.2s ease, opacity 0.2s ease;
+      opacity: 0;
+    }
+    .ptr-bar.pulling {
+      transition: none;
+    }
+    .ptr-icon {
+      width: 15px;
+      height: 15px;
+      transition: transform 0.18s ease;
+    }
+    .ptr-bar.ready .ptr-icon {
+      transform: rotate(180deg);
+    }
+    @keyframes ptr-spin {
+      to { transform: rotate(360deg); }
+    }
+    .ptr-bar.refreshing .ptr-icon {
+      animation: ptr-spin 0.75s linear infinite;
+    }
   </style>
 </head>
 <body>
@@ -599,6 +639,14 @@
         </div>
       </div>
     </header>
+
+    <!-- Pull-to-Refresh Indicator (Swipe Down) -->
+    <div id="ptrBar" class="ptr-bar" aria-live="polite">
+      <svg id="ptrIcon" class="ptr-icon" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0-5-5m5 5 5-5" />
+      </svg>
+      <span id="ptrText">Tarik ke bawah untuk segarkan</span>
+    </div>
 
     <!-- =========================================================
          TAB 1: RACIK (FORMULASI & EVALUASI SNI 3908 / NRC 1994)
@@ -1043,12 +1091,18 @@
           <p class="text-[10px] text-gray-500">Bagikan link ini hanya kepada rekan yang ikut mengelola kandang.</p>
         </div>
 
-        <div class="grid grid-cols-2 gap-2">
-          <button id="btnPullCloud" type="button" class="py-2.5 rounded-xl bg-sage text-forest font-semibold text-xs active:scale-95 transition">
-            Tarik Ulang Data
-          </button>
-          <button id="btnPushSeedCloud" type="button" class="py-2.5 rounded-xl bg-white border border-gray-200 text-gray-700 font-semibold text-xs active:scale-95 transition">
-            Unggah Data Lokal
+        <p class="text-[10.5px] text-gray-500 text-center leading-relaxed px-1">
+          Geser layar ke bawah untuk menyegarkan data. Perubahan saat offline akan otomatis tersinkron begitu sinyal kembali.
+        </p>
+
+        <!-- Reset Pabrik -->
+        <div class="bg-red-50 border border-red-200 rounded-2xl p-3.5 space-y-2.5">
+          <div>
+            <p class="text-xs font-bold text-red-900">Reset Pabrik</p>
+            <p class="text-[10.5px] text-red-800/80 mt-0.5 leading-relaxed">Kembalikan seluruh bahan, racikan, stok, dan periode HPP ke setelan awal bawaan aplikasi.</p>
+          </div>
+          <button id="btnOpenFactoryReset" type="button" class="w-full py-2.5 rounded-xl bg-white border border-red-200 text-red-600 font-semibold text-xs active:scale-[0.99] transition">
+            Reset Pabrik (Setelan Awal)
           </button>
         </div>
       </div>
@@ -1385,6 +1439,41 @@
     </div>
   </div>
 
+  <!-- SHEET 14: KONFIRMASI RESET PABRIK -->
+  <div id="sheetFactoryReset" class="bottom-sheet">
+    <div class="flex justify-center pt-2.5 pb-1"><div class="w-10 h-1 rounded-full bg-gray-300"></div></div>
+    <div class="px-5 py-2 border-b border-gray-100 flex items-center justify-between">
+      <h3 class="text-sm font-bold text-red-700">Konfirmasi Reset Pabrik</h3>
+      <button type="button" class="close-sheet text-xs font-semibold text-gray-500 px-2 py-1">Batal</button>
+    </div>
+    <div class="p-5 overflow-y-auto space-y-3.5">
+      <div class="bg-red-50 border border-red-200 rounded-xl p-3 text-[11px] text-red-800 space-y-1 leading-relaxed">
+        <p class="font-bold text-red-900">Semua data operasional akan dikembalikan ke setelan awal:</p>
+        <p>• Database bahan kembali ke 18 bahan standar SNI/NRC.</p>
+        <p>• Racikan aktif, riwayat stok, dan periode HPP kembali ke data awal bawaan.</p>
+        <p>• Semua bahan tambahan, catatan pembelian, aduk, dan kejadian periode akan dihapus.</p>
+      </div>
+      <div id="resetCloudOptsWrap" class="hidden space-y-2.5">
+        <label class="flex items-start gap-2.5 bg-canvas border border-gray-200 rounded-xl p-3 cursor-pointer">
+          <input id="chkResetCloud" type="checkbox" checked class="mt-0.5 shrink-0" />
+          <span class="text-[11px] text-gray-700 leading-relaxed">
+            <strong class="text-gray-900">Reset juga data di Cloud Supabase</strong> (<span id="resetFarmCodeLbl" class="font-semibold text-forest">KANDANG-01</span>) agar data lama tidak tertarik kembali.
+          </span>
+        </label>
+        <label class="flex items-start gap-2.5 bg-canvas border border-gray-200 rounded-xl p-3 cursor-pointer">
+          <input id="chkResetDisconnect" type="checkbox" class="mt-0.5 shrink-0" />
+          <span class="text-[11px] text-gray-700 leading-relaxed">
+            <strong class="text-gray-900">Putuskan koneksi Supabase</strong> (hapus URL/Key dan kembali ke Mode Lokal).
+          </span>
+        </label>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" class="close-sheet flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-700 font-semibold text-xs">Batal</button>
+        <button id="btnConfirmFactoryReset" type="button" class="flex-1 py-2.5 rounded-xl bg-red-600 text-white font-bold text-xs active:scale-[0.99] transition">Ya, Reset Semua Data</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="toast">Tersimpan</div>
 
@@ -1493,7 +1582,8 @@ self.addEventListener('fetch', (e) => {
       // =========================================================
       const STORAGE_KEYS = {
         STATE: 'bebek_pg_state_v2',
-        CONFIG: 'bebek_pg_config_v2'
+        CONFIG: 'bebek_pg_config_v2',
+        SYNC_META: 'bebek_pg_sync_meta_v2'
       };
 
       const STANDARDS = {
@@ -2007,6 +2097,57 @@ NOTIFY pgrst, 'reload schema';`;
 
       let state = sanitizeState(loadJSON(STORAGE_KEYS.STATE, null));
 
+      function loadSyncMeta() {
+        const raw = loadJSON(STORAGE_KEYS.SYNC_META, null);
+        return {
+          dirty: Boolean(raw && raw.dirty),
+          deletedIngIds: Array.isArray(raw && raw.deletedIngIds) ? raw.deletedIngIds.map(String) : [],
+          resetCloudPending: Boolean(raw && raw.resetCloudPending)
+        };
+      }
+
+      let syncMeta = loadSyncMeta();
+      let isAutoSyncing = false;
+      let lastOfflineToastTs = 0;
+
+      function saveSyncMeta() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.SYNC_META, JSON.stringify(syncMeta));
+        } catch (e) {}
+      }
+
+      function clearSyncMeta() {
+        syncMeta = { dirty: false, deletedIngIds: [], resetCloudPending: false };
+        saveSyncMeta();
+      }
+
+      function hasPendingSync() {
+        return Boolean(syncMeta.dirty || syncMeta.resetCloudPending || syncMeta.deletedIngIds.length > 0);
+      }
+
+      function markSyncPending(opsList) {
+        syncMeta.dirty = true;
+        if (Array.isArray(opsList)) {
+          opsList.forEach((op) => {
+            if (!op || op.table !== 'ingredients') return;
+            if (op.action === 'delete' && op.row && op.row.id != null) {
+              const idStr = String(op.row.id);
+              if (!syncMeta.deletedIngIds.includes(idStr)) {
+                syncMeta.deletedIngIds.push(idStr);
+              }
+            } else if (op.action !== 'delete') {
+              const rows = Array.isArray(op.rows) ? op.rows : (op.row ? [op.row] : []);
+              rows.forEach((r) => {
+                if (r && r.id != null) {
+                  syncMeta.deletedIngIds = syncMeta.deletedIngIds.filter((x) => x !== String(r.id));
+                }
+              });
+            }
+          });
+        }
+        saveSyncMeta();
+      }
+
       // UI local state
       let activeTab = 'racik';
       let activeSyncSub = 'koneksi';
@@ -2019,7 +2160,7 @@ NOTIFY pgrst, 'reload schema';`;
       let deleteIngArmed = false;
       let lastActionTs = 0;
 
-      // Cloud Sync state (Direct Online)
+      // Cloud Sync state (Auto Online + Offline Recovery)
       let supaClient = null;
       let realtimeChannel = null;
       let activeSyncRequests = 0;
@@ -2030,6 +2171,7 @@ NOTIFY pgrst, 'reload schema';`;
       let formulaSyncTimer = null;
 
       const APPEND_ONLY_TABLES = new Set(['stock_ledger', 'period_events']);
+      const ALL_CLOUD_TABLES = ['period_events', 'stock_ledger', 'farm_periods', 'active_formulas', 'ingredients'];
 
       function isDuplicateTap() {
         const now = Date.now();
@@ -2084,7 +2226,7 @@ NOTIFY pgrst, 'reload schema';`;
         ) {
           return {
             title: 'Struktur tabel Supabase masih versi lama',
-            hint: 'Buka tab "Skrip SQL", salin skrip terbaru, lalu jalankan di Supabase SQL Editor untuk memperbarui struktur tabel otomatis. Setelah itu ketuk "Unggah Data Lokal".',
+            hint: 'Buka tab "Skrip SQL", salin skrip terbaru, lalu jalankan di Supabase SQL Editor untuk memperbarui struktur tabel otomatis. Setelah itu geser layar ke bawah untuk menyinkronkan.',
             raw: msg
           };
         }
@@ -2122,21 +2264,28 @@ NOTIFY pgrst, 'reload schema';`;
           updateSyncUi();
           return true;
         }
+        const list = Array.isArray(opsInput) ? opsInput : [opsInput];
+        if (list.length === 0) return true;
+
         if (!navigator.onLine) {
+          markSyncPending(list);
           updateSyncUi();
-          showToast('Tidak ada koneksi internet — perubahan belum terkirim ke cloud');
+          const now = Date.now();
+          if (options.showErrors !== false && now - lastOfflineToastTs > 3500) {
+            lastOfflineToastTs = now;
+            showToast('Offline — otomatis tersinkron saat sinyal kembali');
+          }
           return false;
         }
         if (!supaClient) {
           initSupabase(false);
         }
         if (!supaClient) {
-          if (options.showErrors !== false) showToast('SDK Supabase belum termuat (cek koneksi internet)');
+          markSyncPending(list);
+          updateSyncUi();
+          if (options.showErrors !== false) showToast('SDK Supabase belum termuat — akan dicoba ulang saat online');
           return false;
         }
-
-        const list = Array.isArray(opsInput) ? opsInput : [opsInput];
-        if (list.length === 0) return true;
 
         const farmCode = getCurrentFarmCode();
         activeSyncRequests++;
@@ -2193,6 +2342,7 @@ NOTIFY pgrst, 'reload schema';`;
           }
           return true;
         } catch (err) {
+          markSyncPending(list);
           lastSyncError = diagnoseSupabaseError(err);
           if (options.showErrors !== false) {
             showToast(lastSyncError.title);
@@ -2200,6 +2350,70 @@ NOTIFY pgrst, 'reload schema';`;
           return false;
         } finally {
           activeSyncRequests = Math.max(0, activeSyncRequests - 1);
+          updateSyncUi();
+        }
+      }
+
+      async function clearCloudFarmData(farmCodeOverride) {
+        if (!isCloudConfigured() || !navigator.onLine) return false;
+        if (!supaClient) initSupabase(false);
+        if (!supaClient) return false;
+
+        const farmCode = (farmCodeOverride || getCurrentFarmCode()).trim().toUpperCase();
+        activeSyncRequests++;
+        lastSyncError = null;
+        updateSyncUi();
+        try {
+          for (const tbl of ALL_CLOUD_TABLES) {
+            const res = await supaClient.from(tbl).delete().eq('farm_code', farmCode);
+            if (res && res.error) throw res.error;
+          }
+          return true;
+        } catch (err) {
+          lastSyncError = diagnoseSupabaseError(err);
+          return false;
+        } finally {
+          activeSyncRequests = Math.max(0, activeSyncRequests - 1);
+          updateSyncUi();
+        }
+      }
+
+      async function autoSyncPendingToCloud(opts) {
+        const options = opts || {};
+        if (!isCloudConfigured() || !navigator.onLine) return false;
+        if (!hasPendingSync()) return true;
+        if (isAutoSyncing) return false;
+
+        if (!supaClient) initSupabase(false);
+        if (!supaClient) return false;
+
+        isAutoSyncing = true;
+        const farmCode = getCurrentFarmCode();
+        try {
+          if (syncMeta.resetCloudPending) {
+            const cleared = await clearCloudFarmData(farmCode);
+            if (!cleared) return false;
+          } else if (syncMeta.deletedIngIds.length > 0) {
+            const delOps = syncMeta.deletedIngIds.map((id) => ({
+              table: 'ingredients',
+              action: 'delete',
+              row: { id }
+            }));
+            const delOk = await syncToCloud(delOps, { showErrors: false });
+            if (!delOk) return false;
+          }
+
+          const ok = await uploadFullLocalData({
+            silent: true,
+            showErrors: options.showErrors !== false,
+            successToast: options.silent ? '' : (options.successToast || 'Perubahan saat offline otomatis tersinkron ke cloud')
+          });
+          if (ok) {
+            clearSyncMeta();
+          }
+          return ok;
+        } finally {
+          isAutoSyncing = false;
           updateSyncUi();
         }
       }
@@ -2219,7 +2433,7 @@ NOTIFY pgrst, 'reload schema';`;
         clearTimeout(realtimePullTimer);
         realtimePullTimer = setTimeout(() => {
           if (!navigator.onLine) return;
-          if (activeSyncRequests > 0) {
+          if (activeSyncRequests > 0 || isAutoSyncing) {
             scheduleRealtimePull();
             return;
           }
@@ -2278,17 +2492,31 @@ NOTIFY pgrst, 'reload schema';`;
       }
 
       async function pullFromCloud(manualTrigger) {
-        if (!supaClient || !isCloudConfigured()) {
-          if (manualTrigger) showToast('Hubungkan Supabase dulu');
-          return;
+        if (!isCloudConfigured()) {
+          if (manualTrigger) showToast('Mode Lokal — data diperbarui');
+          return false;
         }
         if (!navigator.onLine) {
-          if (manualTrigger) showToast('Tidak ada koneksi internet');
-          return;
+          updateSyncUi();
+          if (manualTrigger) showToast('Sedang offline — otomatis tersinkron saat sinyal kembali');
+          return false;
+        }
+        if (!supaClient) {
+          initSupabase(false);
+        }
+        if (!supaClient) {
+          if (manualTrigger) showToast('SDK Supabase belum termuat (cek koneksi internet)');
+          return false;
         }
         if (isPulling) {
           queuedPull = true;
-          return;
+          return true;
+        }
+
+        // Push any unsynced offline edits automatically before pulling from cloud
+        if (hasPendingSync()) {
+          const synced = await autoSyncPendingToCloud({ silent: !manualTrigger, showErrors: Boolean(manualTrigger) });
+          if (!synced) return false;
         }
 
         isPulling = true;
@@ -2314,6 +2542,17 @@ NOTIFY pgrst, 'reload schema';`;
             (resPer.data && resPer.data.length > 0) ||
             (resEv.data && resEv.data.length > 0)
           );
+
+          // If cloud database is still empty for this farm, auto-upload local data
+          if (!hasCloudData) {
+            await uploadFullLocalData({
+              silent: true,
+              showErrors: Boolean(manualTrigger),
+              successToast: 'Data lokal otomatis diunggah ke cloud'
+            });
+            renderAll();
+            return true;
+          }
 
           // Ingredients from cloud (authoritative when cloud has rows)
           if (resIng.data && resIng.data.length > 0) {
@@ -2343,7 +2582,7 @@ NOTIFY pgrst, 'reload schema';`;
           }
 
           // Stock ledger from cloud
-          if (resStock.data && (hasCloudData || resStock.data.length > 0)) {
+          if (resStock.data) {
             state.stockLedger = resStock.data.map((r) => ({
               id: r.id,
               ingId: r.ing_id,
@@ -2374,7 +2613,7 @@ NOTIFY pgrst, 'reload schema';`;
           }
 
           // Period events from cloud
-          if (resEv.data && (hasCloudData || resEv.data.length > 0)) {
+          if (resEv.data) {
             state.periodEvents = resEv.data.map((r) => ({
               id: r.id,
               periodId: r.period_id,
@@ -2390,11 +2629,13 @@ NOTIFY pgrst, 'reload schema';`;
 
           saveLocalState();
           renderAll();
-          if (manualTrigger) showToast('Data terbaru berhasil ditarik');
+          if (manualTrigger) showToast('Data terbaru berhasil disegarkan');
+          return true;
         } catch (err) {
           lastSyncError = diagnoseSupabaseError(err);
           updateSyncUi();
           if (manualTrigger) showToast(lastSyncError.title);
+          return false;
         } finally {
           isPulling = false;
           if (queuedPull) {
@@ -2404,10 +2645,10 @@ NOTIFY pgrst, 'reload schema';`;
         }
       }
 
-      async function uploadFullLocalData() {
+      async function uploadFullLocalData(opts) {
+        const options = opts || {};
         if (!isCloudConfigured()) {
-          showToast('Hubungkan Supabase dulu');
-          return;
+          return false;
         }
         const user = config.userName || 'Peternak';
         const now = new Date().toISOString();
@@ -2504,8 +2745,11 @@ NOTIFY pgrst, 'reload schema';`;
           }
         ];
 
-        showToast('Mengunggah data lokal ke cloud...');
-        await syncToCloud(ops, { successToast: 'Seluruh data lokal berhasil diunggah ke cloud' });
+        if (!options.silent) showToast('Menyinkronkan data ke cloud...');
+        return await syncToCloud(ops, {
+          showErrors: options.showErrors !== false,
+          successToast: options.successToast || ''
+        });
       }
 
       function scheduleFormulaCloudSync() {
@@ -2835,7 +3079,7 @@ NOTIFY pgrst, 'reload schema';`;
 
         const configured = isCloudConfigured();
         const online = navigator.onLine;
-        const syncing = activeSyncRequests > 0;
+        const syncing = activeSyncRequests > 0 || isAutoSyncing;
 
         if (!configured) {
           dot.className = 'w-2 h-2 rounded-full bg-emerald-300';
@@ -2850,8 +3094,8 @@ NOTIFY pgrst, 'reload schema';`;
         } else if (!online) {
           dot.className = 'w-2 h-2 rounded-full bg-amber-400';
           lbl.textContent = 'Offline';
-          sub.textContent = 'Tidak ada koneksi internet';
-          hdrSub.textContent = `${config.farmCode} • Tidak ada sinyal`;
+          sub.textContent = 'Tanpa sinyal — otomatis tersinkron saat kembali online';
+          hdrSub.textContent = `${config.farmCode} • Offline (auto-sync)`;
         } else if (lastSyncError) {
           dot.className = 'w-2 h-2 rounded-full bg-red-400';
           lbl.textContent = 'Gagal Sync';
@@ -3546,6 +3790,7 @@ NOTIFY pgrst, 'reload schema';`;
         config.farmCode = String(pendingInvitePayload.f).trim().toUpperCase();
         config.userName = nm;
         saveConfig();
+        clearSyncMeta();
         pendingInvitePayload = null;
         lastSyncError = null;
         closeAllSheets();
@@ -3555,8 +3800,91 @@ NOTIFY pgrst, 'reload schema';`;
         await pullFromCloud(true);
       });
 
-      document.getElementById('btnPullCloud').addEventListener('click', () => pullFromCloud(true));
-      document.getElementById('btnPushSeedCloud').addEventListener('click', uploadFullLocalData);
+      // Reset Pabrik (Factory Reset)
+      document.getElementById('btnOpenFactoryReset').addEventListener('click', () => {
+        const configured = isCloudConfigured();
+        document.getElementById('resetCloudOptsWrap').classList.toggle('hidden', !configured);
+        if (configured) {
+          document.getElementById('resetFarmCodeLbl').textContent = getCurrentFarmCode();
+          document.getElementById('chkResetCloud').checked = true;
+          document.getElementById('chkResetDisconnect').checked = false;
+        }
+        openSheet('sheetFactoryReset');
+      });
+
+      document.getElementById('btnConfirmFactoryReset').addEventListener('click', async () => {
+        if (isDuplicateTap()) return;
+        const btn = document.getElementById('btnConfirmFactoryReset');
+        btn.disabled = true;
+        btn.textContent = 'Mereset...';
+
+        try {
+          const wasConfigured = isCloudConfigured();
+          const resetCloud = wasConfigured && Boolean(document.getElementById('chkResetCloud').checked);
+          const disconnectCloud = wasConfigured && Boolean(document.getElementById('chkResetDisconnect').checked);
+          const farmCode = getCurrentFarmCode();
+
+          clearTimeout(formulaSyncTimer);
+          clearTimeout(realtimePullTimer);
+
+          // 1. Reset local operational state to factory defaults
+          state = buildDefaultState();
+          showAllStock = false;
+          editingFormulaIdx = -1;
+          editingIngId = null;
+          lastSyncError = null;
+          saveLocalState();
+
+          // 2. Sync factory reset to cloud if requested
+          if (resetCloud) {
+            if (navigator.onLine) {
+              const cleared = await clearCloudFarmData(farmCode);
+              if (cleared && !disconnectCloud) {
+                const uploaded = await uploadFullLocalData({ silent: true, showErrors: false });
+                if (uploaded) {
+                  clearSyncMeta();
+                } else {
+                  syncMeta = { dirty: true, deletedIngIds: [], resetCloudPending: true };
+                  saveSyncMeta();
+                }
+              } else if (cleared && disconnectCloud) {
+                clearSyncMeta();
+              } else {
+                syncMeta = { dirty: true, deletedIngIds: [], resetCloudPending: true };
+                saveSyncMeta();
+              }
+            } else if (!disconnectCloud) {
+              syncMeta = { dirty: true, deletedIngIds: [], resetCloudPending: true };
+              saveSyncMeta();
+            }
+          } else {
+            clearSyncMeta();
+          }
+
+          // 3. Optionally disconnect Supabase and return to Mode Lokal
+          if (disconnectCloud) {
+            config.url = '';
+            config.anonKey = '';
+            saveConfig();
+            disconnectSupabase();
+            clearSyncMeta();
+            lastSyncError = null;
+          }
+
+          switchTab('racik', true);
+          renderAll();
+          closeAllSheets();
+
+          if (resetCloud && !navigator.onLine && !disconnectCloud) {
+            showToast('Reset lokal selesai — cloud akan otomatis direset saat sinyal kembali');
+          } else {
+            showToast('Reset pabrik selesai — data kembali ke setelan awal');
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Ya, Reset Semua Data';
+        }
+      });
 
       document.getElementById('btnCopySql').addEventListener('click', () => {
         copyToClipboard(SQL_SCRIPT, 'Skrip SQL PostgreSQL disalin');
@@ -4607,15 +4935,135 @@ NOTIFY pgrst, 'reload schema';`;
         showToast(editingIngId ? 'Bahan diperbarui' : 'Bahan baru ditambahkan');
       });
 
-      // Online / Offline & Invite Hash listeners
-      window.addEventListener('online', () => {
+      // Swipe-Down Pull-to-Refresh
+      function setupPullToRefresh() {
+        const bar = document.getElementById('ptrBar');
+        const txt = document.getElementById('ptrText');
+        if (!bar || !txt) return;
+
+        let startX = 0;
+        let startY = 0;
+        let pullDist = 0;
+        let tracking = false;
+        let refreshing = false;
+        const TRIGGER_PX = 52;
+        const MAX_PX = 76;
+
+        function collapseBar() {
+          bar.classList.remove('pulling', 'ready', 'refreshing');
+          bar.style.height = '0px';
+          bar.style.opacity = '0';
+          pullDist = 0;
+        }
+
+        document.addEventListener('touchstart', (e) => {
+          if (refreshing) return;
+          if (!e.touches || e.touches.length !== 1) return;
+          if (document.querySelector('.bottom-sheet.open')) return;
+          const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+          if (scrollTop > 2) return;
+          const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+          if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          pullDist = 0;
+          tracking = true;
+        }, { passive: true });
+
+        document.addEventListener('touchmove', (e) => {
+          if (!tracking || refreshing) return;
+          if (!e.touches || e.touches.length !== 1) {
+            tracking = false;
+            collapseBar();
+            return;
+          }
+          const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+          if (scrollTop > 2) {
+            tracking = false;
+            collapseBar();
+            return;
+          }
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (dy <= 6) {
+            if (pullDist > 0) collapseBar();
+            return;
+          }
+          if (Math.abs(dy) < Math.abs(dx) * 1.25) {
+            tracking = false;
+            collapseBar();
+            return;
+          }
+
+          pullDist = Math.min(MAX_PX, Math.round(dy * 0.48));
+          bar.classList.add('pulling');
+          bar.style.height = `${pullDist}px`;
+          bar.style.opacity = String(Math.min(1, pullDist / 36));
+          if (pullDist >= TRIGGER_PX) {
+            bar.classList.add('ready');
+            txt.textContent = 'Lepas untuk menyegarkan';
+          } else {
+            bar.classList.remove('ready');
+            txt.textContent = 'Tarik ke bawah untuk segarkan';
+          }
+        }, { passive: true });
+
+        async function finishPull() {
+          if (!tracking) return;
+          tracking = false;
+          if (refreshing) return;
+
+          if (pullDist >= TRIGGER_PX) {
+            refreshing = true;
+            bar.classList.remove('pulling', 'ready');
+            bar.classList.add('refreshing');
+            bar.style.height = '40px';
+            bar.style.opacity = '1';
+            txt.textContent = isCloudConfigured() ? 'Menyegarkan data cloud...' : 'Menyegarkan data...';
+            try {
+              if (isCloudConfigured()) {
+                await pullFromCloud(true);
+              } else {
+                renderAll();
+                showToast('Data diperbarui');
+              }
+            } finally {
+              setTimeout(() => {
+                refreshing = false;
+                collapseBar();
+              }, 260);
+            }
+          } else {
+            collapseBar();
+          }
+        }
+
+        document.addEventListener('touchend', finishPull, { passive: true });
+        document.addEventListener('touchcancel', () => {
+          tracking = false;
+          if (!refreshing) collapseBar();
+        }, { passive: true });
+      }
+
+      // Online / Offline, Visibility & Invite Hash listeners
+      window.addEventListener('online', async () => {
         updateSyncUi();
         if (isCloudConfigured()) {
-          pullFromCloud(false);
+          if (hasPendingSync()) {
+            await autoSyncPendingToCloud({ silent: false });
+          }
+          await pullFromCloud(false);
         }
       });
       window.addEventListener('offline', () => {
         updateSyncUi();
+      });
+      document.addEventListener('visibilitychange', async () => {
+        if (document.visibilityState === 'visible' && navigator.onLine && isCloudConfigured() && hasPendingSync()) {
+          await autoSyncPendingToCloud({ silent: false });
+          await pullFromCloud(false);
+        }
       });
       window.addEventListener('hashchange', checkIncomingInviteHash);
 
@@ -4624,6 +5072,7 @@ NOTIFY pgrst, 'reload schema';`;
       // =========================================================
       registerServiceWorkerSafe();
       updatePwaInstallUi();
+      setupPullToRefresh();
       switchTab('racik', true);
       renderAll();
       if (isCloudConfigured()) {
