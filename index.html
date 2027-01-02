@@ -1600,6 +1600,60 @@ self.addEventListener('fetch', (e) => {
       ];
 
       const SQL_SCRIPT = `-- Jalankan skrip ini di Supabase SQL Editor (aman dijalankan ulang)
+-- 1. Upgrade otomatis jika database masih memakai struktur tabel versi lama (v1)
+-- (Tabel yang sudah memakai struktur v2 TIDAK akan dihapus)
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public' AND table_name = 'ingredients'
+      AND column_name = 'id' AND data_type = 'uuid'
+  ) OR (
+    EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'ingredients')
+    AND NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'ingredients' AND column_name = 'price')
+  ) THEN
+    DROP TABLE IF EXISTS public.ingredients CASCADE;
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'active_formulas'
+  ) AND (
+    NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'active_formulas' AND column_name = 'batch_dry')
+    OR NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'active_formulas' AND column_name = 'items')
+  ) THEN
+    DROP TABLE IF EXISTS public.active_formulas CASCADE;
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'stock_ledger'
+  ) AND NOT EXISTS (
+    SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'stock_ledger' AND column_name = 'ing_id'
+  ) THEN
+    DROP TABLE IF EXISTS public.stock_ledger CASCADE;
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public' AND table_name = 'farm_periods'
+      AND column_name = 'id' AND data_type = 'uuid'
+  ) OR (
+    EXISTS (SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'farm_periods')
+    AND NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'farm_periods' AND column_name = 'sell_price_live')
+  ) THEN
+    DROP TABLE IF EXISTS public.farm_periods CASCADE;
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM information_schema.tables WHERE table_schema = 'public' AND table_name = 'period_events'
+  ) AND (
+    NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'period_events' AND column_name = 'amount')
+    OR EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'public' AND table_name = 'period_events' AND column_name = 'period_id' AND data_type = 'uuid')
+  ) THEN
+    DROP TABLE IF EXISTS public.period_events CASCADE;
+  END IF;
+END $$;
+
+-- 2. Buat 5 tabel struktur terbaru (v2)
 CREATE TABLE IF NOT EXISTS public.ingredients (
   farm_code TEXT NOT NULL,
   id TEXT NOT NULL,
@@ -1627,7 +1681,6 @@ CREATE TABLE IF NOT EXISTS public.active_formulas (
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Append-Only Stock Ledger (Anti-Konflik saat Offline Bersamaan)
 CREATE TABLE IF NOT EXISTS public.stock_ledger (
   id UUID PRIMARY KEY,
   farm_code TEXT NOT NULL,
@@ -1658,7 +1711,6 @@ CREATE TABLE IF NOT EXISTS public.farm_periods (
   PRIMARY KEY (farm_code, id)
 );
 
--- Append-Only Period Events (Aduk, Mortalitas, Biaya Lain, Sampel)
 CREATE TABLE IF NOT EXISTS public.period_events (
   id UUID PRIMARY KEY,
   farm_code TEXT NOT NULL,
@@ -1672,7 +1724,7 @@ CREATE TABLE IF NOT EXISTS public.period_events (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
--- Izin akses anon/authenticated (mode kode kandang bersama tanpa RLS)
+-- 3. Izin akses anon/authenticated (mode kode kandang bersama tanpa RLS)
 ALTER TABLE public.ingredients DISABLE ROW LEVEL SECURITY;
 ALTER TABLE public.active_formulas DISABLE ROW LEVEL SECURITY;
 ALTER TABLE public.stock_ledger DISABLE ROW LEVEL SECURITY;
@@ -1682,7 +1734,7 @@ ALTER TABLE public.period_events DISABLE ROW LEVEL SECURITY;
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT ALL ON TABLE public.ingredients, public.active_formulas, public.stock_ledger, public.farm_periods, public.period_events TO anon, authenticated;
 
--- Aktifkan Realtime (aman dijalankan ulang tanpa error duplikat)
+-- 4. Aktifkan Realtime (aman dijalankan ulang tanpa error duplikat)
 DO $$
 DECLARE
   t TEXT;
@@ -1695,7 +1747,10 @@ BEGIN
       NULL;
     END;
   END LOOP;
-END $$;`;
+END $$;
+
+-- 5. Segarkan schema cache API Supabase agar kolom baru langsung terbaca
+NOTIFY pgrst, 'reload schema';`;
 
       // =========================================================
       // 2. HELPERS & FORMATTERS
@@ -2019,6 +2074,20 @@ END $$;`;
             raw: msg
           };
         }
+        if (
+          lower.includes('schema cache') ||
+          lower.includes('column') ||
+          lower.includes('on conflict') ||
+          lower.includes('invalid input syntax for type uuid') ||
+          lower.includes('pgrst204') ||
+          lower.includes('42703')
+        ) {
+          return {
+            title: 'Struktur tabel Supabase masih versi lama',
+            hint: 'Buka tab "Skrip SQL", salin skrip terbaru, lalu jalankan di Supabase SQL Editor untuk memperbarui struktur tabel otomatis. Setelah itu ketuk "Unggah Data Lokal".',
+            raw: msg
+          };
+        }
         if (lower.includes('row-level security') || lower.includes('permission denied') || lower.includes('42501')) {
           return {
             title: 'Izin akses tabel (RLS / GRANT) ditolak',
@@ -2085,9 +2154,20 @@ END $$;`;
                 .eq('farm_code', farmCode)
                 .eq('id', op.row.id);
             } else {
-              const rows = Array.isArray(op.rows)
+              const rawRows = Array.isArray(op.rows)
                 ? op.rows.map((r) => ({ ...r, farm_code: farmCode }))
                 : [{ ...op.row, farm_code: farmCode }];
+              if (rawRows.length === 0) continue;
+
+              // Deduplicate by id to prevent Postgres ON CONFLICT batch collision
+              let rows = rawRows;
+              if (op.table !== 'active_formulas' && rawRows.length > 1) {
+                const byId = new Map();
+                rawRows.forEach((r) => {
+                  if (r && r.id != null) byId.set(String(r.id), r);
+                });
+                rows = Array.from(byId.values());
+              }
               if (rows.length === 0) continue;
 
               if (APPEND_ONLY_TABLES.has(op.table)) {
@@ -2331,6 +2411,22 @@ END $$;`;
         }
         const user = config.userName || 'Peternak';
         const now = new Date().toISOString();
+
+        const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+        let idsFixed = false;
+        state.stockLedger.forEach((row) => {
+          if (!uuidRe.test(String(row.id || ''))) {
+            row.id = genUUID();
+            idsFixed = true;
+          }
+        });
+        state.periodEvents.forEach((ev) => {
+          if (!uuidRe.test(String(ev.id || ''))) {
+            ev.id = genUUID();
+            idsFixed = true;
+          }
+        });
+        if (idsFixed) saveLocalState();
 
         const ops = [
           {
