@@ -575,7 +575,7 @@
           </div>
           <div class="min-w-0">
             <h1 class="text-[15px] font-bold tracking-tight leading-tight truncate">Ternak Bebek</h1>
-            <p class="text-[11px] text-emerald-100/80 mt-0.5 truncate" id="headerSubInfo">SNI 3908 • PostgreSQL Offline Queue</p>
+            <p class="text-[11px] text-emerald-100/80 mt-0.5 truncate" id="headerSubInfo">SNI 3908 • Sinkronisasi Cloud</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -972,22 +972,21 @@
     </div>
   </div>
 
-  <!-- SHEET 1: PENGATURAN POSTGRESQL (SUPABASE), ANTREAN OFFLINE & SKRIP SQL -->
+  <!-- SHEET 1: PENGATURAN SINKRONISASI CLOUD (SUPABASE) & SKRIP SQL -->
   <div id="sheetSyncSettings" class="bottom-sheet">
     <div class="flex justify-center pt-2.5 pb-1"><div class="w-10 h-1 rounded-full bg-gray-300"></div></div>
     <div class="px-5 py-2 border-b border-gray-100 flex items-center justify-between">
       <div>
-        <h3 class="text-sm font-bold text-gray-900">PostgreSQL &amp; Antrean Offline</h3>
+        <h3 class="text-sm font-bold text-gray-900">Sinkronisasi Cloud (Supabase)</h3>
         <p class="text-[11px] text-gray-500" id="syncSheetSubtitle">Mode Lokal</p>
       </div>
       <button type="button" class="close-sheet text-xs font-semibold text-gray-500 px-2 py-1">Tutup</button>
     </div>
 
-    <!-- 3 Sub-tabs -->
+    <!-- 2 Sub-tabs -->
     <div class="px-5 pt-3">
-      <div class="bg-canvas p-1 rounded-xl grid grid-cols-3 gap-1">
+      <div class="bg-canvas p-1 rounded-xl grid grid-cols-2 gap-1">
         <button type="button" data-sync-sub="koneksi" class="sync-sub-btn py-1.5 rounded-lg text-[11px] font-semibold">Koneksi</button>
-        <button type="button" data-sync-sub="antrean" class="sync-sub-btn py-1.5 rounded-lg text-[11px] font-semibold">Antrean (<span id="queueTabCount">0</span>)</button>
         <button type="button" data-sync-sub="sql" class="sync-sub-btn py-1.5 rounded-lg text-[11px] font-semibold">Skrip SQL</button>
       </div>
     </div>
@@ -995,6 +994,12 @@
     <div class="p-5 overflow-y-auto space-y-3.5">
       <!-- Sub-tab A: Koneksi -->
       <div id="sync-sub-koneksi" class="space-y-3">
+        <div id="syncErrorBanner" class="hidden bg-red-50 border border-red-200 rounded-xl p-3 text-[11px] text-red-800 space-y-1.5 leading-relaxed">
+          <p class="font-bold text-red-900" id="syncErrorTitle">Sinkronisasi gagal</p>
+          <p id="syncErrorHint"></p>
+          <p class="text-[10px] text-red-600/90 break-words font-mono" id="syncErrorRaw"></p>
+        </div>
+
         <div>
           <label for="cfgUrl" class="block text-[11px] font-semibold text-gray-700 mb-1">Supabase Project URL</label>
           <input id="cfgUrl" type="url" placeholder="https://xxxx.supabase.co" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-forest" />
@@ -1014,7 +1019,7 @@
           </div>
         </div>
         <button id="btnSaveConnect" type="button" class="w-full py-3 rounded-xl bg-forest text-white font-semibold text-xs active:scale-[0.99] transition">
-          Simpan &amp; Hubungkan ke PostgreSQL
+          Simpan &amp; Hubungkan ke Cloud
         </button>
 
         <!-- Kartu Undang Rekan Kandang (1-Tap Link) -->
@@ -1048,41 +1053,10 @@
         </div>
       </div>
 
-      <!-- Sub-tab B: Antrean Offline -->
-      <div id="sync-sub-antrean" class="hidden space-y-3">
-        <div class="bg-canvas rounded-xl p-3 flex items-center justify-between">
-          <div>
-            <p class="text-xs font-bold text-gray-800">Simulasi Offline</p>
-            <p class="text-[11px] text-gray-500">Uji antrean lokal tanpa matikan WiFi</p>
-          </div>
-          <label class="relative inline-flex items-center cursor-pointer">
-            <input id="toggleSimOffline" type="checkbox" class="sr-only peer" />
-            <div class="w-10 h-5 bg-gray-300 rounded-full peer peer-checked:bg-amber-500 after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-5"></div>
-          </label>
-        </div>
-
-        <div id="queueErrorBanner" class="hidden bg-red-50 border border-red-200 rounded-xl p-3 text-[11px] text-red-800 space-y-1.5 leading-relaxed">
-          <p class="font-bold text-red-900" id="queueErrorTitle">Sinkronisasi tertahan</p>
-          <p id="queueErrorHint"></p>
-          <p class="text-[10px] text-red-600/90 break-words font-mono" id="queueErrorRaw"></p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2">
-          <button id="btnFlushQueueNow" type="button" class="py-2.5 rounded-xl bg-forest text-white font-semibold text-xs active:scale-95 transition">
-            Kirim Antrean
-          </button>
-          <button id="btnClearQueue" type="button" class="py-2.5 rounded-xl bg-white border border-red-200 text-red-600 font-semibold text-xs active:scale-95 transition">
-            Kosongkan Antrean
-          </button>
-        </div>
-
-        <div id="queueListContainer" class="space-y-2 max-h-[34vh] overflow-y-auto"></div>
-      </div>
-
-      <!-- Sub-tab C: Skrip SQL -->
+      <!-- Sub-tab B: Skrip SQL -->
       <div id="sync-sub-sql" class="hidden space-y-2.5">
         <p class="text-[11px] text-gray-600 leading-relaxed">
-          Salin dan jalankan skrip ini di <strong>Supabase SQL Editor</strong> untuk membuat 5 tabel ledger anti-konflik, izin akses, dan mengaktifkan Realtime:
+          Salin dan jalankan skrip ini di <strong>Supabase SQL Editor</strong> untuk membuat 5 tabel database, izin akses, dan mengaktifkan Realtime:
         </p>
         <pre id="sqlScriptBox" class="sql-code bg-gray-900 text-emerald-200 p-3 rounded-xl overflow-x-auto max-h-[38vh] select-all"></pre>
         <button id="btnCopySql" type="button" class="w-full py-2.5 rounded-xl bg-forest text-white font-semibold text-xs active:scale-95 transition">
@@ -1192,7 +1166,7 @@
       </div>
       <div class="flex gap-2">
         <button type="button" class="close-sheet flex-1 py-2.5 rounded-xl bg-gray-100 text-gray-700 font-semibold text-xs">Batal</button>
-        <button id="btnConfirmMix" type="button" class="flex-1 py-2.5 rounded-xl bg-forest text-white font-semibold text-xs">Catat &amp; Antrekan</button>
+        <button id="btnConfirmMix" type="button" class="flex-1 py-2.5 rounded-xl bg-forest text-white font-semibold text-xs">Catat Aduk</button>
       </div>
     </div>
   </div>
@@ -1519,7 +1493,6 @@ self.addEventListener('fetch', (e) => {
       // =========================================================
       const STORAGE_KEYS = {
         STATE: 'bebek_pg_state_v2',
-        QUEUE: 'bebek_pg_queue_v2',
         CONFIG: 'bebek_pg_config_v2'
       };
 
@@ -1855,7 +1828,7 @@ END $$;`;
       }
 
       // =========================================================
-      // 3. STATE, DEFAULT SEED & OFFLINE QUEUE ENGINE
+      // 3. STATE, DEFAULT SEED & ONLINE CLOUD SYNC ENGINE
       // =========================================================
       function buildDefaultState() {
         const periodId = 'per-1';
@@ -1963,10 +1936,8 @@ END $$;`;
         return { ingredients, formula, stockLedger, periods, periodEvents };
       }
 
-      function sanitizeQueue(raw) {
-        if (!Array.isArray(raw)) return [];
-        return raw.filter((op) => op && typeof op === 'object' && op.table && op.row && typeof op.row === 'object');
-      }
+      // Clean up any legacy offline queue storage key
+      try { localStorage.removeItem('bebek_pg_queue_v2'); } catch (e) {}
 
       let config = Object.assign(
         {
@@ -1974,14 +1945,12 @@ END $$;`;
           anonKey: '',
           farmCode: 'KANDANG-01',
           userName: 'Peternak',
-          simulateOffline: false,
           inviteBaseUrl: ''
         },
         loadJSON(STORAGE_KEYS.CONFIG, {}) || {}
       );
 
       let state = sanitizeState(loadJSON(STORAGE_KEYS.STATE, null));
-      let offlineQueue = sanitizeQueue(loadJSON(STORAGE_KEYS.QUEUE, []));
 
       // UI local state
       let activeTab = 'racik';
@@ -1991,22 +1960,18 @@ END $$;`;
       let editingIngId = null;
       let activePeriodEventType = 'mortality';
       let pendingInvitePayload = null;
-      let clearQueueConfirmTimer = null;
-      let clearQueueArmed = false;
       let deleteIngConfirmTimer = null;
       let deleteIngArmed = false;
       let lastActionTs = 0;
 
-      // Cloud Sync state
+      // Cloud Sync state (Direct Online)
       let supaClient = null;
       let realtimeChannel = null;
-      let isSyncing = false;
-      let needReflush = false;
+      let activeSyncRequests = 0;
       let isPulling = false;
       let queuedPull = false;
       let realtimePullTimer = null;
       let lastSyncError = null;
-      let lastSyncErrorHint = '';
       let formulaSyncTimer = null;
 
       const APPEND_ONLY_TABLES = new Set(['stock_ledger', 'period_events']);
@@ -2026,12 +1991,6 @@ END $$;`;
         }
       }
 
-      function saveQueue() {
-        try {
-          localStorage.setItem(STORAGE_KEYS.QUEUE, JSON.stringify(offlineQueue));
-        } catch (e) {}
-      }
-
       function saveConfig() {
         try {
           localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(config));
@@ -2046,21 +2005,8 @@ END $$;`;
         );
       }
 
-      function isEffectivelyOnline() {
-        return navigator.onLine && !config.simulateOffline;
-      }
-
       function getCurrentFarmCode() {
         return (config.farmCode || 'KANDANG-01').trim().toUpperCase();
-      }
-
-      function getPendingIdSet(farmCodeFilter) {
-        const s = new Set();
-        offlineQueue.forEach((op) => {
-          if (farmCodeFilter && op.row && op.row.farm_code !== farmCodeFilter) return;
-          if (op.row && op.row.id) s.add(String(op.row.id));
-        });
-        return s;
       }
 
       function diagnoseSupabaseError(err) {
@@ -2069,7 +2015,7 @@ END $$;`;
         if (lower.includes('could not find the table') || lower.includes('does not exist') || lower.includes('relation') || lower.includes('42p01')) {
           return {
             title: 'Tabel PostgreSQL belum ditemukan di Supabase',
-            hint: 'Buka tab "Skrip SQL", salin seluruh skripnya, lalu jalankan di Supabase SQL Editor. Setelah sukses, ketuk "Kirim Antrean".',
+            hint: 'Buka tab "Skrip SQL", salin seluruh skripnya, lalu jalankan di Supabase SQL Editor. Setelah sukses, ketuk "Simpan & Hubungkan ke Cloud".',
             raw: msg
           };
         }
@@ -2095,153 +2041,86 @@ END $$;`;
           };
         }
         return {
-          title: 'Sinkronisasi gagal mengirim item antrean',
-          hint: 'Cek detail pesan di bawah atau kosongkan antrean lama jika struktur tabel baru saja diubah.',
+          title: 'Sinkronisasi ke cloud gagal',
+          hint: 'Periksa koneksi internet dan pastikan skrip SQL terbaru sudah dijalankan di Supabase.',
           raw: msg
         };
       }
 
-      function enqueueOperation(table, row, label, deferFlush, action) {
+      async function syncToCloud(opsInput, opts) {
+        const options = opts || {};
         if (!isCloudConfigured()) {
           updateSyncUi();
-          return;
+          return true;
         }
-        const farmCode = getCurrentFarmCode();
-        const payloadRow = { ...row, farm_code: farmCode };
-        const opAction = action === 'delete' ? 'delete' : 'upsert';
-
-        // Deduplicate non-append-only state updates in queue
-        if (!APPEND_ONLY_TABLES.has(table)) {
-          const matchKey = table === 'active_formulas' ? farmCode : `${farmCode}:${payloadRow.id}`;
-          const existingIdx = offlineQueue.findIndex((op) => op.table === table && op.dedupeKey === matchKey);
-          const item = {
-            qid: genUUID(),
-            table,
-            action: opAction,
-            dedupeKey: matchKey,
-            row: payloadRow,
-            label: label || table,
-            createdAt: new Date().toISOString()
-          };
-          if (existingIdx >= 0) {
-            offlineQueue[existingIdx] = item;
-          } else {
-            offlineQueue.push(item);
-          }
-        } else {
-          offlineQueue.push({
-            qid: genUUID(),
-            table,
-            action: opAction,
-            dedupeKey: null,
-            row: payloadRow,
-            label: label || table,
-            createdAt: new Date().toISOString()
-          });
-        }
-
-        saveQueue();
-        updateSyncUi();
-        if (!deferFlush && isEffectivelyOnline()) {
-          if (isSyncing) {
-            needReflush = true;
-          } else {
-            flushQueue(false);
-          }
-        }
-      }
-
-      async function flushQueue(manualTrigger) {
-        if (isSyncing) {
-          needReflush = true;
-          return;
-        }
-        if (!isCloudConfigured()) {
-          if (manualTrigger) showToast('Isi koneksi Supabase dulu');
-          return;
+        if (!navigator.onLine) {
+          updateSyncUi();
+          showToast('Tidak ada koneksi internet — perubahan belum terkirim ke cloud');
+          return false;
         }
         if (!supaClient) {
           initSupabase(false);
         }
         if (!supaClient) {
-          if (manualTrigger) showToast('SDK Supabase belum termuat (cek sinyal)');
-          return;
-        }
-        if (!isEffectivelyOnline()) {
-          updateSyncUi();
-          if (manualTrigger) showToast('Sedang offline — data aman di antrean');
-          return;
-        }
-        if (offlineQueue.length === 0) {
-          lastSyncError = null;
-          lastSyncErrorHint = '';
-          updateSyncUi();
-          if (manualTrigger) showToast('Antrean sudah kosong & tersinkron');
-          return;
+          if (options.showErrors !== false) showToast('SDK Supabase belum termuat (cek koneksi internet)');
+          return false;
         }
 
-        isSyncing = true;
-        needReflush = false;
+        const list = Array.isArray(opsInput) ? opsInput : [opsInput];
+        if (list.length === 0) return true;
+
+        const farmCode = getCurrentFarmCode();
+        activeSyncRequests++;
         lastSyncError = null;
-        lastSyncErrorHint = '';
         updateSyncUi();
 
-        let sentCount = 0;
         try {
-          while (offlineQueue.length > 0 && isEffectivelyOnline()) {
-            const op = offlineQueue[0];
+          for (const op of list) {
+            if (!op || !op.table) continue;
             let res;
             if (op.action === 'delete') {
               res = await supaClient
                 .from(op.table)
                 .delete()
-                .eq('farm_code', op.row.farm_code)
+                .eq('farm_code', farmCode)
                 .eq('id', op.row.id);
-            } else if (APPEND_ONLY_TABLES.has(op.table)) {
-              res = await supaClient
-                .from(op.table)
-                .upsert(op.row, { onConflict: 'id', ignoreDuplicates: true });
-            } else if (op.table === 'active_formulas') {
-              res = await supaClient
-                .from(op.table)
-                .upsert(op.row, { onConflict: 'farm_code' });
             } else {
-              res = await supaClient
-                .from(op.table)
-                .upsert(op.row, { onConflict: 'farm_code,id' });
-            }
+              const rows = Array.isArray(op.rows)
+                ? op.rows.map((r) => ({ ...r, farm_code: farmCode }))
+                : [{ ...op.row, farm_code: farmCode }];
+              if (rows.length === 0) continue;
 
+              if (APPEND_ONLY_TABLES.has(op.table)) {
+                res = await supaClient
+                  .from(op.table)
+                  .upsert(rows, { onConflict: 'id', ignoreDuplicates: true });
+              } else if (op.table === 'active_formulas') {
+                res = await supaClient
+                  .from(op.table)
+                  .upsert(rows[0], { onConflict: 'farm_code' });
+              } else {
+                res = await supaClient
+                  .from(op.table)
+                  .upsert(rows, { onConflict: 'farm_code,id' });
+              }
+            }
             if (res && res.error) {
               throw res.error;
             }
-            if (offlineQueue[0] && offlineQueue[0].qid === op.qid) {
-              offlineQueue.shift();
-            } else {
-              const idx = offlineQueue.findIndex((x) => x.qid === op.qid);
-              if (idx >= 0) offlineQueue.splice(idx, 1);
-            }
-            sentCount++;
-            saveQueue();
           }
-          if (sentCount > 0) {
-            showToast(`${sentCount} data tersinkron ke PostgreSQL`);
+          if (options.successToast) {
+            showToast(options.successToast);
           }
+          return true;
         } catch (err) {
-          const diag = diagnoseSupabaseError(err);
-          lastSyncError = diag;
-          lastSyncErrorHint = diag.hint;
-          if (manualTrigger) {
-            showToast(diag.title);
+          lastSyncError = diagnoseSupabaseError(err);
+          if (options.showErrors !== false) {
+            showToast(lastSyncError.title);
           }
+          return false;
         } finally {
-          isSyncing = false;
+          activeSyncRequests = Math.max(0, activeSyncRequests - 1);
           updateSyncUi();
-          renderStockTab();
-          renderHppTab();
-          if (needReflush && offlineQueue.length > 0 && isEffectivelyOnline() && !lastSyncError) {
-            needReflush = false;
-            flushQueue(false);
-          }
         }
       }
 
@@ -2256,11 +2135,11 @@ END $$;`;
       }
 
       function scheduleRealtimePull() {
-        if (!isEffectivelyOnline()) return;
+        if (!navigator.onLine) return;
         clearTimeout(realtimePullTimer);
         realtimePullTimer = setTimeout(() => {
-          if (!isEffectivelyOnline()) return;
-          if (isSyncing) {
+          if (!navigator.onLine) return;
+          if (activeSyncRequests > 0) {
             scheduleRealtimePull();
             return;
           }
@@ -2285,8 +2164,8 @@ END $$;`;
           supaClient = window.supabase.createClient(cleanUrl, config.anonKey.trim());
           setupRealtimeSubscription();
           updateSyncUi();
-          if (pullAfterConnect && isEffectivelyOnline()) {
-            flushQueue(false).then(() => pullFromCloud(false));
+          if (pullAfterConnect && navigator.onLine) {
+            pullFromCloud(false);
           }
           return true;
         } catch (e) {
@@ -2323,8 +2202,8 @@ END $$;`;
           if (manualTrigger) showToast('Hubungkan Supabase dulu');
           return;
         }
-        if (!isEffectivelyOnline()) {
-          if (manualTrigger) showToast('Sedang offline — tidak bisa menarik data');
+        if (!navigator.onLine) {
+          if (manualTrigger) showToast('Tidak ada koneksi internet');
           return;
         }
         if (isPulling) {
@@ -2347,10 +2226,7 @@ END $$;`;
           if (firstErr && firstErr.error) throw firstErr.error;
 
           lastSyncError = null;
-          lastSyncErrorHint = '';
 
-          const farmPendingOps = offlineQueue.filter((op) => op.row && op.row.farm_code === farmCode);
-          const pendingIds = getPendingIdSet(farmCode);
           const hasCloudData = Boolean(
             (resIng.data && resIng.data.length > 0) ||
             resForm.data ||
@@ -2359,68 +2235,23 @@ END $$;`;
             (resEv.data && resEv.data.length > 0)
           );
 
-          // Merge ingredients (authoritative cloud list + replay pending local upsert/delete ops)
-          const pendingIngOps = farmPendingOps.filter((op) => op.table === 'ingredients');
+          // Ingredients from cloud (authoritative when cloud has rows)
           if (resIng.data && resIng.data.length > 0) {
-            const map = new Map();
-            resIng.data.forEach((r) => {
-              map.set(r.id, {
-                id: r.id,
-                name: r.name,
-                cat: r.cat || 'Bahan Lokal',
-                pk: Math.max(0, numOr(r.pk, 0)),
-                em: Math.max(0, numOr(r.em, 0)),
-                sk: Math.max(0, numOr(r.sk, 0)),
-                moisture: Math.min(95, Math.max(0, numOr(r.moisture, 12))),
-                price: Math.max(0, numOr(r.price, 0)),
-                minStock: Math.max(0, numOr(r.min_stock, 0))
-              });
-            });
-            pendingIngOps.forEach((op) => {
-              const r = op.row;
-              if (op.action === 'delete') {
-                map.delete(r.id);
-              } else {
-                map.set(r.id, {
-                  id: r.id,
-                  name: r.name,
-                  cat: r.cat || 'Bahan Lokal',
-                  pk: Math.max(0, numOr(r.pk, 0)),
-                  em: Math.max(0, numOr(r.em, 0)),
-                  sk: Math.max(0, numOr(r.sk, 0)),
-                  moisture: Math.min(95, Math.max(0, numOr(r.moisture, 12))),
-                  price: Math.max(0, numOr(r.price, 0)),
-                  minStock: Math.max(0, numOr(r.min_stock, 0))
-                });
-              }
-            });
-            state.ingredients = Array.from(map.values());
-          } else if (pendingIngOps.length > 0) {
-            const map = new Map(state.ingredients.map((i) => [i.id, i]));
-            pendingIngOps.forEach((op) => {
-              const r = op.row;
-              if (op.action === 'delete') {
-                map.delete(r.id);
-              } else {
-                map.set(r.id, {
-                  id: r.id,
-                  name: r.name,
-                  cat: r.cat || 'Bahan Lokal',
-                  pk: Math.max(0, numOr(r.pk, 0)),
-                  em: Math.max(0, numOr(r.em, 0)),
-                  sk: Math.max(0, numOr(r.sk, 0)),
-                  moisture: Math.min(95, Math.max(0, numOr(r.moisture, 12))),
-                  price: Math.max(0, numOr(r.price, 0)),
-                  minStock: Math.max(0, numOr(r.min_stock, 0))
-                });
-              }
-            });
-            state.ingredients = Array.from(map.values());
+            state.ingredients = resIng.data.map((r) => ({
+              id: r.id,
+              name: r.name,
+              cat: r.cat || 'Bahan Lokal',
+              pk: Math.max(0, numOr(r.pk, 0)),
+              em: Math.max(0, numOr(r.em, 0)),
+              sk: Math.max(0, numOr(r.sk, 0)),
+              moisture: Math.min(95, Math.max(0, numOr(r.moisture, 12))),
+              price: Math.max(0, numOr(r.price, 0)),
+              minStock: Math.max(0, numOr(r.min_stock, 0))
+            }));
           }
 
-          // Merge active formula (keep pending local formula if queued)
-          const hasPendingFormula = farmPendingOps.some((op) => op.table === 'active_formulas');
-          if (resForm.data && !hasPendingFormula) {
+          // Active formula from cloud
+          if (resForm.data) {
             const f = resForm.data;
             state.formula = {
               phase: STANDARDS[f.phase] ? f.phase : 'grower',
@@ -2431,91 +2262,50 @@ END $$;`;
             };
           }
 
-          // Merge append-only stock_ledger by UUID (preserving local pending rows)
-          if (resStock.data) {
-            const map = new Map();
-            resStock.data.forEach((r) => {
-              map.set(r.id, {
-                id: r.id,
-                ingId: r.ing_id,
-                ingName: r.ing_name,
-                type: r.type,
-                deltaKg: numOr(r.delta_kg, 0),
-                unitPrice: Math.max(0, numOr(r.unit_price, 0)),
-                note: r.note || '',
-                createdBy: r.created_by || '',
-                createdAt: r.created_at
-              });
-            });
-            state.stockLedger.forEach((localRow) => {
-              if (pendingIds.has(localRow.id) && !map.has(localRow.id)) {
-                map.set(localRow.id, localRow);
-              }
-            });
-            if (hasCloudData || resStock.data.length > 0 || pendingIds.size > 0) {
-              state.stockLedger = Array.from(map.values()).sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
-            }
+          // Stock ledger from cloud
+          if (resStock.data && (hasCloudData || resStock.data.length > 0)) {
+            state.stockLedger = resStock.data.map((r) => ({
+              id: r.id,
+              ingId: r.ing_id,
+              ingName: r.ing_name,
+              type: r.type,
+              deltaKg: numOr(r.delta_kg, 0),
+              unitPrice: Math.max(0, numOr(r.unit_price, 0)),
+              note: r.note || '',
+              createdBy: r.created_by || '',
+              createdAt: r.created_at
+            })).sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
           }
 
-          // Merge periods (preserve zero values & overlay pending local periods)
+          // Periods from cloud (preserving explicit zero values)
           if (resPer.data && resPer.data.length > 0) {
-            const pMap = new Map();
-            resPer.data.forEach((r) => {
-              pMap.set(r.id, {
-                id: r.id,
-                name: r.name,
-                startDate: safeDateISO(r.start_date, todayISO()),
-                initialDod: Math.max(1, Math.round(numOr(r.initial_dod, 100))),
-                dodPrice: Math.max(0, numOr(r.dod_price, 11000)),
-                targetLiveKg: Math.max(0.1, numOr(r.target_live_kg, 1.45)),
-                slaughterCost: Math.max(0, numOr(r.slaughter_cost, 3500)),
-                sellPriceLive: Math.max(0, numOr(r.sell_price_live, 44000)),
-                sellPriceCarcass: Math.max(0, numOr(r.sell_price_carcass, 53000)),
-                status: r.status || 'active'
-              });
-            });
-            farmPendingOps.filter((op) => op.table === 'farm_periods').forEach((op) => {
-              const r = op.row;
-              pMap.set(r.id, {
-                id: r.id,
-                name: r.name,
-                startDate: safeDateISO(r.start_date, todayISO()),
-                initialDod: Math.max(1, Math.round(numOr(r.initial_dod, 100))),
-                dodPrice: Math.max(0, numOr(r.dod_price, 11000)),
-                targetLiveKg: Math.max(0.1, numOr(r.target_live_kg, 1.45)),
-                slaughterCost: Math.max(0, numOr(r.slaughter_cost, 3500)),
-                sellPriceLive: Math.max(0, numOr(r.sell_price_live, 44000)),
-                sellPriceCarcass: Math.max(0, numOr(r.sell_price_carcass, 53000)),
-                status: r.status || 'active'
-              });
-            });
-            state.periods = Array.from(pMap.values());
+            state.periods = resPer.data.map((r) => ({
+              id: r.id,
+              name: r.name,
+              startDate: safeDateISO(r.start_date, todayISO()),
+              initialDod: Math.max(1, Math.round(numOr(r.initial_dod, 100))),
+              dodPrice: Math.max(0, numOr(r.dod_price, 11000)),
+              targetLiveKg: Math.max(0.1, numOr(r.target_live_kg, 1.45)),
+              slaughterCost: Math.max(0, numOr(r.slaughter_cost, 3500)),
+              sellPriceLive: Math.max(0, numOr(r.sell_price_live, 44000)),
+              sellPriceCarcass: Math.max(0, numOr(r.sell_price_carcass, 53000)),
+              status: r.status || 'active'
+            }));
           }
 
-          // Merge append-only period_events by UUID
-          if (resEv.data) {
-            const map = new Map();
-            resEv.data.forEach((r) => {
-              map.set(r.id, {
-                id: r.id,
-                periodId: r.period_id,
-                type: r.type,
-                qty: numOr(r.qty, 0),
-                dryKg: numOr(r.dry_kg, 0),
-                amount: numOr(r.amount, 0),
-                note: r.note || '',
-                createdBy: r.created_by || '',
-                createdAt: r.created_at
-              });
-            });
-            state.periodEvents.forEach((localRow) => {
-              if (pendingIds.has(localRow.id) && !map.has(localRow.id)) {
-                map.set(localRow.id, localRow);
-              }
-            });
-            if (hasCloudData || resEv.data.length > 0 || pendingIds.size > 0) {
-              state.periodEvents = Array.from(map.values()).sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
-            }
+          // Period events from cloud
+          if (resEv.data && (hasCloudData || resEv.data.length > 0)) {
+            state.periodEvents = resEv.data.map((r) => ({
+              id: r.id,
+              periodId: r.period_id,
+              type: r.type,
+              qty: numOr(r.qty, 0),
+              dryKg: numOr(r.dry_kg, 0),
+              amount: numOr(r.amount, 0),
+              note: r.note || '',
+              createdBy: r.created_by || '',
+              createdAt: r.created_at
+            })).sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0));
           }
 
           saveLocalState();
@@ -2523,19 +2313,18 @@ END $$;`;
           if (manualTrigger) showToast('Data terbaru berhasil ditarik');
         } catch (err) {
           lastSyncError = diagnoseSupabaseError(err);
-          lastSyncErrorHint = lastSyncError.hint;
           updateSyncUi();
           if (manualTrigger) showToast(lastSyncError.title);
         } finally {
           isPulling = false;
           if (queuedPull) {
             queuedPull = false;
-            if (isEffectivelyOnline()) pullFromCloud(false);
+            if (navigator.onLine) pullFromCloud(false);
           }
         }
       }
 
-      function enqueueFullLocalSeed() {
+      async function uploadFullLocalData() {
         if (!isCloudConfigured()) {
           showToast('Hubungkan Supabase dulu');
           return;
@@ -2543,93 +2332,101 @@ END $$;`;
         const user = config.userName || 'Peternak';
         const now = new Date().toISOString();
 
-        state.ingredients.forEach((ing) => {
-          enqueueOperation('ingredients', {
-            id: ing.id,
-            name: ing.name,
-            cat: ing.cat,
-            pk: ing.pk,
-            em: ing.em,
-            sk: ing.sk,
-            moisture: ing.moisture,
-            price: ing.price,
-            min_stock: ing.minStock,
-            updated_by: user,
-            updated_at: now
-          }, `Bahan: ${ing.name}`, true);
-        });
+        const ops = [
+          {
+            table: 'ingredients',
+            rows: state.ingredients.map((ing) => ({
+              id: ing.id,
+              name: ing.name,
+              cat: ing.cat,
+              pk: ing.pk,
+              em: ing.em,
+              sk: ing.sk,
+              moisture: ing.moisture,
+              price: ing.price,
+              min_stock: ing.minStock,
+              updated_by: user,
+              updated_at: now
+            }))
+          },
+          {
+            table: 'active_formulas',
+            row: {
+              phase: state.formula.phase,
+              batch_dry: state.formula.batchDry,
+              premix_pct: state.formula.premixPct,
+              premix_price: state.formula.premixPrice,
+              items: state.formula.items,
+              updated_by: user,
+              updated_at: now
+            }
+          },
+          {
+            table: 'stock_ledger',
+            rows: state.stockLedger.map((row) => ({
+              id: row.id,
+              ing_id: row.ingId,
+              ing_name: row.ingName,
+              type: row.type,
+              delta_kg: row.deltaKg,
+              unit_price: row.unitPrice,
+              note: row.note,
+              created_by: row.createdBy || user,
+              created_at: row.createdAt || now
+            }))
+          },
+          {
+            table: 'farm_periods',
+            rows: state.periods.map((p) => ({
+              id: p.id,
+              name: p.name,
+              start_date: safeDateISO(p.startDate, todayISO()),
+              initial_dod: Math.max(1, Math.round(numOr(p.initialDod, 100))),
+              dod_price: Math.max(0, numOr(p.dodPrice, 0)),
+              target_live_kg: Math.max(0.1, numOr(p.targetLiveKg, 1.45)),
+              slaughter_cost: Math.max(0, numOr(p.slaughterCost, 0)),
+              sell_price_live: Math.max(0, numOr(p.sellPriceLive, 0)),
+              sell_price_carcass: Math.max(0, numOr(p.sellPriceCarcass, 0)),
+              status: p.status,
+              updated_by: user,
+              updated_at: now
+            }))
+          },
+          {
+            table: 'period_events',
+            rows: state.periodEvents.map((ev) => ({
+              id: ev.id,
+              period_id: ev.periodId,
+              type: ev.type,
+              qty: ev.qty,
+              dry_kg: ev.dryKg || 0,
+              amount: ev.amount,
+              note: ev.note,
+              created_by: ev.createdBy || user,
+              created_at: ev.createdAt || now
+            }))
+          }
+        ];
 
-        enqueueOperation('active_formulas', {
-          phase: state.formula.phase,
-          batch_dry: state.formula.batchDry,
-          premix_pct: state.formula.premixPct,
-          premix_price: state.formula.premixPrice,
-          items: state.formula.items,
-          updated_by: user,
-          updated_at: now
-        }, 'Racikan Aktif', true);
-
-        state.stockLedger.forEach((row) => {
-          enqueueOperation('stock_ledger', {
-            id: row.id,
-            ing_id: row.ingId,
-            ing_name: row.ingName,
-            type: row.type,
-            delta_kg: row.deltaKg,
-            unit_price: row.unitPrice,
-            note: row.note,
-            created_by: row.createdBy || user,
-            created_at: row.createdAt || now
-          }, `Stok: ${row.ingName}`, true);
-        });
-
-        state.periods.forEach((p) => {
-          enqueueOperation('farm_periods', {
-            id: p.id,
-            name: p.name,
-            start_date: safeDateISO(p.startDate, todayISO()),
-            initial_dod: Math.max(1, Math.round(numOr(p.initialDod, 100))),
-            dod_price: Math.max(0, numOr(p.dodPrice, 0)),
-            target_live_kg: Math.max(0.1, numOr(p.targetLiveKg, 1.45)),
-            slaughter_cost: Math.max(0, numOr(p.slaughterCost, 0)),
-            sell_price_live: Math.max(0, numOr(p.sellPriceLive, 0)),
-            sell_price_carcass: Math.max(0, numOr(p.sellPriceCarcass, 0)),
-            status: p.status,
-            updated_by: user,
-            updated_at: now
-          }, `Periode: ${p.name}`, true);
-        });
-
-        state.periodEvents.forEach((ev) => {
-          enqueueOperation('period_events', {
-            id: ev.id,
-            period_id: ev.periodId,
-            type: ev.type,
-            qty: ev.qty,
-            dry_kg: ev.dryKg || 0,
-            amount: ev.amount,
-            note: ev.note,
-            created_by: ev.createdBy || user,
-            created_at: ev.createdAt || now
-          }, `HPP: ${ev.note || ev.type}`, true);
-        });
-
-        showToast('Seluruh data lokal dimasukkan ke antrean unggah');
-        flushQueue(true);
+        showToast('Mengunggah data lokal ke cloud...');
+        await syncToCloud(ops, { successToast: 'Seluruh data lokal berhasil diunggah ke cloud' });
       }
 
       function scheduleFormulaCloudSync() {
         clearTimeout(formulaSyncTimer);
         formulaSyncTimer = setTimeout(() => {
-          enqueueOperation('active_formulas', {
-            phase: state.formula.phase,
-            batch_dry: state.formula.batchDry,
-            premix_pct: state.formula.premixPct,
-            premix_price: state.formula.premixPrice,
-            items: state.formula.items,
-            updated_by: config.userName || 'Peternak',
-            updated_at: new Date().toISOString()
-          }, `Racikan (${state.formula.phase})`);
+          syncToCloud({
+            table: 'active_formulas',
+            row: {
+              phase: state.formula.phase,
+              batch_dry: state.formula.batchDry,
+              premix_pct: state.formula.premixPct,
+              premix_price: state.formula.premixPrice,
+              items: state.formula.items,
+              updated_by: config.userName || 'Peternak',
+              updated_at: new Date().toISOString()
+            }
+          });
         }, 550);
       }
 
@@ -2939,38 +2736,30 @@ END $$;`;
         const lbl = document.getElementById('syncLabel');
         const sub = document.getElementById('syncSheetSubtitle');
         const hdrSub = document.getElementById('headerSubInfo');
-        const qCount = document.getElementById('queueTabCount');
 
         const configured = isCloudConfigured();
-        const online = isEffectivelyOnline();
-        const pending = offlineQueue.length;
-
-        if (qCount) qCount.textContent = String(pending);
+        const online = navigator.onLine;
+        const syncing = activeSyncRequests > 0;
 
         if (!configured) {
           dot.className = 'w-2 h-2 rounded-full bg-emerald-300';
           lbl.textContent = 'Mode Lokal';
-          sub.textContent = 'Data tersimpan di HP (belum terhubung Supabase)';
+          sub.textContent = 'Data tersimpan di HP (belum terhubung cloud)';
           hdrSub.textContent = 'SNI 3908 • Mode Lokal';
-        } else if (isSyncing) {
+        } else if (syncing) {
           dot.className = 'w-2 h-2 rounded-full bg-sky-300 animate-pulse';
           lbl.textContent = 'Menyinkron...';
-          sub.textContent = `Mengirim antrean ke ${config.farmCode}...`;
+          sub.textContent = `Menyimpan data ke ${config.farmCode}...`;
           hdrSub.textContent = `${config.farmCode} • ${config.userName}`;
         } else if (!online) {
           dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-          lbl.textContent = pending > 0 ? `Offline • ${pending}` : 'Offline';
-          sub.textContent = config.simulateOffline ? 'Simulasi Offline Aktif' : 'Tanpa sinyal — input tersimpan di antrean lokal';
-          hdrSub.textContent = `${config.farmCode} • Mode Offline`;
-        } else if (pending > 0) {
-          dot.className = lastSyncError ? 'w-2 h-2 rounded-full bg-red-400' : 'w-2 h-2 rounded-full bg-amber-400';
-          lbl.textContent = `Antre • ${pending}`;
-          sub.textContent = lastSyncError ? 'Sinkronisasi tertahan — cek tab Antrean' : `${pending} item menunggu kirim`;
-          hdrSub.textContent = `${config.farmCode} • ${pending} antre`;
+          lbl.textContent = 'Offline';
+          sub.textContent = 'Tidak ada koneksi internet';
+          hdrSub.textContent = `${config.farmCode} • Tidak ada sinyal`;
         } else if (lastSyncError) {
           dot.className = 'w-2 h-2 rounded-full bg-red-400';
           lbl.textContent = 'Gagal Sync';
-          sub.textContent = lastSyncError.title || 'Koneksi bermasalah — cek tab Antrean';
+          sub.textContent = lastSyncError.title || 'Koneksi bermasalah — cek detail di bawah';
           hdrSub.textContent = `${config.farmCode} • Perlu cek koneksi`;
         } else {
           dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
@@ -2979,32 +2768,16 @@ END $$;`;
           hdrSub.textContent = `${config.farmCode} • ${config.userName}`;
         }
 
-        // Error diagnostics banner in Antrean tab
-        const errBanner = document.getElementById('queueErrorBanner');
-        if (lastSyncError && configured) {
-          errBanner.classList.remove('hidden');
-          document.getElementById('queueErrorTitle').textContent = lastSyncError.title;
-          document.getElementById('queueErrorHint').textContent = lastSyncError.hint;
-          document.getElementById('queueErrorRaw').textContent = lastSyncError.raw;
-        } else {
-          errBanner.classList.add('hidden');
-        }
-
-        // Queue list
-        const qBox = document.getElementById('queueListContainer');
-        if (qBox) {
-          if (offlineQueue.length === 0) {
-            qBox.innerHTML = '<p class="text-[11px] text-gray-400 text-center py-4">Tidak ada antrean tertunda. Semua data tersinkron.</p>';
+        // Error diagnostics banner in Koneksi tab
+        const errBanner = document.getElementById('syncErrorBanner');
+        if (errBanner) {
+          if (lastSyncError && configured) {
+            errBanner.classList.remove('hidden');
+            document.getElementById('syncErrorTitle').textContent = lastSyncError.title;
+            document.getElementById('syncErrorHint').textContent = lastSyncError.hint;
+            document.getElementById('syncErrorRaw').textContent = lastSyncError.raw;
           } else {
-            qBox.innerHTML = offlineQueue.map((op) => `
-              <div class="bg-canvas rounded-xl px-3 py-2 flex items-center justify-between gap-2 text-[11px]">
-                <div class="min-w-0">
-                  <p class="font-semibold text-gray-800 truncate">${escHtml(op.label)}</p>
-                  <p class="text-[10px] text-gray-400 truncate">${escHtml(op.table)} • ${fmtShortDate(op.createdAt)}</p>
-                </div>
-                <span class="text-[9.5px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full shrink-0">Pending</span>
-              </div>
-            `).join('');
+            errBanner.classList.add('hidden');
           }
         }
       }
@@ -3209,7 +2982,6 @@ END $$;`;
 
       function renderStockTab() {
         const s = computeStockSummary();
-        const pendingIds = getPendingIdSet(getCurrentFarmCode());
 
         document.getElementById('stokTotalValue').textContent = fmtRp(s.totalAssetValue);
         document.getElementById('stokLowCount').textContent = `${s.lowCount} bahan`;
@@ -3257,14 +3029,12 @@ END $$;`;
         } else {
           ledgerEl.innerHTML = ledger.slice(0, 20).map((tx) => {
             const isPlus = tx.deltaKg >= 0;
-            const isPend = pendingIds.has(tx.id);
             const typeLabel = tx.type === 'purchase' ? 'Beli' : tx.type === 'mix' ? 'Aduk' : 'Koreksi';
             return `
               <div class="py-2 flex items-center justify-between gap-2 text-xs">
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5">
                     <span class="font-bold text-gray-800 truncate">${escHtml(tx.ingName || tx.ingId)}</span>
-                    ${isPend ? '<span class="text-[9px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">Antre</span>' : ''}
                   </div>
                   <p class="text-[10px] text-gray-400 truncate">${typeLabel} • ${escHtml(tx.note || '-')} • ${escHtml(tx.createdBy || '')} ${fmtShortDate(tx.createdAt)}</p>
                 </div>
@@ -3280,7 +3050,6 @@ END $$;`;
       function renderHppTab() {
         const p = getActivePeriod();
         const m = computePeriodMetrics(p);
-        const pendingIds = getPendingIdSet(getCurrentFarmCode());
 
         document.getElementById('hppPeriodName').textContent = p.name;
         document.getElementById('hppPeriodAge').textContent = `Hari ${m.ageDays}`;
@@ -3331,7 +3100,6 @@ END $$;`;
           evEl.innerHTML = '<p class="text-xs text-gray-400 text-center py-3">Belum ada kejadian tercatat di periode ini.</p>';
         } else {
           evEl.innerHTML = evs.slice(0, 25).map((ev) => {
-            const isPend = pendingIds.has(ev.id);
             let rightTxt = '';
             let rightCls = 'text-gray-800';
             let tag = 'Event';
@@ -3358,7 +3126,6 @@ END $$;`;
                   <div class="flex items-center gap-1.5">
                     <span class="text-[9.5px] font-bold bg-canvas text-gray-600 px-1.5 py-0.5 rounded">${tag}</span>
                     <span class="font-semibold text-gray-800 truncate">${escHtml(ev.note || '-')}</span>
-                    ${isPend ? '<span class="text-[9px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">Antre</span>' : ''}
                   </div>
                   <p class="text-[10px] text-gray-400 mt-0.5">${escHtml(ev.createdBy || '')} • ${fmtShortDate(ev.createdAt)}</p>
                 </div>
@@ -3437,13 +3204,6 @@ END $$;`;
       // 6. BOTTOM SHEET CONTROLLER & NAVIGATION
       // =========================================================
       const backdrop = document.getElementById('sheetBackdrop');
-      function resetClearQueueArm() {
-        clearTimeout(clearQueueConfirmTimer);
-        clearQueueArmed = false;
-        const btn = document.getElementById('btnClearQueue');
-        if (btn) btn.textContent = 'Kosongkan Antrean';
-      }
-
       function resetDeleteIngArm() {
         clearTimeout(deleteIngConfirmTimer);
         deleteIngArmed = false;
@@ -3464,7 +3224,6 @@ END $$;`;
         backdrop.classList.remove('open');
         document.querySelectorAll('.bottom-sheet.open').forEach((s) => s.classList.remove('open'));
         document.body.style.overflow = '';
-        resetClearQueueArm();
         resetDeleteIngArm();
       }
 
@@ -3603,12 +3362,12 @@ END $$;`;
 
       // Header Sync Pill & Sync Sheet
       function switchSyncSub(sub) {
-        activeSyncSub = sub;
-        ['koneksi', 'antrean', 'sql'].forEach((k) => {
-          document.getElementById(`sync-sub-${k}`).classList.toggle('hidden', k !== sub);
+        activeSyncSub = sub === 'sql' ? 'sql' : 'koneksi';
+        ['koneksi', 'sql'].forEach((k) => {
+          document.getElementById(`sync-sub-${k}`).classList.toggle('hidden', k !== activeSyncSub);
         });
         document.querySelectorAll('.sync-sub-btn').forEach((btn) => {
-          const active = btn.dataset.syncSub === sub;
+          const active = btn.dataset.syncSub === activeSyncSub;
           btn.className = active
             ? 'sync-sub-btn py-1.5 rounded-lg text-[11px] font-bold bg-white text-forest shadow-sm'
             : 'sync-sub-btn py-1.5 rounded-lg text-[11px] font-semibold text-gray-500';
@@ -3624,7 +3383,6 @@ END $$;`;
         document.getElementById('cfgKey').value = config.anonKey || '';
         document.getElementById('cfgFarmCode').value = config.farmCode || 'KANDANG-01';
         document.getElementById('cfgUserName').value = config.userName || 'Peternak';
-        document.getElementById('toggleSimOffline').checked = Boolean(config.simulateOffline);
         document.getElementById('sqlScriptBox').textContent = SQL_SCRIPT;
 
         const isWeb = window.location.protocol === 'http:' || window.location.protocol === 'https:';
@@ -3634,23 +3392,17 @@ END $$;`;
           document.getElementById('cfgInviteBaseUrl').value = config.inviteBaseUrl || '';
         }
 
-        switchSyncSub(lastSyncError ? 'antrean' : 'koneksi');
+        switchSyncSub('koneksi');
         updateSyncUi();
         openSheet('sheetSyncSettings');
       });
 
       document.getElementById('btnSaveConnect').addEventListener('click', async () => {
-        const prevUrl = normalizeSupabaseUrl(config.url);
         const cleanUrl = normalizeSupabaseUrl(document.getElementById('cfgUrl').value);
         const key = (document.getElementById('cfgKey').value || '').trim();
         const farmCode = (document.getElementById('cfgFarmCode').value || 'KANDANG-01').trim().toUpperCase();
         const userName = (document.getElementById('cfgUserName').value || 'Peternak').trim();
         const inviteBase = (document.getElementById('cfgInviteBaseUrl').value || '').trim().split('#')[0];
-
-        if (prevUrl && cleanUrl && prevUrl !== cleanUrl && offlineQueue.length > 0) {
-          offlineQueue = [];
-          saveQueue();
-        }
 
         config.url = cleanUrl;
         config.anonKey = key;
@@ -3662,21 +3414,18 @@ END $$;`;
         if (!cleanUrl || !key) {
           disconnectSupabase();
           lastSyncError = null;
-          lastSyncErrorHint = '';
           updateSyncUi();
           showToast('Disimpan dalam Mode Lokal');
           return;
         }
 
         lastSyncError = null;
-        lastSyncErrorHint = '';
         const ok = initSupabase(false);
         if (!ok) {
           showToast('Gagal inisialisasi Supabase');
           return;
         }
-        showToast('Menghubungkan ke PostgreSQL...');
-        await flushQueue(false);
+        showToast('Menghubungkan ke Cloud...');
         await pullFromCloud(true);
       });
 
@@ -3695,22 +3444,14 @@ END $$;`;
 
       document.getElementById('btnAcceptInvite').addEventListener('click', async () => {
         if (!pendingInvitePayload) return;
-        const prevUrl = normalizeSupabaseUrl(config.url);
-        const newUrl = normalizeSupabaseUrl(pendingInvitePayload.u);
-        if (prevUrl && prevUrl !== newUrl && offlineQueue.length > 0) {
-          offlineQueue = [];
-          saveQueue();
-        }
         const nm = (document.getElementById('inviteUserName').value || '').trim() || 'Rekan Kandang';
-        config.url = newUrl;
+        config.url = normalizeSupabaseUrl(pendingInvitePayload.u);
         config.anonKey = String(pendingInvitePayload.k).trim();
         config.farmCode = String(pendingInvitePayload.f).trim().toUpperCase();
         config.userName = nm;
-        config.simulateOffline = false;
         saveConfig();
         pendingInvitePayload = null;
         lastSyncError = null;
-        lastSyncErrorHint = '';
         closeAllSheets();
 
         initSupabase(false);
@@ -3719,45 +3460,7 @@ END $$;`;
       });
 
       document.getElementById('btnPullCloud').addEventListener('click', () => pullFromCloud(true));
-      document.getElementById('btnPushSeedCloud').addEventListener('click', enqueueFullLocalSeed);
-
-      document.getElementById('toggleSimOffline').addEventListener('change', (e) => {
-        config.simulateOffline = e.target.checked;
-        saveConfig();
-        updateSyncUi();
-        if (!config.simulateOffline && offlineQueue.length > 0) {
-          flushQueue(false);
-        }
-      });
-
-      document.getElementById('btnFlushQueueNow').addEventListener('click', () => flushQueue(true));
-
-      document.getElementById('btnClearQueue').addEventListener('click', () => {
-        if (offlineQueue.length === 0) {
-          lastSyncError = null;
-          lastSyncErrorHint = '';
-          updateSyncUi();
-          showToast('Antrean sudah kosong');
-          return;
-        }
-        if (!clearQueueArmed) {
-          clearQueueArmed = true;
-          const btn = document.getElementById('btnClearQueue');
-          if (btn) btn.textContent = 'Ketuk Lagi (Yakin?)';
-          clearTimeout(clearQueueConfirmTimer);
-          clearQueueConfirmTimer = setTimeout(resetClearQueueArm, 4000);
-          return;
-        }
-        resetClearQueueArm();
-        offlineQueue = [];
-        lastSyncError = null;
-        lastSyncErrorHint = '';
-        saveQueue();
-        updateSyncUi();
-        renderStockTab();
-        renderHppTab();
-        showToast('Antrean dikosongkan');
-      });
+      document.getElementById('btnPushSeedCloud').addEventListener('click', uploadFullLocalData);
 
       document.getElementById('btnCopySql').addEventListener('click', () => {
         copyToClipboard(SQL_SCRIPT, 'Skrip SQL PostgreSQL disalin');
@@ -3914,19 +3617,22 @@ END $$;`;
         delete item.override;
 
         saveLocalState();
-        enqueueOperation('ingredients', {
-          id: ing.id,
-          name: ing.name,
-          cat: ing.cat,
-          pk: ing.pk,
-          em: ing.em,
-          sk: ing.sk,
-          moisture: ing.moisture,
-          price: ing.price,
-          min_stock: ing.minStock,
-          updated_by: config.userName || 'Peternak',
-          updated_at: new Date().toISOString()
-        }, `Update Gizi: ${ing.name}`);
+        syncToCloud({
+          table: 'ingredients',
+          row: {
+            id: ing.id,
+            name: ing.name,
+            cat: ing.cat,
+            pk: ing.pk,
+            em: ing.em,
+            sk: ing.sk,
+            moisture: ing.moisture,
+            price: ing.price,
+            min_stock: ing.minStock,
+            updated_by: config.userName || 'Peternak',
+            updated_at: new Date().toISOString()
+          }
+        });
         scheduleFormulaCloudSync();
         renderAll();
         closeAllSheets();
@@ -4088,7 +3794,8 @@ END $$;`;
         const dryKgActual = Number(m.effectiveDryKg.toFixed(2));
         const note = `Aduk ${m.std.label} (${fmtNum(dryKgActual, 1)} kg gizi / ${fmtNum(m.totalPhysical, 2)} kg fisik)`;
 
-        // 1. Append stock deductions (batch-enqueued)
+        // 1. Append stock deductions
+        const stockRowsToSync = [];
         m.rows.forEach((r) => {
           if (r.physKg <= 0) return;
           const tx = {
@@ -4103,7 +3810,7 @@ END $$;`;
             createdAt: now
           };
           state.stockLedger.push(tx);
-          enqueueOperation('stock_ledger', {
+          stockRowsToSync.push({
             id: tx.id,
             ing_id: tx.ingId,
             ing_name: tx.ingName,
@@ -4113,7 +3820,7 @@ END $$;`;
             note: tx.note,
             created_by: tx.createdBy,
             created_at: tx.createdAt
-          }, `Aduk: -${fmtNum(r.physKg, 2)} kg ${r.name}`, true);
+          });
         });
 
         // 2. Append period feed_mix event
@@ -4129,26 +3836,30 @@ END $$;`;
           createdAt: now
         };
         state.periodEvents.push(ev);
-        enqueueOperation('period_events', {
-          id: ev.id,
-          period_id: ev.periodId,
-          type: ev.type,
-          qty: ev.qty,
-          dry_kg: ev.dryKg,
-          amount: ev.amount,
-          note: ev.note,
-          created_by: ev.createdBy,
-          created_at: ev.createdAt
-        }, `HPP Pakan: ${fmtRp(ev.amount)}`, true);
 
         saveLocalState();
         renderStockTab();
         renderHppTab();
         closeAllSheets();
         showToast('Aduk batch dicatat — stok & HPP diperbarui');
-        if (isCloudConfigured() && isEffectivelyOnline()) {
-          flushQueue(false);
-        }
+
+        syncToCloud([
+          { table: 'stock_ledger', rows: stockRowsToSync },
+          {
+            table: 'period_events',
+            row: {
+              id: ev.id,
+              period_id: ev.periodId,
+              type: ev.type,
+              qty: ev.qty,
+              dry_kg: ev.dryKg,
+              amount: ev.amount,
+              note: ev.note,
+              created_by: ev.createdBy,
+              created_at: ev.createdAt
+            }
+          }
+        ]);
       });
 
       // Copy Recipe WA
@@ -4236,6 +3947,7 @@ END $$;`;
         };
         state.stockLedger.push(tx);
 
+        const cloudOps = [];
         // Update default price if changed
         let formulaPriceChanged = false;
         if (ing && price > 0) {
@@ -4246,43 +3958,46 @@ END $$;`;
               formulaPriceChanged = true;
             }
           });
-          enqueueOperation('ingredients', {
-            id: ing.id,
-            name: ing.name,
-            cat: ing.cat,
-            pk: ing.pk,
-            em: ing.em,
-            sk: ing.sk,
-            moisture: ing.moisture,
-            price: ing.price,
-            min_stock: ing.minStock,
-            updated_by: user,
-            updated_at: now
-          }, `Harga: ${ing.name}`, true);
+          cloudOps.push({
+            table: 'ingredients',
+            row: {
+              id: ing.id,
+              name: ing.name,
+              cat: ing.cat,
+              pk: ing.pk,
+              em: ing.em,
+              sk: ing.sk,
+              moisture: ing.moisture,
+              price: ing.price,
+              min_stock: ing.minStock,
+              updated_by: user,
+              updated_at: now
+            }
+          });
         }
 
-        enqueueOperation('stock_ledger', {
-          id: tx.id,
-          ing_id: tx.ingId,
-          ing_name: tx.ingName,
-          type: tx.type,
-          delta_kg: tx.deltaKg,
-          unit_price: tx.unitPrice,
-          note: tx.note,
-          created_by: tx.createdBy,
-          created_at: tx.createdAt
-        }, `Beli +${fmtNum(qty, 1)} kg ${tx.ingName}`, true);
-
-        if (formulaPriceChanged) {
-          scheduleFormulaCloudSync();
-        }
+        cloudOps.push({
+          table: 'stock_ledger',
+          row: {
+            id: tx.id,
+            ing_id: tx.ingId,
+            ing_name: tx.ingName,
+            type: tx.type,
+            delta_kg: tx.deltaKg,
+            unit_price: tx.unitPrice,
+            note: tx.note,
+            created_by: tx.createdBy,
+            created_at: tx.createdAt
+          }
+        });
 
         saveLocalState();
         renderAll();
         closeAllSheets();
         showToast('Pembelian stok tercatat');
-        if (isCloudConfigured() && isEffectivelyOnline()) {
-          flushQueue(false);
+        syncToCloud(cloudOps);
+        if (formulaPriceChanged) {
+          scheduleFormulaCloudSync();
         }
       });
 
@@ -4325,22 +4040,25 @@ END $$;`;
           createdAt: now
         };
         state.stockLedger.push(tx);
-        enqueueOperation('stock_ledger', {
-          id: tx.id,
-          ing_id: tx.ingId,
-          ing_name: tx.ingName,
-          type: tx.type,
-          delta_kg: tx.deltaKg,
-          unit_price: tx.unitPrice,
-          note: tx.note,
-          created_by: tx.createdBy,
-          created_at: tx.createdAt
-        }, `Koreksi ${delta > 0 ? '+' : ''}${fmtNum(delta, 1)} kg ${tx.ingName}`);
 
         saveLocalState();
         renderStockTab();
         closeAllSheets();
         showToast('Koreksi stok disimpan');
+        syncToCloud({
+          table: 'stock_ledger',
+          row: {
+            id: tx.id,
+            ing_id: tx.ingId,
+            ing_name: tx.ingName,
+            type: tx.type,
+            delta_kg: tx.deltaKg,
+            unit_price: tx.unitPrice,
+            note: tx.note,
+            created_by: tx.createdBy,
+            created_at: tx.createdAt
+          }
+        });
       });
 
       // HPP Tab actions
@@ -4374,20 +4092,23 @@ END $$;`;
         p.sellPriceLive = Math.max(0, numOr(document.getElementById('pPriceLive').value, 0));
         p.sellPriceCarcass = Math.max(0, numOr(document.getElementById('pPriceCarcass').value, 0));
 
-        enqueueOperation('farm_periods', {
-          id: p.id,
-          name: p.name,
-          start_date: p.startDate,
-          initial_dod: p.initialDod,
-          dod_price: p.dodPrice,
-          target_live_kg: p.targetLiveKg,
-          slaughter_cost: p.slaughterCost,
-          sell_price_live: p.sellPriceLive,
-          sell_price_carcass: p.sellPriceCarcass,
-          status: p.status,
-          updated_by: user,
-          updated_at: now
-        }, `Edit Periode: ${p.name}`, true);
+        const cloudOps = [{
+          table: 'farm_periods',
+          row: {
+            id: p.id,
+            name: p.name,
+            start_date: p.startDate,
+            initial_dod: p.initialDod,
+            dod_price: p.dodPrice,
+            target_live_kg: p.targetLiveKg,
+            slaughter_cost: p.slaughterCost,
+            sell_price_live: p.sellPriceLive,
+            sell_price_carcass: p.sellPriceCarcass,
+            status: p.status,
+            updated_by: user,
+            updated_at: now
+          }
+        }];
 
         // Keep weight override consistent if previous weight_sample events exist
         if (mBefore.hasWeightSample && Math.abs(newTargetLiveKg - mBefore.latestLiveKg) > 0.001) {
@@ -4403,26 +4124,27 @@ END $$;`;
             createdAt: now
           };
           state.periodEvents.push(wEv);
-          enqueueOperation('period_events', {
-            id: wEv.id,
-            period_id: wEv.periodId,
-            type: wEv.type,
-            qty: wEv.qty,
-            dry_kg: 0,
-            amount: 0,
-            note: wEv.note,
-            created_by: wEv.createdBy,
-            created_at: wEv.createdAt
-          }, `HPP: ${wEv.note}`, true);
+          cloudOps.push({
+            table: 'period_events',
+            row: {
+              id: wEv.id,
+              period_id: wEv.periodId,
+              type: wEv.type,
+              qty: wEv.qty,
+              dry_kg: 0,
+              amount: 0,
+              note: wEv.note,
+              created_by: wEv.createdBy,
+              created_at: wEv.createdAt
+            }
+          });
         }
 
         saveLocalState();
         renderHppTab();
         closeAllSheets();
         showToast('Pengaturan periode disimpan');
-        if (isCloudConfigured() && isEffectivelyOnline()) {
-          flushQueue(false);
-        }
+        syncToCloud(cloudOps);
       });
 
       function openPeriodEventSheet(type) {
@@ -4511,42 +4233,47 @@ END $$;`;
           createdAt: now
         };
         state.periodEvents.push(ev);
-        enqueueOperation('period_events', {
-          id: ev.id,
-          period_id: ev.periodId,
-          type: ev.type,
-          qty: ev.qty,
-          dry_kg: 0,
-          amount: ev.amount,
-          note: ev.note,
-          created_by: ev.createdBy,
-          created_at: ev.createdAt
-        }, `HPP: ${ev.note}`, true);
+
+        const cloudOps = [{
+          table: 'period_events',
+          row: {
+            id: ev.id,
+            period_id: ev.periodId,
+            type: ev.type,
+            qty: ev.qty,
+            dry_kg: 0,
+            amount: ev.amount,
+            note: ev.note,
+            created_by: ev.createdBy,
+            created_at: ev.createdAt
+          }
+        }];
 
         if (activePeriodEventType === 'weight_sample') {
-          enqueueOperation('farm_periods', {
-            id: p.id,
-            name: p.name,
-            start_date: safeDateISO(p.startDate, todayISO()),
-            initial_dod: Math.max(1, Math.round(numOr(p.initialDod, 100))),
-            dod_price: Math.max(0, numOr(p.dodPrice, 0)),
-            target_live_kg: p.targetLiveKg,
-            slaughter_cost: Math.max(0, numOr(p.slaughterCost, 0)),
-            sell_price_live: Math.max(0, numOr(p.sellPriceLive, 0)),
-            sell_price_carcass: Math.max(0, numOr(p.sellPriceCarcass, 0)),
-            status: p.status,
-            updated_by: user,
-            updated_at: now
-          }, `Update Bobot: ${p.name}`, true);
+          cloudOps.push({
+            table: 'farm_periods',
+            row: {
+              id: p.id,
+              name: p.name,
+              start_date: safeDateISO(p.startDate, todayISO()),
+              initial_dod: Math.max(1, Math.round(numOr(p.initialDod, 100))),
+              dod_price: Math.max(0, numOr(p.dodPrice, 0)),
+              target_live_kg: p.targetLiveKg,
+              slaughter_cost: Math.max(0, numOr(p.slaughterCost, 0)),
+              sell_price_live: Math.max(0, numOr(p.sellPriceLive, 0)),
+              sell_price_carcass: Math.max(0, numOr(p.sellPriceCarcass, 0)),
+              status: p.status,
+              updated_by: user,
+              updated_at: now
+            }
+          });
         }
 
         saveLocalState();
         renderHppTab();
         closeAllSheets();
         showToast('Kejadian periode dicatat');
-        if (isCloudConfigured() && isEffectivelyOnline()) {
-          flushQueue(false);
-        }
+        syncToCloud(cloudOps);
       });
 
       document.getElementById('btnCopyHppWA').addEventListener('click', () => {
@@ -4583,21 +4310,6 @@ END $$;`;
         const user = config.userName || 'Peternak';
         oldP.status = 'archived';
 
-        enqueueOperation('farm_periods', {
-          id: oldP.id,
-          name: oldP.name,
-          start_date: safeDateISO(oldP.startDate, todayISO()),
-          initial_dod: Math.max(1, Math.round(numOr(oldP.initialDod, 100))),
-          dod_price: Math.max(0, numOr(oldP.dodPrice, 0)),
-          target_live_kg: Math.max(0.1, numOr(oldP.targetLiveKg, 1.45)),
-          slaughter_cost: Math.max(0, numOr(oldP.slaughterCost, 0)),
-          sell_price_live: Math.max(0, numOr(oldP.sellPriceLive, 0)),
-          sell_price_carcass: Math.max(0, numOr(oldP.sellPriceCarcass, 0)),
-          status: 'archived',
-          updated_by: user,
-          updated_at: now
-        }, `Arsip: ${oldP.name}`, true);
-
         const newP = {
           id: 'per-' + Date.now(),
           name: (document.getElementById('newPeriodName').value || '').trim() || `Periode ${state.periods.length + 1}`,
@@ -4612,28 +4324,44 @@ END $$;`;
         };
         state.periods.push(newP);
 
-        enqueueOperation('farm_periods', {
-          id: newP.id,
-          name: newP.name,
-          start_date: newP.startDate,
-          initial_dod: newP.initialDod,
-          dod_price: newP.dodPrice,
-          target_live_kg: newP.targetLiveKg,
-          slaughter_cost: newP.slaughterCost,
-          sell_price_live: newP.sellPriceLive,
-          sell_price_carcass: newP.sellPriceCarcass,
-          status: 'active',
-          updated_by: user,
-          updated_at: now
-        }, `Baru: ${newP.name}`, true);
-
         saveLocalState();
         renderHppTab();
         closeAllSheets();
         showToast('Periode lama diarsipkan & periode baru dimulai');
-        if (isCloudConfigured() && isEffectivelyOnline()) {
-          flushQueue(false);
-        }
+
+        syncToCloud({
+          table: 'farm_periods',
+          rows: [
+            {
+              id: oldP.id,
+              name: oldP.name,
+              start_date: safeDateISO(oldP.startDate, todayISO()),
+              initial_dod: Math.max(1, Math.round(numOr(oldP.initialDod, 100))),
+              dod_price: Math.max(0, numOr(oldP.dodPrice, 0)),
+              target_live_kg: Math.max(0.1, numOr(oldP.targetLiveKg, 1.45)),
+              slaughter_cost: Math.max(0, numOr(oldP.slaughterCost, 0)),
+              sell_price_live: Math.max(0, numOr(oldP.sellPriceLive, 0)),
+              sell_price_carcass: Math.max(0, numOr(oldP.sellPriceCarcass, 0)),
+              status: 'archived',
+              updated_by: user,
+              updated_at: now
+            },
+            {
+              id: newP.id,
+              name: newP.name,
+              start_date: newP.startDate,
+              initial_dod: newP.initialDod,
+              dod_price: newP.dodPrice,
+              target_live_kg: newP.targetLiveKg,
+              slaughter_cost: newP.slaughterCost,
+              sell_price_live: newP.sellPriceLive,
+              sell_price_carcass: newP.sellPriceCarcass,
+              status: 'active',
+              updated_by: user,
+              updated_at: now
+            }
+          ]
+        });
       });
 
       // Bahan Tab (Database CRUD)
@@ -4705,7 +4433,7 @@ END $$;`;
         editingIngId = null;
         saveLocalState();
 
-        enqueueOperation('ingredients', { id: targetId }, `Hapus Bahan: ${targetName}`, false, 'delete');
+        syncToCloud({ table: 'ingredients', action: 'delete', row: { id: targetId } });
         if (removedFromFormula) {
           scheduleFormulaCloudSync();
         }
@@ -4757,19 +4485,22 @@ END $$;`;
         }
 
         saveLocalState();
-        enqueueOperation('ingredients', {
-          id: payload.id,
-          name: payload.name,
-          cat: payload.cat,
-          pk: payload.pk,
-          em: payload.em,
-          sk: payload.sk,
-          moisture: payload.moisture,
-          price: payload.price,
-          min_stock: payload.minStock,
-          updated_by: config.userName || 'Peternak',
-          updated_at: new Date().toISOString()
-        }, `Bahan: ${payload.name}`);
+        syncToCloud({
+          table: 'ingredients',
+          row: {
+            id: payload.id,
+            name: payload.name,
+            cat: payload.cat,
+            pk: payload.pk,
+            em: payload.em,
+            sk: payload.sk,
+            moisture: payload.moisture,
+            price: payload.price,
+            min_stock: payload.minStock,
+            updated_by: config.userName || 'Peternak',
+            updated_at: new Date().toISOString()
+          }
+        });
 
         if (formulaPriceSynced) {
           scheduleFormulaCloudSync();
@@ -4783,8 +4514,8 @@ END $$;`;
       // Online / Offline & Invite Hash listeners
       window.addEventListener('online', () => {
         updateSyncUi();
-        if (isCloudConfigured() && !config.simulateOffline) {
-          flushQueue(false);
+        if (isCloudConfigured()) {
+          pullFromCloud(false);
         }
       });
       window.addEventListener('offline', () => {
