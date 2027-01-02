@@ -130,7 +130,7 @@
             id: startUrl,
             name: 'Ternak Bebek',
             short_name: 'Pakan Bebek',
-            description: 'Formulasi Pakan SNI 3908, Timbangan, Stok & HPP Bebek Pedaging',
+            description: 'Formulasi Pakan SNI 8507/8508 & NRC 1994, Timbangan, Stok & HPP Bebek Pedaging',
             start_url: startUrl,
             scope: startUrl,
             display: 'standalone',
@@ -407,6 +407,12 @@
     .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
     .bg-red-600 { background-color: rgb(220 38 38); }
     .text-red-800\/80 { color: rgb(153 27 27 / 0.8); }
+    .p-2 { padding: 0.5rem; }
+    .pb-2 { padding-bottom: 0.5rem; }
+    .bg-emerald-50 { background-color: rgb(236 253 245); }
+    .border-emerald-200 { border-color: rgb(167 243 208); }
+    .border-sage-mid\/80 { border-color: rgb(203 228 215 / 0.8); }
+    .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
   </style>
   <style>
     * {
@@ -615,7 +621,7 @@
           </div>
           <div class="min-w-0">
             <h1 class="text-[15px] font-bold tracking-tight leading-tight truncate">Ternak Bebek</h1>
-            <p class="text-[11px] text-emerald-100/80 mt-0.5 truncate" id="headerSubInfo">SNI 3908 • Sinkronisasi Cloud</p>
+            <p class="text-[11px] text-emerald-100/80 mt-0.5 truncate" id="headerSubInfo">SNI 8507/8508 &amp; NRC 1994 • Sinkronisasi Cloud</p>
           </div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
@@ -649,7 +655,7 @@
     </div>
 
     <!-- =========================================================
-         TAB 1: RACIK (FORMULASI & EVALUASI SNI 3908 / NRC 1994)
+         TAB 1: RACIK (FORMULASI & EVALUASI SNI 8507/8508 & NRC 1994)
     ========================================================== -->
     <main id="tab-racik" class="tab-panel px-3.5 pt-3 space-y-3">
       <!-- Phase Selector & Quick Presets -->
@@ -701,7 +707,7 @@
       <!-- SNI / NRC Evaluation Card -->
       <div class="w-card p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h2 class="text-xs font-bold text-gray-800">Evaluasi Standar SNI 3908 / NRC</h2>
+          <h2 class="text-xs font-bold text-gray-800">Evaluasi Standar SNI 8507/8508 &amp; NRC 1994</h2>
           <span id="evalOverallPill" class="text-[10px] font-bold px-2 py-0.5 rounded-full"></span>
         </div>
         <div id="evalBarsContainer" class="space-y-2.5"></div>
@@ -712,8 +718,77 @@
          TAB 2: TIMBANG (TIMBANGAN FISIK & CATAT ADUK)
     ========================================================== -->
     <main id="tab-timbang" class="tab-panel hidden px-3.5 pt-3 space-y-3">
-      <!-- Target Batch Control -->
-      <div class="w-card p-3.5 flex items-center justify-between gap-3">
+      <!-- 3-Mode Segmented Toggle: 1x Makan / 1 Hari Makan / Manual -->
+      <div class="bg-white p-1 rounded-[14px] border border-gray-200/80 grid grid-cols-3 gap-1">
+        <button type="button" data-scale-mode="per_meal" class="scale-mode-btn py-2 rounded-[10px] text-[11px] font-semibold transition">1x Makan</button>
+        <button type="button" data-scale-mode="per_day" class="scale-mode-btn py-2 rounded-[10px] text-[11px] font-semibold transition">1 Hari Makan</button>
+        <button type="button" data-scale-mode="manual" class="scale-mode-btn py-2 rounded-[10px] text-[11px] font-semibold transition">Manual (kg)</button>
+      </div>
+
+      <!-- Moisture Recommendation Badge -->
+      <div id="timbangMoistureAdvice" class="hidden rounded-2xl border px-3.5 py-2.5 text-[11px] font-medium leading-relaxed"></div>
+
+      <!-- Auto Mode Settings Panel (1x Makan / 1 Hari Makan) -->
+      <div id="timbangAutoPanel" class="w-card p-3.5 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-bold text-gray-800">Pengaturan Takaran Kandang</p>
+            <p class="text-[10.5px] text-forest font-semibold mt-0.5" id="timbangAutoPhaseText">Fase Grower (H15–30)</p>
+          </div>
+          <button id="btnResetTimbangAuto" type="button" class="hidden text-[10px] font-semibold text-forest bg-sage px-2 py-1 rounded-lg active:scale-95 transition">Ikuti HPP</button>
+        </div>
+
+        <div>
+          <label for="selectBreedProfile" class="block text-[10.5px] font-semibold text-gray-600 mb-1">Jenis Bebek</label>
+          <select id="selectBreedProfile" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold text-gray-800 focus:outline-none focus:border-forest">
+            <option value="peking_lokal">Peking Lokal / Hibrida Putih</option>
+            <option value="hibrida">Hibrida Standar</option>
+            <option value="peking_f1">Peking F1 Murni</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="inputTimbangDucks" class="block text-[10.5px] font-semibold text-gray-600 mb-1">Jumlah Bebek (ekor)</label>
+            <input
+              id="inputTimbangDucks"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="1"
+              class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold text-forest focus:outline-none focus:border-forest"
+            />
+            <p id="timbangDuckHint" class="text-[9.5px] text-gray-400 mt-1 truncate">Otomatis dari HPP</p>
+          </div>
+          <div>
+            <label for="inputTimbangDailyGrams" class="block text-[10.5px] font-semibold text-gray-600 mb-1">Jatah Kering (g/ekor/hari)</label>
+            <input
+              id="inputTimbangDailyGrams"
+              type="number"
+              inputmode="decimal"
+              min="5"
+              step="5"
+              class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-bold text-forest focus:outline-none focus:border-forest"
+            />
+            <p id="timbangGramsHint" class="text-[9.5px] text-gray-400 mt-1 truncate">Standar: 120 g</p>
+          </div>
+        </div>
+
+        <div id="timbangFreqWrap">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[10.5px] font-semibold text-gray-600">Frekuensi Makan / Hari</span>
+            <span id="timbangFreqNote" class="text-[10px] text-gray-400">Pembagi mode 1x Makan</span>
+          </div>
+          <div class="bg-canvas p-1 rounded-xl border border-gray-200/80 grid grid-cols-3 gap-1">
+            <button type="button" data-meals="2" class="freq-btn py-1.5 rounded-lg text-[11px] font-semibold transition">2x</button>
+            <button type="button" data-meals="3" class="freq-btn py-1.5 rounded-lg text-[11px] font-semibold transition">3x</button>
+            <button type="button" data-meals="4" class="freq-btn py-1.5 rounded-lg text-[11px] font-semibold transition">4x</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manual Target Batch Control (Visible in Manual mode) -->
+      <div id="timbangManualPanel" class="hidden w-card p-3.5 flex items-center justify-between gap-3">
         <div>
           <p class="text-[11px] font-medium text-gray-500">Target Batch (Setara Kering)</p>
           <p class="text-xs text-forest font-semibold mt-0.5" id="timbangPhaseText">Fase Grower</p>
@@ -724,7 +799,7 @@
             id="inputBatchDry"
             type="number"
             inputmode="decimal"
-            min="1"
+            min="0.5"
             step="1"
             class="w-16 h-9 bg-canvas border border-gray-200 rounded-xl text-center text-sm font-bold text-forest focus:outline-none focus:border-forest"
           />
@@ -734,18 +809,22 @@
 
       <!-- Physical Scale List -->
       <div class="w-card p-3.5">
-        <div class="flex items-center justify-between pb-2.5 border-b border-gray-100">
+        <div class="flex items-center justify-between pb-2 border-b border-gray-100">
           <h2 class="text-xs font-bold text-gray-800">Timbangan Fisik per Bahan</h2>
           <span class="text-[11px] font-semibold text-forest bg-sage px-2 py-0.5 rounded-full" id="timbangMultiplierBadge">1,00× kering</span>
+        </div>
+        <div class="mt-2.5 mb-1.5 bg-sage/60 border border-sage-mid/80 rounded-xl px-3 py-2 space-y-0.5">
+          <p id="timbangModeSummary" class="text-[11px] font-bold text-forest">Takaran 1x Makan</p>
+          <p id="timbangDailyCompare" class="text-[10px] text-gray-600"></p>
         </div>
         <div id="scaleRowsContainer" class="divide-y divide-gray-100 my-1"></div>
         <div class="grid grid-cols-2 gap-2 pt-3 border-t border-gray-100">
           <div class="bg-forest text-white rounded-xl p-2.5">
-            <p class="text-[10px] text-emerald-100/80">Total Fisik Mamel</p>
+            <p class="text-[10px] text-emerald-100/80" id="scaleTotalKgLabel">Total Fisik Mamel</p>
             <p class="text-sm font-bold mt-0.5" id="scaleTotalKg">0 kg</p>
           </div>
           <div class="bg-sage text-forest rounded-xl p-2.5">
-            <p class="text-[10px] text-forest/75">Total Biaya Batch</p>
+            <p class="text-[10px] text-forest/75" id="scaleTotalCostLabel">Total Biaya Batch</p>
             <p class="text-sm font-bold mt-0.5" id="scaleTotalCost">Rp 0</p>
           </div>
         </div>
@@ -753,9 +832,12 @@
 
       <!-- Daily Ration Multiplier Guide -->
       <div class="w-card p-3.5">
-        <p class="text-xs font-bold text-gray-800">Panduan Jatah Harian (Koreksi Air)</p>
-        <p class="text-[11px] text-gray-500 mt-0.5" id="rationGuideDesc"></p>
-        <div class="grid grid-cols-3 gap-2 mt-2.5" id="rationGrid"></div>
+        <div class="flex items-center justify-between gap-2">
+          <p class="text-xs font-bold text-gray-800">Panduan Jatah Harian (Koreksi Air)</p>
+          <span id="rationBreedBadge" class="text-[10px] font-semibold text-forest bg-sage px-2 py-0.5 rounded-full shrink-0">Peking Lokal</span>
+        </div>
+        <p class="text-[11px] text-gray-500 mt-1" id="rationGuideDesc"></p>
+        <div class="grid grid-cols-4 gap-1.5 mt-2.5" id="rationGrid"></div>
       </div>
 
       <!-- Primary Action: Catat Aduk Batch -->
@@ -1578,18 +1660,88 @@ self.addEventListener('fetch', (e) => {
       }
 
       // =========================================================
-      // 1. CONSTANTS, STANDARDS (SNI 3908 / NRC 1994) & SQL SCHEMA
+      // 1. CONSTANTS, STANDARDS (SNI 8507/8508 & NRC 1994) & SQL SCHEMA
       // =========================================================
       const STORAGE_KEYS = {
         STATE: 'bebek_pg_state_v2',
         CONFIG: 'bebek_pg_config_v2',
-        SYNC_META: 'bebek_pg_sync_meta_v2'
+        SYNC_META: 'bebek_pg_sync_meta_v2',
+        TIMBANG_PREFS: 'bebek_pg_timbang_prefs_v1'
       };
 
       const STANDARDS = {
-        starter: { label: 'Starter (H1–14)', pkMin: 20.0, pkMax: 23.0, emMin: 2900, emMax: 3100, skMax: 6.0 },
-        grower: { label: 'Grower (H15–30)', pkMin: 17.0, pkMax: 19.5, emMin: 2900, emMax: 3150, skMax: 7.0 },
-        finisher: { label: 'Finisher (H31–42)', pkMin: 16.0, pkMax: 18.0, emMin: 2900, emMax: 3200, skMax: 8.0 }
+        starter: {
+          label: 'Starter (H1–14)',
+          pkMin: 20.0,
+          pkMax: 23.0,
+          emMin: 2900,
+          emMax: 3100,
+          skMax: 5.5,
+          skTargetText: 'Maks 5,5% (ideal <= 5%)'
+        },
+        grower: {
+          label: 'Grower (H15–30)',
+          pkMin: 17.0,
+          pkMax: 19.5,
+          emMin: 2900,
+          emMax: 3150,
+          skMax: 6.5,
+          skTargetText: 'Maks 6,5% (SNI pabrikan <= 5%, toleransi pakan lokal <= 6,5%)'
+        },
+        finisher: {
+          label: 'Finisher (H31–42)',
+          pkMin: 16.0,
+          pkMax: 18.0,
+          emMin: 2900,
+          emMax: 3200,
+          skMax: 6.5,
+          skTargetText: 'Maks 6,5% (SNI pabrikan <= 5%, toleransi pakan lokal <= 6,5%)'
+        }
+      };
+
+      const BREED_PROFILES = {
+        peking_lokal: {
+          id: 'peking_lokal',
+          name: 'Peking Lokal / Hibrida Putih',
+          shortName: 'Peking Lokal',
+          starter: 45,
+          grower: 120,
+          finisher: 150,
+          guide: [
+            { age: 'H1–14', dry: 45 },
+            { age: 'H15–22', dry: 95 },
+            { age: 'H23–30', dry: 125 },
+            { age: 'H31–42', dry: 150 }
+          ]
+        },
+        hibrida: {
+          id: 'hibrida',
+          name: 'Hibrida Standar',
+          shortName: 'Hibrida Standar',
+          starter: 40,
+          grower: 95,
+          finisher: 125,
+          guide: [
+            { age: 'H1–14', dry: 40 },
+            { age: 'H15–22', dry: 80 },
+            { age: 'H23–30', dry: 100 },
+            { age: 'H31–42', dry: 125 }
+          ]
+        },
+        peking_f1: {
+          id: 'peking_f1',
+          name: 'Peking F1 Murni',
+          shortName: 'Peking F1 Murni',
+          starter: 60,
+          grower: 165,
+          finisher: 230,
+          guide: [
+            { age: 'H1–14', dry: 60 },
+            { age: 'H15–22', dry: 130 },
+            { age: 'H23–30', dry: 185 },
+            { age: 'H31–42', dry: 230 }
+          ]
+        }
       };
 
       const DEFAULT_INGREDIENTS = [
@@ -2096,6 +2248,49 @@ NOTIFY pgrst, 'reload schema';`;
       );
 
       let state = sanitizeState(loadJSON(STORAGE_KEYS.STATE, null));
+
+      function defaultTimbangPrefs() {
+        return {
+          mode: 'per_meal',
+          breed: 'peking_lokal',
+          duckCountManual: null,
+          mealsPerDay: 4,
+          customDailyGrams: {}
+        };
+      }
+
+      function loadTimbangPrefs() {
+        const def = defaultTimbangPrefs();
+        const raw = loadJSON(STORAGE_KEYS.TIMBANG_PREFS, null);
+        if (!raw || typeof raw !== 'object') return def;
+        const mode = ['per_meal', 'per_day', 'manual'].includes(raw.mode) ? raw.mode : def.mode;
+        const breed = BREED_PROFILES[raw.breed] ? raw.breed : def.breed;
+        const duckManual = raw.duckCountManual != null && Number.isFinite(Number(raw.duckCountManual)) && Number(raw.duckCountManual) > 0
+          ? Math.round(Number(raw.duckCountManual))
+          : null;
+        const meals = [2, 3, 4].includes(Number(raw.mealsPerDay)) ? Number(raw.mealsPerDay) : def.mealsPerDay;
+        const customGrams = {};
+        if (raw.customDailyGrams && typeof raw.customDailyGrams === 'object') {
+          ['starter', 'grower', 'finisher'].forEach((ph) => {
+            const v = Number(raw.customDailyGrams[ph]);
+            if (Number.isFinite(v) && v > 0) customGrams[ph] = v;
+          });
+        }
+        return { mode, breed, duckCountManual: duckManual, mealsPerDay: meals, customDailyGrams: customGrams };
+      }
+
+      let timbangPrefs = loadTimbangPrefs();
+
+      function saveTimbangPrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.TIMBANG_PREFS, JSON.stringify(timbangPrefs));
+        } catch (e) {}
+      }
+
+      function resetTimbangPrefs() {
+        timbangPrefs = defaultTimbangPrefs();
+        saveTimbangPrefs();
+      }
 
       function loadSyncMeta() {
         const raw = loadJSON(STORAGE_KEYS.SYNC_META, null);
@@ -2811,9 +3006,70 @@ NOTIFY pgrst, 'reload schema';`;
         };
       }
 
-      function computeFormulaMetrics() {
+      function getTimbangContext() {
+        const phase = STANDARDS[state.formula.phase] ? state.formula.phase : 'grower';
+        const breed = BREED_PROFILES[timbangPrefs.breed] || BREED_PROFILES.peking_lokal;
+        const mode = ['per_meal', 'per_day', 'manual'].includes(timbangPrefs.mode) ? timbangPrefs.mode : 'per_meal';
+        const activePeriod = getActivePeriod();
+        const periodMetrics = computePeriodMetrics(activePeriod);
+        const autoAlive = Math.max(1, periodMetrics.aliveCount || periodMetrics.initialDod || 1);
+        const isDuckAuto = !(timbangPrefs.duckCountManual != null && Number.isFinite(Number(timbangPrefs.duckCountManual)) && Number(timbangPrefs.duckCountManual) > 0);
+        const duckCount = isDuckAuto ? autoAlive : Math.round(Number(timbangPrefs.duckCountManual));
+        const mealsPerDay = [2, 3, 4].includes(Number(timbangPrefs.mealsPerDay)) ? Number(timbangPrefs.mealsPerDay) : 4;
+        const defaultDailyGrams = breed[phase] || breed.grower;
+        const customGramVal = timbangPrefs.customDailyGrams && timbangPrefs.customDailyGrams[phase];
+        const isGramsCustom = Number.isFinite(Number(customGramVal)) && Number(customGramVal) > 0;
+        const dailyGrams = isGramsCustom ? Number(customGramVal) : defaultDailyGrams;
+
+        const dailyDryKg = Math.max(0.01, (duckCount * dailyGrams) / 1000);
+        let effectiveBatchDry;
+        if (mode === 'per_day') {
+          effectiveBatchDry = dailyDryKg;
+        } else if (mode === 'per_meal') {
+          effectiveBatchDry = dailyDryKg / mealsPerDay;
+        } else {
+          effectiveBatchDry = Math.max(0.5, numOr(state.formula.batchDry, 10));
+        }
+
+        const phaseShort = phase === 'starter' ? 'Starter' : phase === 'finisher' ? 'Finisher' : 'Grower';
+        let modeSummaryText = '';
+        let mixNotePrefix = '';
+        if (mode === 'per_meal') {
+          modeSummaryText = `Takaran 1x Makan (1/${mealsPerDay} jatah harian - ${duckCount} ekor)`;
+          mixNotePrefix = `Aduk 1x Makan (1/${mealsPerDay} harian, ${duckCount} ekor) - ${phaseShort}`;
+        } else if (mode === 'per_day') {
+          modeSummaryText = `Takaran 1 Hari Penuh (1x racik - ${duckCount} ekor)`;
+          mixNotePrefix = `Aduk 1 Hari Makan (${duckCount} ekor) - ${phaseShort}`;
+        } else {
+          modeSummaryText = `Takaran Manual (${fmtNum(effectiveBatchDry, 1)} kg setara kering)`;
+          mixNotePrefix = `Aduk ${STANDARDS[phase].label}`;
+        }
+
+        return {
+          phase,
+          phaseShort,
+          breed,
+          mode,
+          autoAlive,
+          isDuckAuto,
+          duckCount,
+          mealsPerDay,
+          defaultDailyGrams,
+          isGramsCustom,
+          dailyGrams,
+          dailyDryKg,
+          effectiveBatchDry,
+          modeSummaryText,
+          mixNotePrefix
+        };
+      }
+
+      function computeFormulaMetrics(batchDryOverride) {
         const f = state.formula;
-        const batchDry = Math.max(0.5, numOr(f.batchDry, 10));
+        const timbangCtx = getTimbangContext();
+        const batchDry = batchDryOverride != null
+          ? Math.max(0.01, numOr(batchDryOverride, 0.5))
+          : Math.max(0.01, timbangCtx.effectiveBatchDry);
         const premixPct = Math.max(0, numOr(f.premixPct, 0));
         const premixPrice = Math.max(0, numOr(f.premixPrice, 0));
 
@@ -2875,6 +3131,7 @@ NOTIFY pgrst, 'reload schema';`;
         return {
           phase: f.phase,
           std,
+          timbangCtx,
           batchDry,
           effectiveDryKg,
           premixPct,
@@ -3085,7 +3342,7 @@ NOTIFY pgrst, 'reload schema';`;
           dot.className = 'w-2 h-2 rounded-full bg-emerald-300';
           lbl.textContent = 'Mode Lokal';
           sub.textContent = 'Data tersimpan di HP (belum terhubung cloud)';
-          hdrSub.textContent = 'SNI 3908 • Mode Lokal';
+          hdrSub.textContent = 'SNI 8507/8508 & NRC 1994 • Mode Lokal';
         } else if (syncing) {
           dot.className = 'w-2 h-2 rounded-full bg-sky-300 animate-pulse';
           lbl.textContent = 'Menyinkron...';
@@ -3190,7 +3447,7 @@ NOTIFY pgrst, 'reload schema';`;
         document.getElementById('evalBarsContainer').innerHTML =
           evalRow('Protein Kasar (PK)', `${fmtNum(m.totalPk, 2)}%`, `${fmtNum(m.std.pkMin, 1)}% – ${fmtNum(m.std.pkMax, 1)}%`, pkStat, pkTone, (m.totalPk / 25) * 100) +
           evalRow('Energi Metabolis (EM)', `${Math.round(m.totalEm).toLocaleString('id-ID')} kkal`, `${m.std.emMin.toLocaleString('id-ID')} – ${m.std.emMax.toLocaleString('id-ID')} kkal`, emStat, emTone, (m.totalEm / 3400) * 100) +
-          evalRow('Serat Kasar (SK)', `${fmtNum(m.totalSk, 2)}%`, `Maks ${fmtNum(m.std.skMax, 1)}%`, skStat, skTone, (m.totalSk / 12) * 100) +
+          evalRow('Serat Kasar (SK)', `${fmtNum(m.totalSk, 2)}%`, m.std.skTargetText || `Maks ${fmtNum(m.std.skMax, 1)}%`, skStat, skTone, (m.totalSk / 12) * 100) +
           evalRow('Kadar Air Campuran', `${fmtNum(m.finalMoisture, 1)}%`, '10% – 36% (Mamel Ideal)', airStat, airTone, (m.finalMoisture / 50) * 100) +
           evalRow('Rasio EM : PK', `${fmtNum(m.emPkRatio, 1)}`, '145 – 190 (Seimbang)', ratioOk ? 'SEIMBANG' : 'CEK RASIO', ratioOk ? 'ok' : 'warn', (m.emPkRatio / 220) * 100);
       }
@@ -3266,15 +3523,115 @@ NOTIFY pgrst, 'reload schema';`;
 
       function renderTimbangTab() {
         const m = computeFormulaMetrics();
+        const ctx = m.timbangCtx;
+        const isManual = ctx.mode === 'manual';
+        const isPerMeal = ctx.mode === 'per_meal';
+
+        // 1. 3-mode segmented toggle
+        document.querySelectorAll('.scale-mode-btn').forEach((btn) => {
+          const active = btn.dataset.scaleMode === ctx.mode;
+          btn.className = active
+            ? 'scale-mode-btn py-2 rounded-[10px] text-[11px] font-bold bg-forest text-white shadow-sm transition'
+            : 'scale-mode-btn py-2 rounded-[10px] text-[11px] font-semibold text-gray-500 hover:text-gray-800 transition';
+        });
+
+        // 2. Moisture advice badge
+        const advEl = document.getElementById('timbangMoistureAdvice');
+        if (m.finalMoisture <= 16) {
+          advEl.className = 'rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-800 px-3.5 py-2.5 text-[11px] font-medium leading-relaxed';
+          advEl.textContent = 'Pakan kering — aman pakai mode 1 Hari Makan (cukup 1x racik sehari).';
+        } else if (m.finalMoisture > 18) {
+          advEl.className = 'rounded-2xl border border-amber-200 bg-amber-50 text-amber-800 px-3.5 py-2.5 text-[11px] font-medium leading-relaxed';
+          advEl.textContent = 'Pakan mamel/basah — disarankan mode 1x Makan agar pakan selalu segar dan tidak basi.';
+        } else {
+          advEl.className = 'hidden rounded-2xl border px-3.5 py-2.5 text-[11px] font-medium leading-relaxed';
+          advEl.textContent = '';
+        }
+
+        // 3. Auto panel vs Manual panel
+        document.getElementById('timbangAutoPanel').classList.toggle('hidden', isManual);
+        document.getElementById('timbangManualPanel').classList.toggle('hidden', !isManual);
+
+        document.getElementById('timbangAutoPhaseText').textContent = `Fase ${m.std.label}`;
         document.getElementById('timbangPhaseText').textContent = `Fase ${m.std.label}`;
+
+        const breedSel = document.getElementById('selectBreedProfile');
+        if (breedSel.value !== ctx.breed.id) {
+          breedSel.value = ctx.breed.id;
+        }
+
+        const ducksInp = document.getElementById('inputTimbangDucks');
+        if (document.activeElement !== ducksInp) {
+          ducksInp.value = ctx.duckCount;
+        }
+        document.getElementById('timbangDuckHint').textContent = ctx.isDuckAuto
+          ? `Otomatis dari HPP (${ctx.autoAlive} hidup)`
+          : `Manual (HPP: ${ctx.autoAlive} ekor)`;
+
+        const gramsInp = document.getElementById('inputTimbangDailyGrams');
+        if (document.activeElement !== gramsInp) {
+          gramsInp.value = ctx.dailyGrams;
+        }
+        document.getElementById('timbangGramsHint').textContent = ctx.isGramsCustom
+          ? `Kalibrasi manual (std ${ctx.defaultDailyGrams} g)`
+          : `Standar ${ctx.phaseShort}: ${ctx.defaultDailyGrams} g`;
+
+        document.getElementById('btnResetTimbangAuto').classList.toggle('hidden', ctx.isDuckAuto && !ctx.isGramsCustom);
+
+        document.getElementById('timbangFreqNote').textContent = isPerMeal
+          ? `Jatah harian dibagi ${ctx.mealsPerDay}× makan`
+          : 'Aktif saat mode 1x Makan';
+        document.querySelectorAll('.freq-btn').forEach((btn) => {
+          const val = Number(btn.dataset.meals);
+          const active = val === ctx.mealsPerDay;
+          if (active && isPerMeal) {
+            btn.className = 'freq-btn py-1.5 rounded-lg text-[11px] font-bold bg-forest text-white shadow-sm transition';
+          } else if (active) {
+            btn.className = 'freq-btn py-1.5 rounded-lg text-[11px] font-bold bg-sage text-forest border border-sage-mid transition';
+          } else {
+            btn.className = 'freq-btn py-1.5 rounded-lg text-[11px] font-semibold text-gray-500 hover:text-gray-800 transition';
+          }
+        });
+
         const batchInp = document.getElementById('inputBatchDry');
         if (document.activeElement !== batchInp) {
-          batchInp.value = m.batchDry;
+          batchInp.value = state.formula.batchDry;
         }
+
+        // 4. Mode summary & daily comparison
         document.getElementById('timbangMultiplierBadge').textContent = `${fmtNum(m.multiplier, 2)}× kering`;
+        document.getElementById('timbangModeSummary').textContent = ctx.modeSummaryText;
+
+        const compareEl = document.getElementById('timbangDailyCompare');
+        if (isPerMeal) {
+          const dailyPhysical = m.totalPhysical * ctx.mealsPerDay;
+          const dailyCost = m.totalBatchCost * ctx.mealsPerDay;
+          const dailyDryEffective = m.effectiveDryKg * ctx.mealsPerDay;
+          compareEl.classList.remove('hidden');
+          compareEl.textContent = `Total 1 hari (${ctx.mealsPerDay}× makan): ${fmtNum(dailyDryEffective, 2)} kg kering • ${fmtNum(dailyPhysical, 2)} kg fisik • ${fmtRp(dailyCost)}/hari`;
+        } else if (ctx.mode === 'per_day') {
+          compareEl.classList.remove('hidden');
+          compareEl.textContent = `Setara ${fmtNum(m.effectiveDryKg, 2)} kg gizi kering • ${fmtNum(ctx.dailyGrams, 0)} g/ekor/hari (${ctx.breed.shortName})`;
+        } else {
+          compareEl.classList.add('hidden');
+          compareEl.textContent = '';
+        }
+
+        document.getElementById('scaleTotalKgLabel').textContent = isPerMeal
+          ? 'Total Fisik (1x Makan)'
+          : ctx.mode === 'per_day'
+            ? 'Total Fisik (1 Hari)'
+            : 'Total Fisik Mamel';
+        document.getElementById('scaleTotalCostLabel').textContent = isPerMeal
+          ? 'Biaya 1x Makan'
+          : ctx.mode === 'per_day'
+            ? 'Biaya 1 Hari Makan'
+            : 'Total Biaya Batch';
+
         document.getElementById('scaleTotalKg').textContent = `${fmtNum(m.totalPhysical, 2)} kg`;
         document.getElementById('scaleTotalCost').textContent = fmtRp(m.totalBatchCost);
 
+        // 5. Per-ingredient physical weights
         const rowsHtml = m.rows.map((r) => `
           <div class="py-2.5 flex items-center justify-between gap-2">
             <div class="min-w-0">
@@ -3303,19 +3660,16 @@ NOTIFY pgrst, 'reload schema';`;
 
         document.getElementById('scaleRowsContainer').innerHTML = rowsHtml + premixHtml || '<p class="text-xs text-gray-400 text-center py-4">Racikan masih kosong. Tambahkan bahan di tab Racik.</p>';
 
+        // 6. Dynamic Daily Ration Guide based on selected BREED_PROFILES
+        document.getElementById('rationBreedBadge').textContent = ctx.breed.shortName;
         document.getElementById('rationGuideDesc').textContent =
-          `Kalikan jatah kering bebek dengan ${fmtNum(m.multiplier, 2)}× agar asupan gizi tidak kurang karena kadar air ${fmtNum(m.finalMoisture, 1)}%.`;
+          `Acuan ${ctx.breed.name}: kalikan jatah kering × ${fmtNum(m.multiplier, 2)} agar asupan gizi pas (kadar air ${fmtNum(m.finalMoisture, 1)}%).`;
 
-        const drySamples = [
-          { age: 'H15–22', dry: 80 },
-          { age: 'H23–30', dry: 100 },
-          { age: 'H31–42', dry: 125 }
-        ];
-        document.getElementById('rationGrid').innerHTML = drySamples.map((s) => `
-          <div class="bg-canvas rounded-xl p-2.5 text-center">
-            <p class="text-[10px] font-semibold text-gray-500">${s.age}</p>
+        document.getElementById('rationGrid').innerHTML = ctx.breed.guide.map((s) => `
+          <div class="bg-canvas rounded-xl p-2 text-center">
+            <p class="text-[9.5px] font-semibold text-gray-500">${s.age}</p>
             <p class="text-xs font-extrabold text-forest mt-0.5">${Math.round(s.dry * m.multiplier)} g</p>
-            <p class="text-[9.5px] text-gray-400">(${s.dry} g kering)</p>
+            <p class="text-[9px] text-gray-400">(${s.dry} g kr)</p>
           </div>
         `).join('');
       }
@@ -3586,6 +3940,9 @@ NOTIFY pgrst, 'reload schema';`;
             ? 'nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-forest transition'
             : 'nav-btn flex flex-col items-center justify-center gap-0.5 text-[10px] font-semibold text-gray-400 transition';
         });
+        if (tabName === 'timbang') {
+          renderTimbangTab();
+        }
         if (!skipScroll) {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -3829,6 +4186,7 @@ NOTIFY pgrst, 'reload schema';`;
 
           // 1. Reset local operational state to factory defaults
           state = buildDefaultState();
+          resetTimbangPrefs();
           showAllStock = false;
           editingFormulaIdx = -1;
           editingIngId = null;
@@ -4126,9 +4484,101 @@ NOTIFY pgrst, 'reload schema';`;
         showToast('Pengaturan premix disimpan');
       });
 
-      // Timbang Controls
+      // Timbang Controls (1x Makan / 1 Hari Makan / Manual)
+      document.querySelectorAll('.scale-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextMode = btn.dataset.scaleMode;
+          if (!['per_meal', 'per_day', 'manual'].includes(nextMode)) return;
+          timbangPrefs.mode = nextMode;
+          saveTimbangPrefs();
+          renderTimbangTab();
+        });
+      });
+
+      document.getElementById('selectBreedProfile').addEventListener('change', (e) => {
+        const b = e.target.value;
+        if (!BREED_PROFILES[b]) return;
+        timbangPrefs.breed = b;
+        // Reset custom per-phase grams when breed changes so the new breed's standard takes effect immediately
+        timbangPrefs.customDailyGrams = {};
+        saveTimbangPrefs();
+        renderTimbangTab();
+      });
+
+      document.getElementById('inputTimbangDucks').addEventListener('input', (e) => {
+        const raw = e.target.value.trim();
+        if (raw === '') {
+          timbangPrefs.duckCountManual = null;
+          saveTimbangPrefs();
+          renderTimbangTab();
+          return;
+        }
+        const v = Math.round(Number(raw));
+        if (Number.isFinite(v) && v >= 1) {
+          timbangPrefs.duckCountManual = v;
+          saveTimbangPrefs();
+          renderTimbangTab();
+        }
+      });
+      document.getElementById('inputTimbangDucks').addEventListener('change', (e) => {
+        const v = Math.round(Number(e.target.value));
+        if (!Number.isFinite(v) || v < 1) {
+          timbangPrefs.duckCountManual = null;
+          saveTimbangPrefs();
+          renderTimbangTab();
+        }
+      });
+
+      document.getElementById('inputTimbangDailyGrams').addEventListener('input', (e) => {
+        const phase = STANDARDS[state.formula.phase] ? state.formula.phase : 'grower';
+        const raw = e.target.value.trim();
+        if (raw === '') {
+          if (timbangPrefs.customDailyGrams) delete timbangPrefs.customDailyGrams[phase];
+          saveTimbangPrefs();
+          renderTimbangTab();
+          return;
+        }
+        const v = Number(raw);
+        if (Number.isFinite(v) && v >= 5) {
+          if (!timbangPrefs.customDailyGrams || typeof timbangPrefs.customDailyGrams !== 'object') {
+            timbangPrefs.customDailyGrams = {};
+          }
+          timbangPrefs.customDailyGrams[phase] = v;
+          saveTimbangPrefs();
+          renderTimbangTab();
+        }
+      });
+      document.getElementById('inputTimbangDailyGrams').addEventListener('change', (e) => {
+        const phase = STANDARDS[state.formula.phase] ? state.formula.phase : 'grower';
+        const v = Number(e.target.value);
+        if (!Number.isFinite(v) || v < 5) {
+          if (timbangPrefs.customDailyGrams) delete timbangPrefs.customDailyGrams[phase];
+          saveTimbangPrefs();
+          renderTimbangTab();
+        }
+      });
+
+      document.querySelectorAll('.freq-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const val = Number(btn.dataset.meals);
+          if (![2, 3, 4].includes(val)) return;
+          timbangPrefs.mealsPerDay = val;
+          saveTimbangPrefs();
+          renderTimbangTab();
+        });
+      });
+
+      document.getElementById('btnResetTimbangAuto').addEventListener('click', () => {
+        const phase = STANDARDS[state.formula.phase] ? state.formula.phase : 'grower';
+        timbangPrefs.duckCountManual = null;
+        if (timbangPrefs.customDailyGrams) delete timbangPrefs.customDailyGrams[phase];
+        saveTimbangPrefs();
+        renderTimbangTab();
+        showToast('Jumlah bebek & jatah harian dikembalikan ke otomatis');
+      });
+
       function setBatchDry(val) {
-        state.formula.batchDry = Math.max(1, numOr(val, 1));
+        state.formula.batchDry = Math.max(0.5, numOr(val, 1));
         saveLocalState();
         renderTimbangTab();
         scheduleFormulaCloudSync();
@@ -4158,9 +4608,11 @@ NOTIFY pgrst, 'reload schema';`;
           showToast('Racikan kosong — tambahkan bahan dulu di tab Racik');
           return;
         }
+        const ctx = m.timbangCtx;
         const stock = computeStockSummary();
         const p = getActivePeriod();
-        document.getElementById('mixConfirmSub').textContent = `${p.name} • Batch ${fmtNum(m.effectiveDryKg, 1)} kg kering (${fmtNum(m.totalPhysical, 2)} kg fisik)`;
+        document.getElementById('mixConfirmSub').textContent =
+          `${p.name} • ${ctx.modeSummaryText} • ${fmtNum(m.effectiveDryKg, 2)} kg kering (${fmtNum(m.totalPhysical, 2)} kg fisik)`;
 
         const warnings = [];
         const itemsHtml = m.rows.map((r) => {
@@ -4212,11 +4664,12 @@ NOTIFY pgrst, 'reload schema';`;
           showToast('Racikan kosong — tidak dapat mencatat aduk');
           return;
         }
+        const ctx = m.timbangCtx;
         const p = getActivePeriod();
         const now = new Date().toISOString();
         const user = config.userName || 'Peternak';
-        const dryKgActual = Number(m.effectiveDryKg.toFixed(2));
-        const note = `Aduk ${m.std.label} (${fmtNum(dryKgActual, 1)} kg gizi / ${fmtNum(m.totalPhysical, 2)} kg fisik)`;
+        const dryKgActual = Number(m.effectiveDryKg.toFixed(3));
+        const note = `${ctx.mixNotePrefix} (${fmtNum(dryKgActual, 2)} kg gizi / ${fmtNum(m.totalPhysical, 2)} kg fisik)`;
 
         // 1. Append stock deductions
         const stockRowsToSync = [];
@@ -4252,7 +4705,7 @@ NOTIFY pgrst, 'reload schema';`;
           id: genUUID(),
           periodId: p.id,
           type: 'feed_mix',
-          qty: Number(m.totalPhysical.toFixed(2)),
+          qty: Number(m.totalPhysical.toFixed(3)),
           dryKg: dryKgActual,
           amount: Math.round(m.totalBatchCost),
           note,
@@ -4293,13 +4746,17 @@ NOTIFY pgrst, 'reload schema';`;
           showToast('Racikan kosong — tambahkan bahan dulu');
           return;
         }
+        const ctx = m.timbangCtx;
         const lines = [
           `*RESEP ADUK PAKAN BEBEK — ${m.std.label}*`,
-          `Batch: ${fmtNum(m.effectiveDryKg, 1)} kg gizi → *${fmtNum(m.totalPhysical, 2)} kg fisik mamel* (${fmtNum(m.multiplier, 2)}x)`,
-          `Gizi: PK ${fmtNum(m.totalPk, 2)}% | EM ${Math.round(m.totalEm).toLocaleString('id-ID')} kkal | SK ${fmtNum(m.totalSk, 2)}% | Air ${fmtNum(m.finalMoisture, 1)}%`,
-          '',
-          '*Timbangan Fisik:*'
+          `Mode: ${ctx.modeSummaryText}`,
+          `Batch: ${fmtNum(m.effectiveDryKg, 2)} kg gizi → *${fmtNum(m.totalPhysical, 2)} kg fisik* (${fmtNum(m.multiplier, 2)}x)`,
+          `Gizi: PK ${fmtNum(m.totalPk, 2)}% | EM ${Math.round(m.totalEm).toLocaleString('id-ID')} kkal | SK ${fmtNum(m.totalSk, 2)}% | Air ${fmtNum(m.finalMoisture, 1)}%`
         ];
+        if (ctx.mode === 'per_meal') {
+          lines.push(`Total 1 Hari (${ctx.mealsPerDay}x): ${fmtNum(m.effectiveDryKg * ctx.mealsPerDay, 2)} kg gizi • ${fmtNum(m.totalPhysical * ctx.mealsPerDay, 2)} kg fisik (${fmtRp(m.totalBatchCost * ctx.mealsPerDay)}/hari)`);
+        }
+        lines.push('', '*Timbangan Fisik:*');
         m.rows.forEach((r) => {
           lines.push(`• ${r.name}: *${fmtNum(r.physKg, 2)} kg* (${Math.round(r.physKg * 1000).toLocaleString('id-ID')} g)`);
         });
