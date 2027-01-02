@@ -413,6 +413,8 @@
     .border-emerald-200 { border-color: rgb(167 243 208); }
     .border-sage-mid\/80 { border-color: rgb(203 228 215 / 0.8); }
     .space-y-0\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.125rem; }
+    .bg-sage\/40 { background-color: rgb(230 242 236 / 0.4); }
+    .w-8 { width: 2rem; }
   </style>
   <style>
     * {
@@ -935,7 +937,7 @@
         <div class="w-card p-3">
           <p class="text-[10px] text-gray-500">HPP / Ekor Karkas</p>
           <p class="text-sm font-bold text-forest mt-0.5" id="hppKpiCarcass">Rp 0</p>
-          <p class="text-[10px] text-gray-400 mt-0.5" id="hppKpiSlaughter">+ potong Rp 3.500</p>
+          <p class="text-[10px] text-gray-400 mt-0.5" id="hppKpiSlaughter">Rp 0/kg • + potong Rp 3.500</p>
         </div>
         <div class="w-card p-3">
           <p class="text-[10px] text-gray-500">FCR Riil</p>
@@ -946,6 +948,65 @@
           <p class="text-[10px] text-gray-500">Est. Laba Karkas</p>
           <p class="text-sm font-bold mt-0.5" id="hppKpiProfit">Rp 0</p>
           <p class="text-[10px] mt-0.5" id="hppKpiMargin">Margin 0%</p>
+        </div>
+      </div>
+
+      <!-- Per-Kg Price Comparison (Hidup & Karkas) -->
+      <div class="w-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-xs font-bold text-gray-800">Harga per Kg (Hidup &amp; Karkas)</h3>
+          <label class="flex items-center gap-1 bg-canvas border border-gray-200 rounded-lg px-2 py-1 text-[10px] font-semibold text-gray-600 shrink-0">
+            <span>Rendemen</span>
+            <input
+              id="inputCarcassYield"
+              type="number"
+              inputmode="numeric"
+              min="50"
+              max="85"
+              step="1"
+              value="68"
+              class="w-8 bg-transparent text-right font-bold text-forest focus:outline-none"
+            />
+            <span>%</span>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-canvas rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-gray-800">Hidup</span>
+              <span class="text-[9.5px] font-semibold text-gray-500" id="hppLiveKgWeight">1,45 kg/ekor</span>
+            </div>
+            <div class="flex items-center justify-between text-[10.5px]">
+              <span class="text-gray-500">HPP / kg</span>
+              <span class="font-bold text-gray-900" id="hppPerKgLive">Rp 0</span>
+            </div>
+            <div class="flex items-center justify-between text-[10.5px]">
+              <span class="text-gray-500">Jual / kg</span>
+              <span class="font-bold text-forest" id="hppSellPerKgLive">Rp 0</span>
+            </div>
+            <div class="flex items-center justify-between text-[10.5px] pt-1 border-t border-gray-200/80">
+              <span class="text-gray-500">Laba / kg</span>
+              <span class="font-bold" id="hppProfitPerKgLive">Rp 0</span>
+            </div>
+          </div>
+          <div class="bg-sage/60 rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[10.5px] font-bold text-forest">Karkas</span>
+              <span class="text-[9.5px] font-semibold text-forest/75" id="hppCarcassKgWeight">0,99 kg/ekor</span>
+            </div>
+            <div class="flex items-center justify-between text-[10.5px]">
+              <span class="text-gray-600">HPP / kg</span>
+              <span class="font-bold text-gray-900" id="hppPerKgCarcass">Rp 0</span>
+            </div>
+            <div class="flex items-center justify-between text-[10.5px]">
+              <span class="text-gray-600">Jual / kg</span>
+              <span class="font-bold text-forest" id="hppSellPerKgCarcass">Rp 0</span>
+            </div>
+            <div class="flex items-center justify-between text-[10.5px] pt-1 border-t border-sage-mid">
+              <span class="text-gray-600">Laba / kg</span>
+              <span class="font-bold" id="hppProfitPerKgCarcass">Rp 0</span>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1401,12 +1462,20 @@
           <input id="pSlaughterCost" type="number" inputmode="numeric" min="0" step="500" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
-          <label for="pPriceLive" class="block text-[11px] font-semibold text-gray-700 mb-1">Harga Jual Hidup</label>
+          <label for="pPriceLive" class="block text-[11px] font-semibold text-gray-700 mb-1">Harga Jual Hidup / ekor</label>
           <input id="pPriceLive" type="number" inputmode="numeric" min="0" step="1000" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
         </div>
         <div>
-          <label for="pPriceCarcass" class="block text-[11px] font-semibold text-gray-700 mb-1">Harga Jual Karkas</label>
+          <label for="pPriceCarcass" class="block text-[11px] font-semibold text-gray-700 mb-1">Harga Jual Karkas / ekor</label>
           <input id="pPriceCarcass" type="number" inputmode="numeric" min="0" step="1000" class="w-full bg-canvas border border-gray-200 rounded-xl px-3 py-2 text-xs font-semibold focus:outline-none focus:border-forest" />
+        </div>
+        <div>
+          <label for="pPriceLiveKg" class="block text-[11px] font-semibold text-forest mb-1">Harga Jual Hidup / kg</label>
+          <input id="pPriceLiveKg" type="number" inputmode="numeric" min="0" step="500" class="w-full bg-sage/40 border border-sage-mid rounded-xl px-3 py-2 text-xs font-bold text-forest focus:outline-none focus:border-forest" />
+        </div>
+        <div>
+          <label for="pPriceCarcassKg" class="block text-[11px] font-semibold text-forest mb-1">Harga Jual Karkas / kg</label>
+          <input id="pPriceCarcassKg" type="number" inputmode="numeric" min="0" step="500" class="w-full bg-sage/40 border border-sage-mid rounded-xl px-3 py-2 text-xs font-bold text-forest focus:outline-none focus:border-forest" />
         </div>
       </div>
       <button id="btnSavePeriod" type="button" class="w-full py-3 rounded-xl bg-forest text-white font-semibold text-xs">Simpan Periode</button>
@@ -1672,7 +1741,8 @@ self.addEventListener('fetch', (e) => {
         STATE: 'bebek_pg_state_v2',
         CONFIG: 'bebek_pg_config_v2',
         SYNC_META: 'bebek_pg_sync_meta_v2',
-        TIMBANG_PREFS: 'bebek_pg_timbang_prefs_v1'
+        TIMBANG_PREFS: 'bebek_pg_timbang_prefs_v1',
+        HPP_PREFS: 'bebek_pg_hpp_prefs_v1'
       };
 
       const STANDARDS = {
@@ -2296,6 +2366,32 @@ NOTIFY pgrst, 'reload schema';`;
       function resetTimbangPrefs() {
         timbangPrefs = defaultTimbangPrefs();
         saveTimbangPrefs();
+      }
+
+      function defaultHppPrefs() {
+        return { carcassYieldPct: 68 };
+      }
+
+      function loadHppPrefs() {
+        const def = defaultHppPrefs();
+        const raw = loadJSON(STORAGE_KEYS.HPP_PREFS, null);
+        const y = Number(raw && raw.carcassYieldPct);
+        return {
+          carcassYieldPct: Number.isFinite(y) && y >= 50 && y <= 85 ? Math.round(y) : def.carcassYieldPct
+        };
+      }
+
+      let hppPrefs = loadHppPrefs();
+
+      function saveHppPrefs() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.HPP_PREFS, JSON.stringify(hppPrefs));
+        } catch (e) {}
+      }
+
+      function resetHppPrefs() {
+        hppPrefs = defaultHppPrefs();
+        saveHppPrefs();
       }
 
       function loadSyncMeta() {
@@ -3279,16 +3375,25 @@ NOTIFY pgrst, 'reload schema';`;
         const fcr = totalBiomassKg > 0 ? feedDryKg / totalBiomassKg : 0;
 
         const sellLive = Math.max(0, numOr(period.sellPriceLive, 0));
+        const sellPriceLivePerKg = latestLiveKg > 0 ? sellLive / latestLiveKg : 0;
         const revLive = aliveCount * sellLive;
         const profitLive = revLive - totalLiveCost;
+        const profitLivePerKg = totalBiomassKg > 0 ? profitLive / totalBiomassKg : 0;
         const marginLive = revLive > 0 ? (profitLive / revLive) * 100 : 0;
+
+        const carcassYieldPct = Math.min(85, Math.max(50, Math.round(numOr(hppPrefs && hppPrefs.carcassYieldPct, 68))));
+        const carcassKgPerHead = latestLiveKg * (carcassYieldPct / 100);
+        const totalCarcassKg = aliveCount * carcassKgPerHead;
 
         const slaughterPerHead = Math.max(0, numOr(period.slaughterCost, 0));
         const hppCarcassPerHead = aliveCount > 0 ? hppLivePerHead + slaughterPerHead : 0;
         const sellCarcass = Math.max(0, numOr(period.sellPriceCarcass, 0));
+        const sellPriceCarcassPerKg = carcassKgPerHead > 0 ? sellCarcass / carcassKgPerHead : 0;
         const revCarcass = aliveCount * sellCarcass;
         const totalCarcassCost = totalLiveCost + (aliveCount * slaughterPerHead);
+        const hppCarcassPerKg = totalCarcassKg > 0 ? totalCarcassCost / totalCarcassKg : 0;
         const profitCarcass = revCarcass - totalCarcassCost;
+        const profitCarcassPerKg = totalCarcassKg > 0 ? profitCarcass / totalCarcassKg : 0;
         const marginCarcass = revCarcass > 0 ? (profitCarcass / revCarcass) * 100 : 0;
 
         let ageDays = 1;
@@ -3311,6 +3416,9 @@ NOTIFY pgrst, 'reload schema';`;
           deadCount,
           aliveCount,
           latestLiveKg,
+          carcassYieldPct,
+          carcassKgPerHead,
+          totalCarcassKg,
           dodCost,
           feedCost,
           feedDryKg,
@@ -3318,15 +3426,20 @@ NOTIFY pgrst, 'reload schema';`;
           totalLiveCost,
           hppLivePerHead,
           hppLivePerKg,
+          sellPriceLivePerKg,
           fcr,
           revLive,
           profitLive,
+          profitLivePerKg,
           marginLive,
           slaughterPerHead,
           hppCarcassPerHead,
+          hppCarcassPerKg,
+          sellPriceCarcassPerKg,
           revCarcass,
           totalCarcassCost,
           profitCarcass,
+          profitCarcassPerKg,
           marginCarcass
         };
       }
@@ -3759,7 +3872,7 @@ NOTIFY pgrst, 'reload schema';`;
         document.getElementById('hppKpiLive').textContent = fmtRp(m.hppLivePerHead);
         document.getElementById('hppKpiLiveKg').textContent = `${fmtRp(m.hppLivePerKg)}/kg hidup`;
         document.getElementById('hppKpiCarcass').textContent = fmtRp(m.hppCarcassPerHead);
-        document.getElementById('hppKpiSlaughter').textContent = `+ potong ${fmtRp(m.slaughterPerHead)}`;
+        document.getElementById('hppKpiSlaughter').textContent = `${fmtRp(m.hppCarcassPerKg)}/kg • +potong ${fmtRp(m.slaughterPerHead)}`;
         document.getElementById('hppKpiFcr').textContent = fmtNum(m.fcr, 2);
         document.getElementById('hppKpiDryKg').textContent = `${fmtNum(m.feedDryKg, 1)} kg pakan kering`;
 
@@ -3769,6 +3882,25 @@ NOTIFY pgrst, 'reload schema';`;
         profitEl.className = `text-sm font-bold mt-0.5 ${m.profitCarcass >= 0 ? 'text-emerald-700' : 'text-red-600'}`;
         marginEl.textContent = `Margin ${fmtNum(m.marginCarcass, 1)}% (@ ${fmtRp(p.sellPriceCarcass)})`;
         marginEl.className = `text-[10px] mt-0.5 ${m.profitCarcass >= 0 ? 'text-emerald-600' : 'text-red-500'}`;
+
+        // Per-Kg comparison card (Hidup & Karkas)
+        const yieldInp = document.getElementById('inputCarcassYield');
+        if (yieldInp && document.activeElement !== yieldInp) {
+          yieldInp.value = m.carcassYieldPct;
+        }
+        document.getElementById('hppLiveKgWeight').textContent = `${fmtNum(m.latestLiveKg, 2)} kg/ekor`;
+        document.getElementById('hppPerKgLive').textContent = fmtRp(m.hppLivePerKg);
+        document.getElementById('hppSellPerKgLive').textContent = fmtRp(m.sellPriceLivePerKg);
+        const profLiveKgEl = document.getElementById('hppProfitPerKgLive');
+        profLiveKgEl.textContent = `${m.profitLivePerKg >= 0 ? '+' : ''}${fmtRp(m.profitLivePerKg)}`;
+        profLiveKgEl.className = `font-bold ${m.profitLivePerKg >= 0 ? 'text-emerald-700' : 'text-red-600'}`;
+
+        document.getElementById('hppCarcassKgWeight').textContent = `${fmtNum(m.carcassKgPerHead, 2)} kg/ekor`;
+        document.getElementById('hppPerKgCarcass').textContent = fmtRp(m.hppCarcassPerKg);
+        document.getElementById('hppSellPerKgCarcass').textContent = fmtRp(m.sellPriceCarcassPerKg);
+        const profCarcKgEl = document.getElementById('hppProfitPerKgCarcass');
+        profCarcKgEl.textContent = `${m.profitCarcassPerKg >= 0 ? '+' : ''}${fmtRp(m.profitCarcassPerKg)}`;
+        profCarcKgEl.className = `font-bold ${m.profitCarcassPerKg >= 0 ? 'text-emerald-700' : 'text-red-600'}`;
 
         document.getElementById('hppTotalCost').textContent = fmtRp(m.totalLiveCost);
 
@@ -4193,6 +4325,7 @@ NOTIFY pgrst, 'reload schema';`;
           // 1. Reset local operational state to factory defaults
           state = buildDefaultState();
           resetTimbangPrefs();
+          resetHppPrefs();
           showAllStock = false;
           editingFormulaIdx = -1;
           editingIngId = null;
@@ -4949,6 +5082,59 @@ NOTIFY pgrst, 'reload schema';`;
       });
 
       // HPP Tab actions
+      document.getElementById('inputCarcassYield').addEventListener('input', (e) => {
+        const v = Math.round(Number(e.target.value));
+        if (Number.isFinite(v) && v >= 50 && v <= 85) {
+          hppPrefs.carcassYieldPct = v;
+          saveHppPrefs();
+          renderHppTab();
+        }
+      });
+      document.getElementById('inputCarcassYield').addEventListener('change', (e) => {
+        const v = Math.round(Number(e.target.value));
+        hppPrefs.carcassYieldPct = Number.isFinite(v) ? Math.min(85, Math.max(50, v)) : 68;
+        saveHppPrefs();
+        e.target.value = hppPrefs.carcassYieldPct;
+        renderHppTab();
+      });
+
+      function getEditPeriodWeights() {
+        const liveKg = Math.max(0.1, numOr(document.getElementById('pTargetLiveKg').value, 1.45));
+        const yieldPct = Math.min(85, Math.max(50, numOr(hppPrefs.carcassYieldPct, 68)));
+        const carcassKg = Math.max(0.05, liveKg * (yieldPct / 100));
+        return { liveKg, carcassKg };
+      }
+
+      function syncEditPricePerKgFromHead() {
+        const { liveKg, carcassKg } = getEditPeriodWeights();
+        const liveHead = Math.max(0, numOr(document.getElementById('pPriceLive').value, 0));
+        const carcHead = Math.max(0, numOr(document.getElementById('pPriceCarcass').value, 0));
+        document.getElementById('pPriceLiveKg').value = liveKg > 0 ? Math.round(liveHead / liveKg) : 0;
+        document.getElementById('pPriceCarcassKg').value = carcassKg > 0 ? Math.round(carcHead / carcassKg) : 0;
+      }
+
+      document.getElementById('pTargetLiveKg').addEventListener('input', syncEditPricePerKgFromHead);
+      document.getElementById('pPriceLive').addEventListener('input', () => {
+        const { liveKg } = getEditPeriodWeights();
+        const liveHead = Math.max(0, numOr(document.getElementById('pPriceLive').value, 0));
+        document.getElementById('pPriceLiveKg').value = Math.round(liveHead / liveKg);
+      });
+      document.getElementById('pPriceCarcass').addEventListener('input', () => {
+        const { carcassKg } = getEditPeriodWeights();
+        const carcHead = Math.max(0, numOr(document.getElementById('pPriceCarcass').value, 0));
+        document.getElementById('pPriceCarcassKg').value = Math.round(carcHead / carcassKg);
+      });
+      document.getElementById('pPriceLiveKg').addEventListener('input', () => {
+        const { liveKg } = getEditPeriodWeights();
+        const livePerKg = Math.max(0, numOr(document.getElementById('pPriceLiveKg').value, 0));
+        document.getElementById('pPriceLive').value = Math.round(livePerKg * liveKg);
+      });
+      document.getElementById('pPriceCarcassKg').addEventListener('input', () => {
+        const { carcassKg } = getEditPeriodWeights();
+        const carcPerKg = Math.max(0, numOr(document.getElementById('pPriceCarcassKg').value, 0));
+        document.getElementById('pPriceCarcass').value = Math.round(carcPerKg * carcassKg);
+      });
+
       document.getElementById('btnOpenPeriodSheet').addEventListener('click', () => {
         const p = getActivePeriod();
         const m = computePeriodMetrics(p);
@@ -4960,6 +5146,7 @@ NOTIFY pgrst, 'reload schema';`;
         document.getElementById('pSlaughterCost').value = p.slaughterCost;
         document.getElementById('pPriceLive').value = p.sellPriceLive;
         document.getElementById('pPriceCarcass').value = p.sellPriceCarcass;
+        syncEditPricePerKgFromHead();
         openSheet('sheetEditPeriod');
       });
 
@@ -5169,7 +5356,7 @@ NOTIFY pgrst, 'reload schema';`;
         const lines = [
           `*LAPORAN HPP & FCR — ${p.name}*`,
           `Umur: Hari ${m.ageDays} | Populasi: ${m.aliveCount}/${m.initialDod} ekor (Mati ${m.deadCount})`,
-          `Bobot Rata-rata: ${fmtNum(m.latestLiveKg, 2)} kg | FCR Riil: *${fmtNum(m.fcr, 2)}*`,
+          `Bobot Hidup: ${fmtNum(m.latestLiveKg, 2)} kg | Karkas (${m.carcassYieldPct}%): ${fmtNum(m.carcassKgPerHead, 2)} kg | FCR Riil: *${fmtNum(m.fcr, 2)}*`,
           '',
           '*Rincian Biaya:*',
           `• DOD: ${fmtRp(m.dodCost)}`,
@@ -5177,10 +5364,10 @@ NOTIFY pgrst, 'reload schema';`;
           `• Operasional Lain: ${fmtRp(m.otherCost)}`,
           `• Total Biaya Hidup: *${fmtRp(m.totalLiveCost)}*`,
           '',
-          `HPP Hidup: *${fmtRp(m.hppLivePerHead)}/ekor* (${fmtRp(m.hppLivePerKg)}/kg)`,
-          `Est. Laba Hidup (@ ${fmtRp(p.sellPriceLive)}): *${fmtRp(m.profitLive)}* (${fmtNum(m.marginLive, 1)}%)`,
-          `HPP Karkas (+potong ${fmtRp(m.slaughterPerHead)}): *${fmtRp(m.hppCarcassPerHead)}/ekor*`,
-          `Est. Laba Karkas (@ ${fmtRp(p.sellPriceCarcass)}): *${fmtRp(m.profitCarcass)}* (${fmtNum(m.marginCarcass, 1)}%)`
+          `HPP Hidup: *${fmtRp(m.hppLivePerHead)}/ekor* (*${fmtRp(m.hppLivePerKg)}/kg*)`,
+          `Jual Hidup: ${fmtRp(p.sellPriceLive)}/ekor (${fmtRp(m.sellPriceLivePerKg)}/kg) → Laba: *${fmtRp(m.profitLive)}* (${fmtNum(m.marginLive, 1)}%)`,
+          `HPP Karkas (+potong ${fmtRp(m.slaughterPerHead)}): *${fmtRp(m.hppCarcassPerHead)}/ekor* (*${fmtRp(m.hppCarcassPerKg)}/kg*)`,
+          `Jual Karkas: ${fmtRp(p.sellPriceCarcass)}/ekor (${fmtRp(m.sellPriceCarcassPerKg)}/kg) → Laba: *${fmtRp(m.profitCarcass)}* (${fmtNum(m.marginCarcass, 1)}%)`
         ];
         copyToClipboard(lines.join('\n'), 'Laporan HPP disalin untuk WhatsApp');
       });
